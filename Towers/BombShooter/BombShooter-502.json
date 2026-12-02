@@ -186,6 +186,7 @@
   "useAirUnitHeight": false,
   "isTransformedTower": false,
   "cantBeStunned": false,
+  "cantBeFrozen": false,
   "_powerProTowerModel": null,
   "frontierId": -1,
   "towerSize": 0,
@@ -244,12 +245,47 @@
   "behaviors": [
     {
       "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.CreateEffectOnPlaceModel, Assembly-CSharp",
-      "effectModel": null,
+      "effectModel": {
+        "$type": "Il2CppAssets.Scripts.Models.Effects.EffectModel, Assembly-CSharp",
+        "assetId": {
+          "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
+          "guidRef": "d2bcad0f16bb76e408a107e13b2c0da3",
+          "AssetGUID": "d2bcad0f16bb76e408a107e13b2c0da3"
+        },
+        "scale": 1.0,
+        "lifespan": 6.0,
+        "fullscreen": 0,
+        "useCenterPosition": false,
+        "useTransformPosition": false,
+        "useTransfromRotation": false,
+        "destroyOnTransformDestroy": false,
+        "alwaysUseAge": false,
+        "useRoundTime": false,
+        "name": "EffectModel_PlacementEffect"
+      },
+      "createOnAirUnit": false,
       "name": "CreateEffectOnPlaceModel_BombShooter-502"
     },
     {
       "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.CreateEffectOnSellModel, Assembly-CSharp",
-      "effectModel": null,
+      "effectModel": {
+        "$type": "Il2CppAssets.Scripts.Models.Effects.EffectModel, Assembly-CSharp",
+        "assetId": {
+          "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
+          "guidRef": "b1dec8a8d79593843bc2e2410eae944e",
+          "AssetGUID": "b1dec8a8d79593843bc2e2410eae944e"
+        },
+        "scale": 1.0,
+        "lifespan": 1.0,
+        "fullscreen": 0,
+        "useCenterPosition": false,
+        "useTransformPosition": false,
+        "useTransfromRotation": false,
+        "destroyOnTransformDestroy": false,
+        "alwaysUseAge": false,
+        "useRoundTime": false,
+        "name": "EffectModel_SellEffect"
+      },
       "name": "CreateEffectOnSellModel_BombShooter-502"
     },
     {
@@ -458,6 +494,7 @@
                       "multiplier": 0.0,
                       "chance": 0.0,
                       "dontRemoveOnBloonDegrade": false,
+                      "checkFilterBeforeApplying": false,
                       "Lifespan": 2.0,
                       "Multiplier": 0.0,
                       "overlayType": "Stun",
@@ -539,6 +576,7 @@
                       "delayedReveal": 0.0,
                       "category": 16,
                       "isAnimationPaused": false,
+                      "lockDisplayDelayModification": false,
                       "name": "DisplayModel_ProjectileDisplay"
                     }
                   ],
@@ -569,6 +607,8 @@
                 "passOnCollidedWith": false,
                 "dontCreateAtBloon": false,
                 "passOnDirectionToContact": false,
+                "useChance": false,
+                "chance": 0.0,
                 "collisionPass": 0,
                 "name": ""
               },
@@ -596,7 +636,7 @@
                   },
                   "id": "Frag",
                   "maxPierce": 0.0,
-                  "pierce": 20.0,
+                  "pierce": 21.0,
                   "scale": 1.0,
                   "ignoreBlockers": false,
                   "usePointCollisionWithBloons": false,
@@ -650,6 +690,15 @@
                       "name": "ProjectileFilterModel_Frag"
                     },
                     {
+                      "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.CollideExtraPierceReductionModel, Assembly-CSharp",
+                      "bloonTag": "",
+                      "extraAmount": 0,
+                      "destroyProjectileIfPierceNotEnough": true,
+                      "bloonTags": null,
+                      "collisionPass": -1,
+                      "name": ""
+                    },
+                    {
                       "$type": "Il2CppAssets.Scripts.Models.GenericBehaviors.DisplayModel, Assembly-CSharp",
                       "display": {
                         "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
@@ -673,10 +722,12 @@
                       "delayedReveal": 0.0,
                       "category": 16,
                       "isAnimationPaused": false,
+                      "lockDisplayDelayModification": false,
                       "name": "DisplayModel_ProjectileDisplay"
                     }
                   ],
                   "collisionPasses": [
+                    -1,
                     0
                   ],
                   "canCollideWithBloons": true,
@@ -691,7 +742,7 @@
                   "saveId": null,
                   "displayModel": null,
                   "cantCreateSubProjectiles": false,
-                  "CappedPierce": 20.0,
+                  "CappedPierce": 21.0,
                   "name": "ProjectileModel_Frag"
                 },
                 "emission": {
@@ -699,10 +750,11 @@
                   "angle": 360.0,
                   "offsetStart": 0.0,
                   "offset": 0.0,
-                  "sliceSize": 0.0,
                   "useProjectileRotation": false,
                   "useAirUnitRotation": false,
+                  "SliceSize": 0.0,
                   "Count": 16,
+                  "sliceSize": 0.0,
                   "count": 16,
                   "behaviors": null,
                   "name": "ArcEmissionModel_arc"
@@ -710,6 +762,8 @@
                 "passOnCollidedWith": true,
                 "dontCreateAtBloon": false,
                 "passOnDirectionToContact": false,
+                "useChance": false,
+                "chance": 0.0,
                 "collisionPass": 0,
                 "name": "CreateProjectileOnContactModel_frag"
               },
@@ -810,6 +864,7 @@
                 "delayedReveal": 0.0,
                 "category": 16,
                 "isAnimationPaused": false,
+                "lockDisplayDelayModification": false,
                 "name": "DisplayModel_ProjectileDisplay"
               }
             ],
@@ -870,6 +925,7 @@
           "customStartCooldown": 0.0,
           "customStartCooldownFrames": 0,
           "animateOnMainAttack": false,
+          "storeTargetOnAnimationStart": false,
           "isStunned": false,
           "modelName": "Weapon",
           "Rate": 1.5,
@@ -886,6 +942,7 @@
           "additionalRotation": 0,
           "rotateTower": true,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
@@ -964,6 +1021,7 @@
       "delayedReveal": 0.0,
       "category": 4,
       "isAnimationPaused": false,
+      "lockDisplayDelayModification": false,
       "name": "DisplayModel_TowerDisplay"
     }
   ],

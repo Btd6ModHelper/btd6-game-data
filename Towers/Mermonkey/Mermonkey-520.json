@@ -66,6 +66,12 @@
       "mod": "HotMagic",
       "target": "",
       "name": "MermonkeyUpgrades"
+    },
+    {
+      "$type": "Il2CppAssets.Scripts.Models.Towers.Mods.ApplyModModel, Assembly-CSharp",
+      "mod": "TheOceansChosen",
+      "target": "",
+      "name": "MermonkeyUpgrades"
     }
   ],
   "ignoreTowerForSelection": false,
@@ -170,6 +176,7 @@
   "useAirUnitHeight": false,
   "isTransformedTower": false,
   "cantBeStunned": false,
+  "cantBeFrozen": false,
   "_powerProTowerModel": null,
   "frontierId": -1,
   "towerSize": 0,
@@ -228,7 +235,7 @@
   "behaviors": [
     {
       "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.PlacementBehaviors.PlacementAreaTypeRangeBuffModel, Assembly-CSharp",
-      "rangeMultiplier": 1.35,
+      "rangeMultiplier": 1.3,
       "name": ""
     },
     {
@@ -355,6 +362,7 @@
         "useRoundTime": false,
         "name": "EffectModel_PlacementEffect"
       },
+      "createOnAirUnit": false,
       "name": "CreateEffectOnPlaceModel_Mermonkey-520"
     },
     {
@@ -634,6 +642,7 @@
                         "name": "DamageModel_TridentAOE_"
                       },
                       "canFreezeMoabs": false,
+                      "bossImmunity": false,
                       "cascadeMutators": false,
                       "growBlockModel": {
                         "$type": "Il2CppAssets.Scripts.Models.Bloons.Behaviors.GrowBlockModel, Assembly-CSharp",
@@ -645,7 +654,7 @@
                       "Lifespan": 0.5,
                       "overlayType": "Ice",
                       "collisionPass": 1,
-                      "name": ""
+                      "name": "FreezeModel_FreezeModel"
                     },
                     {
                       "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.SlowModel, Assembly-CSharp",
@@ -665,6 +674,7 @@
                       "multiplier": 0.6,
                       "chance": 0.0,
                       "dontRemoveOnBloonDegrade": false,
+                      "checkFilterBeforeApplying": false,
                       "Lifespan": 10.0,
                       "Multiplier": 0.6,
                       "overlayType": "MermonkeyInk",
@@ -731,6 +741,7 @@
                       "delayedReveal": 0.0,
                       "category": 16,
                       "isAnimationPaused": false,
+                      "lockDisplayDelayModification": false,
                       "name": "DisplayModel_ProjectileDisplay"
                     }
                   ],
@@ -798,6 +809,7 @@
                 "delayedReveal": 0.0,
                 "category": 16,
                 "isAnimationPaused": false,
+                "lockDisplayDelayModification": false,
                 "name": "DisplayModel_ProjectileDisplay"
               }
             ],
@@ -829,6 +841,7 @@
           "customStartCooldown": 0.0,
           "customStartCooldownFrames": 0,
           "animateOnMainAttack": false,
+          "storeTargetOnAnimationStart": false,
           "isStunned": false,
           "modelName": "Weapon",
           "Rate": 0.33,
@@ -845,6 +858,7 @@
           "additionalRotation": 0,
           "rotateTower": true,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
@@ -1086,6 +1100,7 @@
                       "delayedReveal": 0.0,
                       "category": 16,
                       "isAnimationPaused": false,
+                      "lockDisplayDelayModification": false,
                       "name": "DisplayModel_ProjectileDisplay"
                     }
                   ],
@@ -1159,6 +1174,7 @@
                 "delayedReveal": 0.0,
                 "category": 16,
                 "isAnimationPaused": false,
+                "lockDisplayDelayModification": false,
                 "name": "DisplayModel_ProjectileDisplay"
               }
             ],
@@ -1190,6 +1206,7 @@
           "customStartCooldown": 0.5,
           "customStartCooldownFrames": 0,
           "animateOnMainAttack": false,
+          "storeTargetOnAnimationStart": false,
           "isStunned": false,
           "modelName": "Weapon",
           "Rate": 1.5,
@@ -1229,6 +1246,7 @@
           "additionalRotation": 0,
           "rotateTower": false,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
@@ -1279,6 +1297,7 @@
           "delayedReveal": 0.0,
           "category": 1,
           "isAnimationPaused": false,
+          "lockDisplayDelayModification": false,
           "name": "DisplayModel_AttackDisplay"
         }
       ],
@@ -1484,6 +1503,7 @@
                       "delayedReveal": 0.0,
                       "category": 16,
                       "isAnimationPaused": false,
+                      "lockDisplayDelayModification": false,
                       "name": "DisplayModel_ProjectileDisplay"
                     }
                   ],
@@ -1557,6 +1577,7 @@
                 "delayedReveal": 0.0,
                 "category": 16,
                 "isAnimationPaused": false,
+                "lockDisplayDelayModification": false,
                 "name": "DisplayModel_ProjectileDisplay"
               }
             ],
@@ -1588,6 +1609,7 @@
           "customStartCooldown": 0.5,
           "customStartCooldownFrames": 0,
           "animateOnMainAttack": false,
+          "storeTargetOnAnimationStart": false,
           "isStunned": false,
           "modelName": "Weapon",
           "Rate": 1.5,
@@ -1627,6 +1649,7 @@
           "additionalRotation": 0,
           "rotateTower": false,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
@@ -1677,6 +1700,7 @@
           "delayedReveal": 0.0,
           "category": 1,
           "isAnimationPaused": false,
+          "lockDisplayDelayModification": false,
           "name": "DisplayModel_AttackDisplay"
         }
       ],
@@ -1882,6 +1906,7 @@
                       "delayedReveal": 0.0,
                       "category": 16,
                       "isAnimationPaused": false,
+                      "lockDisplayDelayModification": false,
                       "name": "DisplayModel_ProjectileDisplay"
                     }
                   ],
@@ -1955,6 +1980,7 @@
                 "delayedReveal": 0.0,
                 "category": 16,
                 "isAnimationPaused": false,
+                "lockDisplayDelayModification": false,
                 "name": "DisplayModel_ProjectileDisplay"
               }
             ],
@@ -1986,6 +2012,7 @@
           "customStartCooldown": 0.5,
           "customStartCooldownFrames": 0,
           "animateOnMainAttack": false,
+          "storeTargetOnAnimationStart": false,
           "isStunned": false,
           "modelName": "Weapon",
           "Rate": 1.5,
@@ -2025,6 +2052,7 @@
           "additionalRotation": 0,
           "rotateTower": false,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
@@ -2075,6 +2103,7 @@
           "delayedReveal": 0.0,
           "category": 1,
           "isAnimationPaused": false,
+          "lockDisplayDelayModification": false,
           "name": "DisplayModel_AttackDisplay"
         }
       ],
@@ -2280,6 +2309,7 @@
                       "delayedReveal": 0.0,
                       "category": 16,
                       "isAnimationPaused": false,
+                      "lockDisplayDelayModification": false,
                       "name": "DisplayModel_ProjectileDisplay"
                     }
                   ],
@@ -2353,6 +2383,7 @@
                 "delayedReveal": 0.0,
                 "category": 16,
                 "isAnimationPaused": false,
+                "lockDisplayDelayModification": false,
                 "name": "DisplayModel_ProjectileDisplay"
               }
             ],
@@ -2384,6 +2415,7 @@
           "customStartCooldown": 0.5,
           "customStartCooldownFrames": 0,
           "animateOnMainAttack": false,
+          "storeTargetOnAnimationStart": false,
           "isStunned": false,
           "modelName": "Weapon",
           "Rate": 1.5,
@@ -2423,6 +2455,7 @@
           "additionalRotation": 0,
           "rotateTower": false,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
@@ -2473,6 +2506,7 @@
           "delayedReveal": 0.0,
           "category": 1,
           "isAnimationPaused": false,
+          "lockDisplayDelayModification": false,
           "name": "DisplayModel_AttackDisplay"
         }
       ],
@@ -2678,6 +2712,7 @@
                       "delayedReveal": 0.0,
                       "category": 16,
                       "isAnimationPaused": false,
+                      "lockDisplayDelayModification": false,
                       "name": "DisplayModel_ProjectileDisplay"
                     }
                   ],
@@ -2751,6 +2786,7 @@
                 "delayedReveal": 0.0,
                 "category": 16,
                 "isAnimationPaused": false,
+                "lockDisplayDelayModification": false,
                 "name": "DisplayModel_ProjectileDisplay"
               }
             ],
@@ -2782,6 +2818,7 @@
           "customStartCooldown": 0.5,
           "customStartCooldownFrames": 0,
           "animateOnMainAttack": false,
+          "storeTargetOnAnimationStart": false,
           "isStunned": false,
           "modelName": "Weapon",
           "Rate": 1.5,
@@ -2821,6 +2858,7 @@
           "additionalRotation": 0,
           "rotateTower": false,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
@@ -2871,6 +2909,7 @@
           "delayedReveal": 0.0,
           "category": 1,
           "isAnimationPaused": false,
+          "lockDisplayDelayModification": false,
           "name": "DisplayModel_AttackDisplay"
         }
       ],
@@ -3076,6 +3115,7 @@
                       "delayedReveal": 0.0,
                       "category": 16,
                       "isAnimationPaused": false,
+                      "lockDisplayDelayModification": false,
                       "name": "DisplayModel_ProjectileDisplay"
                     }
                   ],
@@ -3149,6 +3189,7 @@
                 "delayedReveal": 0.0,
                 "category": 16,
                 "isAnimationPaused": false,
+                "lockDisplayDelayModification": false,
                 "name": "DisplayModel_ProjectileDisplay"
               }
             ],
@@ -3180,6 +3221,7 @@
           "customStartCooldown": 0.5,
           "customStartCooldownFrames": 0,
           "animateOnMainAttack": false,
+          "storeTargetOnAnimationStart": false,
           "isStunned": false,
           "modelName": "Weapon",
           "Rate": 1.5,
@@ -3219,6 +3261,7 @@
           "additionalRotation": 0,
           "rotateTower": false,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
@@ -3269,6 +3312,7 @@
           "delayedReveal": 0.0,
           "category": 1,
           "isAnimationPaused": false,
+          "lockDisplayDelayModification": false,
           "name": "DisplayModel_AttackDisplay"
         }
       ],
@@ -3474,6 +3518,7 @@
                       "delayedReveal": 0.0,
                       "category": 16,
                       "isAnimationPaused": false,
+                      "lockDisplayDelayModification": false,
                       "name": "DisplayModel_ProjectileDisplay"
                     }
                   ],
@@ -3547,6 +3592,7 @@
                 "delayedReveal": 0.0,
                 "category": 16,
                 "isAnimationPaused": false,
+                "lockDisplayDelayModification": false,
                 "name": "DisplayModel_ProjectileDisplay"
               }
             ],
@@ -3578,6 +3624,7 @@
           "customStartCooldown": 0.5,
           "customStartCooldownFrames": 0,
           "animateOnMainAttack": false,
+          "storeTargetOnAnimationStart": false,
           "isStunned": false,
           "modelName": "Weapon",
           "Rate": 1.5,
@@ -3617,6 +3664,7 @@
           "additionalRotation": 0,
           "rotateTower": false,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
@@ -3667,6 +3715,7 @@
           "delayedReveal": 0.0,
           "category": 1,
           "isAnimationPaused": false,
+          "lockDisplayDelayModification": false,
           "name": "DisplayModel_AttackDisplay"
         }
       ],
@@ -3872,6 +3921,7 @@
                       "delayedReveal": 0.0,
                       "category": 16,
                       "isAnimationPaused": false,
+                      "lockDisplayDelayModification": false,
                       "name": "DisplayModel_ProjectileDisplay"
                     }
                   ],
@@ -3945,6 +3995,7 @@
                 "delayedReveal": 0.0,
                 "category": 16,
                 "isAnimationPaused": false,
+                "lockDisplayDelayModification": false,
                 "name": "DisplayModel_ProjectileDisplay"
               }
             ],
@@ -3976,6 +4027,7 @@
           "customStartCooldown": 0.5,
           "customStartCooldownFrames": 0,
           "animateOnMainAttack": false,
+          "storeTargetOnAnimationStart": false,
           "isStunned": false,
           "modelName": "Weapon",
           "Rate": 1.5,
@@ -4015,6 +4067,7 @@
           "additionalRotation": 0,
           "rotateTower": false,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
@@ -4065,6 +4118,7 @@
           "delayedReveal": 0.0,
           "category": 1,
           "isAnimationPaused": false,
+          "lockDisplayDelayModification": false,
           "name": "DisplayModel_AttackDisplay"
         }
       ],
@@ -4082,25 +4136,6 @@
       "disableOnCreate": false,
       "fixedRange": false,
       "name": "AttackModel_AttackTentacle8_"
-    },
-    {
-      "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.PiercePercentageSupportModel, Assembly-CSharp",
-      "percentIncrease": 1.4,
-      "mutatorId": "Mermonkey:CoralSharpening",
-      "isUnique": true,
-      "priority": 2,
-      "filters": null,
-      "isGlobal": false,
-      "isCustomRadius": false,
-      "customRadius": 0.0,
-      "appliesToOwningTower": false,
-      "showBuffIcon": true,
-      "buffLocsName": "BuffMermonkeyPierce",
-      "buffIconName": "BuffIconMermonkey3xx",
-      "maxStackSize": 0,
-      "onlyShowBuffIfMutated": false,
-      "onlyAffectParagon": false,
-      "name": "PiercePercentageSupportModel_PierceSupport_"
     },
     {
       "$type": "Il2CppAssets.Scripts.Models.GenericBehaviors.DisplayModel, Assembly-CSharp",
@@ -4126,6 +4161,7 @@
       "delayedReveal": 0.0,
       "category": 4,
       "isAnimationPaused": false,
+      "lockDisplayDelayModification": false,
       "name": "DisplayModel_TowerDisplay"
     },
     {
@@ -4152,6 +4188,7 @@
       "delayedReveal": 0.0,
       "category": 4,
       "isAnimationPaused": false,
+      "lockDisplayDelayModification": false,
       "name": ""
     }
   ],

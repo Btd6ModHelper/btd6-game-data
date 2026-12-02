@@ -143,18 +143,18 @@
     },
     {
       "$type": "Il2CppAssets.Scripts.Models.Towers.TargetType, Assembly-CSharp",
-      "id": "Strong",
-      "isActionable": false,
-      "actionOnCreate": false,
-      "intID": 3,
-      "continueToNextPriority": false
-    },
-    {
-      "$type": "Il2CppAssets.Scripts.Models.Towers.TargetType, Assembly-CSharp",
       "id": "TargetSelectedPoint",
       "isActionable": true,
       "actionOnCreate": false,
       "intID": -1,
+      "continueToNextPriority": false
+    },
+    {
+      "$type": "Il2CppAssets.Scripts.Models.Towers.TargetType, Assembly-CSharp",
+      "id": "Strong",
+      "isActionable": false,
+      "actionOnCreate": false,
+      "intID": 3,
       "continueToNextPriority": false
     }
   ],
@@ -193,6 +193,7 @@
   "useAirUnitHeight": false,
   "isTransformedTower": false,
   "cantBeStunned": false,
+  "cantBeFrozen": false,
   "_powerProTowerModel": null,
   "frontierId": -1,
   "towerSize": 0,
@@ -234,18 +235,18 @@
     },
     {
       "$type": "Il2CppAssets.Scripts.Models.Towers.TargetType, Assembly-CSharp",
-      "id": "Strong",
-      "isActionable": false,
-      "actionOnCreate": false,
-      "intID": 3,
-      "continueToNextPriority": false
-    },
-    {
-      "$type": "Il2CppAssets.Scripts.Models.Towers.TargetType, Assembly-CSharp",
       "id": "TargetSelectedPoint",
       "isActionable": true,
       "actionOnCreate": true,
       "intID": -1,
+      "continueToNextPriority": false
+    },
+    {
+      "$type": "Il2CppAssets.Scripts.Models.Towers.TargetType, Assembly-CSharp",
+      "id": "Strong",
+      "isActionable": false,
+      "actionOnCreate": false,
+      "intID": 3,
       "continueToNextPriority": false
     }
   ],
@@ -263,13 +264,14 @@
     },
     {
       "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.ToggleFocusStanceModel, Assembly-CSharp",
-      "rangeMultiplier": 1.35,
+      "rangeMultiplier": 1.25,
       "rateMultiplier": 1.25,
       "projectilelifespanMultiplier": 1.1,
       "cooldown": 0.0,
       "mutatorId": "",
       "isUnique": false,
       "swapWeapon": false,
+      "weaponSwapsIds": [],
       "name": ""
     },
     {
@@ -292,6 +294,7 @@
         "useRoundTime": false,
         "name": "EffectModel_PlacementEffect"
       },
+      "createOnAirUnit": false,
       "name": "CreateEffectOnPlaceModel_Skywarden-031"
     },
     {
@@ -491,9 +494,9 @@
             "angle": 12.0,
             "offsetStart": 0.0,
             "offset": 0.0,
-            "sliceSize": 0.0,
             "useProjectileRotation": false,
             "useAirUnitRotation": false,
+            "sliceSize": 0.0,
             "count": 1,
             "behaviors": null,
             "name": ""
@@ -510,7 +513,7 @@
             },
             "id": "Projectile",
             "maxPierce": 1.0,
-            "pierce": 6.0,
+            "pierce": 5.0,
             "scale": 1.0,
             "ignoreBlockers": true,
             "usePointCollisionWithBloons": false,
@@ -621,6 +624,7 @@
                 "rotateToTarget": false,
                 "maxTurnAngle": 0.0,
                 "positionAboveMoabTypes": false,
+                "animCurve": null,
                 "collisionPass": 0,
                 "name": "ArriveAtTargetModel_Projectile"
               },
@@ -635,7 +639,7 @@
                   },
                   "id": "Explosion",
                   "maxPierce": -1.0,
-                  "pierce": 6.0,
+                  "pierce": 5.0,
                   "scale": 1.0,
                   "ignoreBlockers": false,
                   "usePointCollisionWithBloons": false,
@@ -728,7 +732,7 @@
                     },
                     {
                       "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.GalvanizedModel, Assembly-CSharp",
-                      "duration": 2.0,
+                      "duration": 3.0,
                       "radius": 30.0,
                       "turnStrength": 0.3,
                       "maxAngle": 160.0,
@@ -740,9 +744,10 @@
                         "Sharp",
                         "Shatter"
                       ],
+                      "emitCooldown": 1.0,
                       "overlayStageTwo": "Galvanised2",
                       "overlayStageThree": "Galvanised3",
-                      "stunDuration": 3.0,
+                      "stunDuration": 2.0,
                       "stunSpeedMultiplier": 0.0,
                       "stunDamage": 10.0,
                       "projectile": {
@@ -754,7 +759,7 @@
                         },
                         "id": "GalvanizedProjectile",
                         "maxPierce": -1.0,
-                        "pierce": 6.0,
+                        "pierce": 5.0,
                         "scale": 1.0,
                         "ignoreBlockers": true,
                         "usePointCollisionWithBloons": false,
@@ -770,7 +775,7 @@
                         "behaviors": [
                           {
                             "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.DamageModel, Assembly-CSharp",
-                            "damage": 5.0,
+                            "damage": 3.0,
                             "maxDamage": -1.0,
                             "distributeToChildren": true,
                             "overrideDistributeBlocker": false,
@@ -779,7 +784,7 @@
                             "immuneBloonPropertiesOriginal": 72,
                             "ignoreImmunityDestroy": false,
                             "ignoreDamageMultipliers": false,
-                            "CappedDamage": 5.0,
+                            "CappedDamage": 3.0,
                             "collisionPass": 0,
                             "name": "DamageModel_GalvanizedProjectile_"
                           },
@@ -984,6 +989,7 @@
                             "delayedReveal": 0.0,
                             "category": 16,
                             "isAnimationPaused": false,
+                            "lockDisplayDelayModification": false,
                             "name": "DisplayModel_ProjectileDisplay"
                           }
                         ],
@@ -1002,7 +1008,7 @@
                         "saveId": null,
                         "displayModel": null,
                         "cantCreateSubProjectiles": false,
-                        "CappedPierce": 6.0,
+                        "CappedPierce": 5.0,
                         "name": "ProjectileModel_GalvanizedProjectile"
                       },
                       "emission": {
@@ -1029,7 +1035,7 @@
                         "name": ""
                       },
                       "lifespanFrames": 0,
-                      "Lifespan": 2.0,
+                      "Lifespan": 3.0,
                       "overlayType": "Galvanised",
                       "collisionPass": 0,
                       "name": ""
@@ -1074,6 +1080,7 @@
                       "delayedReveal": 0.0,
                       "category": 16,
                       "isAnimationPaused": false,
+                      "lockDisplayDelayModification": false,
                       "name": "DisplayModel_ProjectileDisplay"
                     }
                   ],
@@ -1082,7 +1089,7 @@
                     0
                   ],
                   "canCollideWithBloons": true,
-                  "radius": 8.0,
+                  "radius": 10.0,
                   "vsBlockerRadius": 0.0,
                   "hasDamageModifiers": true,
                   "dontUseCollisionChecker": false,
@@ -1093,7 +1100,7 @@
                   "saveId": null,
                   "displayModel": null,
                   "cantCreateSubProjectiles": false,
-                  "CappedPierce": 6.0,
+                  "CappedPierce": 5.0,
                   "name": "ProjectileModel_Explosion"
                 },
                 "emission": {
@@ -1107,7 +1114,7 @@
                 "collideOnSubProjectile": false,
                 "passOnCollidedWith": false,
                 "distanceInterval": 10.0,
-                "piercePerInterval": 0.5,
+                "piercePerInterval": 1.0,
                 "radiusPerInterval": 1.0,
                 "collisionPass": 0,
                 "name": ""
@@ -1164,6 +1171,7 @@
                 "delayedReveal": 0.0,
                 "category": 16,
                 "isAnimationPaused": false,
+                "lockDisplayDelayModification": false,
                 "name": "DisplayModel_ProjectileDisplay"
               }
             ],
@@ -1195,6 +1203,7 @@
           "customStartCooldown": 0.0,
           "customStartCooldownFrames": 0,
           "animateOnMainAttack": false,
+          "storeTargetOnAnimationStart": true,
           "isStunned": false,
           "modelName": "ArcWeapon",
           "Rate": 1.55,
@@ -1211,6 +1220,7 @@
           "additionalRotation": 0,
           "rotateTower": true,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
@@ -1228,24 +1238,21 @@
         {
           "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetFirstPrioCamoModel, Assembly-CSharp",
           "isSelectable": true,
+          "cantPrioritiseCamoOverride": false,
           "isOnSubTower": false,
           "name": ""
         },
         {
           "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetLastPrioCamoModel, Assembly-CSharp",
           "isSelectable": true,
+          "cantPrioritiseCamoOverride": false,
           "isOnSubTower": false,
           "name": ""
         },
         {
           "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetClosePrioCamoModel, Assembly-CSharp",
           "isSelectable": true,
-          "isOnSubTower": false,
-          "name": ""
-        },
-        {
-          "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetStrongPrioCamoModel, Assembly-CSharp",
-          "isSelectable": true,
+          "cantPrioritiseCamoOverride": false,
           "isOnSubTower": false,
           "name": ""
         },
@@ -1269,6 +1276,14 @@
           "alwaysShowTarget": false,
           "projectileToExpireOnTargetChangeModel": null,
           "useTerrainHeight": true,
+          "hidePrevious": false,
+          "isOnSubTower": false,
+          "name": ""
+        },
+        {
+          "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetStrongPrioCamoModel, Assembly-CSharp",
+          "isSelectable": true,
+          "cantPrioritiseCamoOverride": false,
           "isOnSubTower": false,
           "name": ""
         }
@@ -1292,7 +1307,7 @@
       "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.DamageBasedAttackSpeedModel, Assembly-CSharp",
       "damageThreshold": 1.0,
       "increasePerThreshold": 0.05,
-      "maxStacks": 20,
+      "maxStacks": 15,
       "maxTimeInFramesWithoutDamage": 120,
       "damageCap": 1.0,
       "name": ""
@@ -1321,6 +1336,7 @@
       "delayedReveal": 0.0,
       "category": 4,
       "isAnimationPaused": false,
+      "lockDisplayDelayModification": false,
       "name": "DisplayModel_TowerDisplay"
     }
   ],

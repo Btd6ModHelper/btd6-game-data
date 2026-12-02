@@ -166,6 +166,7 @@
   "useAirUnitHeight": false,
   "isTransformedTower": false,
   "cantBeStunned": false,
+  "cantBeFrozen": false,
   "_powerProTowerModel": null,
   "frontierId": -1,
   "towerSize": 0,
@@ -218,6 +219,7 @@
         "useRoundTime": false,
         "name": "EffectModel_PlacementEffect"
       },
+      "createOnAirUnit": false,
       "name": "CreateEffectOnPlaceModel_IceMonkey-200"
     },
     {
@@ -404,10 +406,11 @@
             "multiplier": 0.5,
             "chance": 0.0,
             "dontRemoveOnBloonDegrade": false,
+            "checkFilterBeforeApplying": false,
             "Lifespan": 9999999.0,
             "Multiplier": 0.5,
             "overlayType": "",
-            "collisionPass": -1,
+            "collisionPass": 1,
             "name": "SlowModel_Permafrost"
           },
           {
@@ -478,17 +481,18 @@
               "name": "DamageModel_BaseProjectile_Snapfreeze"
             },
             "canFreezeMoabs": false,
+            "bossImmunity": false,
             "cascadeMutators": true,
             "growBlockModel": {
               "$type": "Il2CppAssets.Scripts.Models.Bloons.Behaviors.GrowBlockModel, Assembly-CSharp",
               "name": "GrowBlockModel_FreezeGrowBlock"
             },
-            "applyAfterDamage": false,
+            "applyAfterDamage": true,
             "lifespan": 1.5,
             "lifespanFrames": 0,
             "Lifespan": 1.5,
             "overlayType": "Ice",
-            "collisionPass": -1,
+            "collisionPass": 1,
             "name": "FreezeModel_Ice"
           },
           {
@@ -542,12 +546,13 @@
             "delayedReveal": 0.0,
             "category": 16,
             "isAnimationPaused": false,
+            "lockDisplayDelayModification": false,
             "name": "DisplayModel_ProjectileDisplay"
           }
         ],
         "collisionPasses": [
-          -1,
-          0
+          0,
+          1
         ],
         "canCollideWithBloons": true,
         "radius": 20.0,
@@ -806,10 +811,11 @@
                 "multiplier": 0.5,
                 "chance": 0.0,
                 "dontRemoveOnBloonDegrade": false,
+                "checkFilterBeforeApplying": false,
                 "Lifespan": 9999999.0,
                 "Multiplier": 0.5,
                 "overlayType": "",
-                "collisionPass": -1,
+                "collisionPass": 1,
                 "name": "SlowModel_Permafrost"
               },
               {
@@ -880,17 +886,18 @@
                   "name": "DamageModel_BaseProjectile_Snapfreeze"
                 },
                 "canFreezeMoabs": false,
+                "bossImmunity": false,
                 "cascadeMutators": true,
                 "growBlockModel": {
                   "$type": "Il2CppAssets.Scripts.Models.Bloons.Behaviors.GrowBlockModel, Assembly-CSharp",
                   "name": "GrowBlockModel_FreezeGrowBlock"
                 },
-                "applyAfterDamage": false,
+                "applyAfterDamage": true,
                 "lifespan": 1.5,
                 "lifespanFrames": 0,
                 "Lifespan": 1.5,
                 "overlayType": "Ice",
-                "collisionPass": -1,
+                "collisionPass": 1,
                 "name": "FreezeModel_Ice"
               },
               {
@@ -944,12 +951,13 @@
                 "delayedReveal": 0.0,
                 "category": 16,
                 "isAnimationPaused": false,
+                "lockDisplayDelayModification": false,
                 "name": "DisplayModel_ProjectileDisplay"
               }
             ],
             "collisionPasses": [
-              -1,
-              0
+              0,
+              1
             ],
             "canCollideWithBloons": true,
             "radius": 20.0,
@@ -1062,6 +1070,7 @@
           "customStartCooldown": 0.0,
           "customStartCooldownFrames": 0,
           "animateOnMainAttack": false,
+          "storeTargetOnAnimationStart": false,
           "isStunned": false,
           "modelName": "Weapon",
           "Rate": 2.4,
@@ -1138,6 +1147,7 @@
       "delayedReveal": 0.0,
       "category": 4,
       "isAnimationPaused": false,
+      "lockDisplayDelayModification": false,
       "name": "DisplayModel_TowerDisplay"
     }
   ],

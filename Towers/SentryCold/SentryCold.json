@@ -161,6 +161,7 @@
   "useAirUnitHeight": false,
   "isTransformedTower": false,
   "cantBeStunned": false,
+  "cantBeFrozen": false,
   "_powerProTowerModel": null,
   "frontierId": -1,
   "towerSize": 0,
@@ -221,6 +222,8 @@
       "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.TowerExpireModel, Assembly-CSharp",
       "expireOnRoundComplete": false,
       "expireOnDefeatScreen": false,
+      "buffLocsName": "",
+      "buffIconName": "",
       "lifespan": 25.0,
       "lifespanFrames": 0,
       "rounds": 0,
@@ -265,6 +268,7 @@
         "useRoundTime": false,
         "name": ""
       },
+      "createOnAirUnit": false,
       "name": "CreateEffectOnPlaceModel_SentryCold"
     },
     {
@@ -560,6 +564,7 @@
                         "name": "DamageModel_Explosion_"
                       },
                       "canFreezeMoabs": false,
+                      "bossImmunity": false,
                       "cascadeMutators": true,
                       "growBlockModel": {
                         "$type": "Il2CppAssets.Scripts.Models.Bloons.Behaviors.GrowBlockModel, Assembly-CSharp",
@@ -571,7 +576,7 @@
                       "Lifespan": 1.5,
                       "overlayType": "Ice",
                       "collisionPass": -1,
-                      "name": ""
+                      "name": "FreezeModel_FreezeModel"
                     },
                     {
                       "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.SlowModel, Assembly-CSharp",
@@ -591,6 +596,7 @@
                       "multiplier": 0.5,
                       "chance": 0.0,
                       "dontRemoveOnBloonDegrade": false,
+                      "checkFilterBeforeApplying": false,
                       "Lifespan": 9999999.0,
                       "Multiplier": 0.5,
                       "overlayType": "",
@@ -636,6 +642,7 @@
                       "delayedReveal": 0.0,
                       "category": 16,
                       "isAnimationPaused": false,
+                      "lockDisplayDelayModification": false,
                       "name": "DisplayModel_ProjectileDisplay"
                     }
                   ],
@@ -666,6 +673,8 @@
                 "passOnCollidedWith": false,
                 "dontCreateAtBloon": false,
                 "passOnDirectionToContact": false,
+                "useChance": false,
+                "chance": 0.0,
                 "collisionPass": 0,
                 "name": ""
               },
@@ -729,6 +738,7 @@
                 "delayedReveal": 0.0,
                 "category": 16,
                 "isAnimationPaused": false,
+                "lockDisplayDelayModification": false,
                 "name": "DisplayModel_ProjectileDisplay"
               }
             ],
@@ -760,6 +770,7 @@
           "customStartCooldown": 0.0,
           "customStartCooldownFrames": 0,
           "animateOnMainAttack": false,
+          "storeTargetOnAnimationStart": false,
           "isStunned": false,
           "modelName": "Weapon",
           "Rate": 1.5,
@@ -776,6 +787,7 @@
           "additionalRotation": 0,
           "rotateTower": false,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
@@ -850,6 +862,7 @@
           "delayedReveal": 0.0,
           "category": 1,
           "isAnimationPaused": false,
+          "lockDisplayDelayModification": false,
           "name": "DisplayModel_AttackDisplay"
         }
       ],
@@ -892,6 +905,7 @@
       "delayedReveal": 0.0,
       "category": 4,
       "isAnimationPaused": false,
+      "lockDisplayDelayModification": false,
       "name": "DisplayModel_TowerDisplay"
     }
   ],

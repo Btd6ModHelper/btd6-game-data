@@ -175,6 +175,7 @@
   "useAirUnitHeight": false,
   "isTransformedTower": false,
   "cantBeStunned": false,
+  "cantBeFrozen": false,
   "_powerProTowerModel": null,
   "frontierId": -1,
   "towerSize": 0,
@@ -251,6 +252,7 @@
         "useRoundTime": false,
         "name": "EffectModel_PlacementEffect"
       },
+      "createOnAirUnit": false,
       "name": "CreateEffectOnPlaceModel_Desperado-150"
     },
     {
@@ -459,7 +461,7 @@
               "AssetGUID": null
             },
             "id": "Projectile",
-            "maxPierce": 0.0,
+            "maxPierce": 1.0,
             "pierce": 1.0,
             "scale": 1.0,
             "ignoreBlockers": true,
@@ -624,6 +626,7 @@
                       "delayedReveal": 0.0,
                       "category": 16,
                       "isAnimationPaused": false,
+                      "lockDisplayDelayModification": false,
                       "name": "DisplayModel_ProjectileDisplay"
                     }
                   ],
@@ -653,6 +656,8 @@
                 "passOnCollidedWith": false,
                 "dontCreateAtBloon": false,
                 "passOnDirectionToContact": false,
+                "useChance": false,
+                "chance": 0.0,
                 "collisionPass": 0,
                 "name": ""
               },
@@ -668,7 +673,6 @@
                   {
                     "$type": "Il2CppAssets.Scripts.Models.Bloons.Behaviors.DesperadoMarkModel, Assembly-CSharp",
                     "desperadoDamageMultiplier": 2.0,
-                    "popCashMultiplier": 2.0,
                     "name": "DesperadoMark"
                   }
                 ],
@@ -686,6 +690,44 @@
                 "overlayType": "DesperadoMark2Overlay",
                 "collisionPass": 1,
                 "name": ""
+              },
+              {
+                "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.AddBehaviorToBloonModel, Assembly-CSharp",
+                "mutationId": "DesperadoCashGain",
+                "layers": 1,
+                "lifespan": 9999999.0,
+                "lifespanFrames": 0,
+                "filter": null,
+                "filters": null,
+                "behaviors": [
+                  {
+                    "$type": "Il2CppAssets.Scripts.Models.Bloons.Behaviors.GiveCashOnPopModel, Assembly-CSharp",
+                    "flatCashAmount": 0.0,
+                    "cashMultiplier": 1.0,
+                    "assetId": {
+                      "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
+                      "guidRef": null,
+                      "AssetGUID": null
+                    },
+                    "lifespan": 0.0,
+                    "allowDoubleCash": true,
+                    "name": "DesperadoCashGain"
+                  }
+                ],
+                "isUnique": true,
+                "lastAppliesFirst": false,
+                "collideThisFrame": false,
+                "cascadeMutators": false,
+                "glueLevel": 0,
+                "applyOnlyIfDamaged": false,
+                "stackCount": 0,
+                "dontCopy": false,
+                "parentDamageModel": null,
+                "chance": 0.0,
+                "dontRemoveOnBloonDegrade": true,
+                "overlayType": "",
+                "collisionPass": 1,
+                "name": "AddBehaviorToBloonModel_DesperadoGiveCash"
               },
               {
                 "$type": "Il2CppAssets.Scripts.Models.GenericBehaviors.DisplayModel, Assembly-CSharp",
@@ -711,6 +753,7 @@
                 "delayedReveal": 0.0,
                 "category": 16,
                 "isAnimationPaused": false,
+                "lockDisplayDelayModification": false,
                 "name": "DisplayModel_ProjectileDisplay"
               }
             ],
@@ -782,7 +825,7 @@
               "$type": "Il2CppAssets.Scripts.Models.Towers.Weapons.Behaviors.CritRollWithDistanceModel, Assembly-CSharp",
               "bonusPerDistance": 0.0025,
               "damageAdditive": 0.0,
-              "damageMultiplier": 8.0,
+              "damageMultiplier": 6.0,
               "chance": 0.025,
               "display": {
                 "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
@@ -800,6 +843,7 @@
           "customStartCooldown": 0.0,
           "customStartCooldownFrames": 0,
           "animateOnMainAttack": false,
+          "storeTargetOnAnimationStart": false,
           "isStunned": false,
           "modelName": "Weapon",
           "Rate": 1.2,
@@ -816,6 +860,7 @@
           "additionalRotation": 0,
           "rotateTower": true,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
@@ -840,6 +885,7 @@
           "isSelectable": true,
           "canTargetMarked": true,
           "canPrioritiseCamo": true,
+          "cantPrioritiseCamoOverride": false,
           "isOnSubTower": false,
           "name": ""
         },
@@ -848,6 +894,7 @@
           "isSelectable": true,
           "canTargetMarked": true,
           "canPrioritiseCamo": true,
+          "cantPrioritiseCamoOverride": false,
           "isOnSubTower": false,
           "name": ""
         },
@@ -856,6 +903,7 @@
           "isSelectable": true,
           "canTargetMarked": true,
           "canPrioritiseCamo": true,
+          "cantPrioritiseCamoOverride": false,
           "isOnSubTower": false,
           "name": ""
         },
@@ -864,6 +912,7 @@
           "isSelectable": true,
           "canTargetMarked": true,
           "canPrioritiseCamo": true,
+          "cantPrioritiseCamoOverride": false,
           "isOnSubTower": false,
           "name": ""
         }
@@ -1064,6 +1113,7 @@
                 "delayedReveal": 0.0,
                 "category": 16,
                 "isAnimationPaused": false,
+                "lockDisplayDelayModification": false,
                 "name": "DisplayModel_ProjectileDisplay"
               }
             ],
@@ -1126,7 +1176,7 @@
               "$type": "Il2CppAssets.Scripts.Models.Towers.Weapons.Behaviors.CritRollWithDistanceModel, Assembly-CSharp",
               "bonusPerDistance": 0.0039999997,
               "damageAdditive": 0.0,
-              "damageMultiplier": 8.0,
+              "damageMultiplier": 6.0,
               "chance": 0.025,
               "display": {
                 "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
@@ -1201,6 +1251,7 @@
           "customStartCooldown": 0.0,
           "customStartCooldownFrames": 0,
           "animateOnMainAttack": false,
+          "storeTargetOnAnimationStart": false,
           "isStunned": false,
           "modelName": "Weapon",
           "Rate": 3.18,
@@ -1217,6 +1268,7 @@
           "additionalRotation": 0,
           "rotateTower": true,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
@@ -1236,6 +1288,7 @@
           "isSelectable": false,
           "canTargetMarked": true,
           "canPrioritiseCamo": true,
+          "cantPrioritiseCamoOverride": false,
           "isOnSubTower": false,
           "name": ""
         },
@@ -1244,6 +1297,7 @@
           "isSelectable": false,
           "canTargetMarked": true,
           "canPrioritiseCamo": true,
+          "cantPrioritiseCamoOverride": false,
           "isOnSubTower": false,
           "name": ""
         },
@@ -1252,6 +1306,7 @@
           "isSelectable": false,
           "canTargetMarked": true,
           "canPrioritiseCamo": true,
+          "cantPrioritiseCamoOverride": false,
           "isOnSubTower": false,
           "name": ""
         },
@@ -1260,6 +1315,7 @@
           "isSelectable": false,
           "canTargetMarked": true,
           "canPrioritiseCamo": true,
+          "cantPrioritiseCamoOverride": false,
           "isOnSubTower": false,
           "name": ""
         },
@@ -1455,7 +1511,6 @@
                   {
                     "$type": "Il2CppAssets.Scripts.Models.Bloons.Behaviors.DesperadoMarkModel, Assembly-CSharp",
                     "desperadoDamageMultiplier": 2.0,
-                    "popCashMultiplier": 2.0,
                     "name": "DesperadoMark"
                   }
                 ],
@@ -1473,6 +1528,44 @@
                 "overlayType": "DesperadoMark2Overlay",
                 "collisionPass": 1,
                 "name": ""
+              },
+              {
+                "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.AddBehaviorToBloonModel, Assembly-CSharp",
+                "mutationId": "DesperadoCashGain",
+                "layers": 1,
+                "lifespan": 9999999.0,
+                "lifespanFrames": 0,
+                "filter": null,
+                "filters": null,
+                "behaviors": [
+                  {
+                    "$type": "Il2CppAssets.Scripts.Models.Bloons.Behaviors.GiveCashOnPopModel, Assembly-CSharp",
+                    "flatCashAmount": 0.0,
+                    "cashMultiplier": 1.0,
+                    "assetId": {
+                      "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
+                      "guidRef": null,
+                      "AssetGUID": null
+                    },
+                    "lifespan": 0.0,
+                    "allowDoubleCash": true,
+                    "name": "DesperadoCashGain"
+                  }
+                ],
+                "isUnique": true,
+                "lastAppliesFirst": false,
+                "collideThisFrame": false,
+                "cascadeMutators": false,
+                "glueLevel": 0,
+                "applyOnlyIfDamaged": false,
+                "stackCount": 0,
+                "dontCopy": false,
+                "parentDamageModel": null,
+                "chance": 0.0,
+                "dontRemoveOnBloonDegrade": true,
+                "overlayType": "",
+                "collisionPass": 1,
+                "name": "AddBehaviorToBloonModel_DesperadoGiveCash"
               },
               {
                 "$type": "Il2CppAssets.Scripts.Models.GenericBehaviors.DisplayModel, Assembly-CSharp",
@@ -1498,6 +1591,7 @@
                 "delayedReveal": 0.0,
                 "category": 16,
                 "isAnimationPaused": false,
+                "lockDisplayDelayModification": false,
                 "name": "DisplayModel_ProjectileDisplay"
               }
             ],
@@ -1536,6 +1630,7 @@
           "customStartCooldown": 0.0,
           "customStartCooldownFrames": 0,
           "animateOnMainAttack": false,
+          "storeTargetOnAnimationStart": false,
           "isStunned": false,
           "modelName": "Weapon",
           "Rate": 3.0,
@@ -1552,6 +1647,7 @@
           "additionalRotation": 0,
           "rotateTower": true,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
@@ -1580,6 +1676,7 @@
           "isSelectable": false,
           "canTargetMarked": true,
           "canPrioritiseCamo": true,
+          "cantPrioritiseCamoOverride": false,
           "isOnSubTower": false,
           "name": ""
         },
@@ -1588,6 +1685,7 @@
           "isSelectable": false,
           "canTargetMarked": true,
           "canPrioritiseCamo": true,
+          "cantPrioritiseCamoOverride": false,
           "isOnSubTower": false,
           "name": ""
         },
@@ -1596,6 +1694,7 @@
           "isSelectable": false,
           "canTargetMarked": true,
           "canPrioritiseCamo": true,
+          "cantPrioritiseCamoOverride": false,
           "isOnSubTower": false,
           "name": ""
         },
@@ -1604,6 +1703,7 @@
           "isSelectable": false,
           "canTargetMarked": true,
           "canPrioritiseCamo": true,
+          "cantPrioritiseCamoOverride": false,
           "isOnSubTower": false,
           "name": ""
         }
@@ -1706,7 +1806,6 @@
                         {
                           "$type": "Il2CppAssets.Scripts.Models.Bloons.Behaviors.DesperadoMarkModel, Assembly-CSharp",
                           "desperadoDamageMultiplier": 2.0,
-                          "popCashMultiplier": 2.0,
                           "name": "DesperadoMark"
                         }
                       ],
@@ -1729,6 +1828,44 @@
                       "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.MarkedToPopProjectileBehaviorModel, Assembly-CSharp",
                       "collisionPass": 0,
                       "name": ""
+                    },
+                    {
+                      "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.AddBehaviorToBloonModel, Assembly-CSharp",
+                      "mutationId": "DesperadoCashGain",
+                      "layers": 1,
+                      "lifespan": 9999999.0,
+                      "lifespanFrames": 0,
+                      "filter": null,
+                      "filters": null,
+                      "behaviors": [
+                        {
+                          "$type": "Il2CppAssets.Scripts.Models.Bloons.Behaviors.GiveCashOnPopModel, Assembly-CSharp",
+                          "flatCashAmount": 0.0,
+                          "cashMultiplier": 1.0,
+                          "assetId": {
+                            "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
+                            "guidRef": null,
+                            "AssetGUID": null
+                          },
+                          "lifespan": 0.0,
+                          "allowDoubleCash": true,
+                          "name": "DesperadoCashGain"
+                        }
+                      ],
+                      "isUnique": true,
+                      "lastAppliesFirst": false,
+                      "collideThisFrame": false,
+                      "cascadeMutators": false,
+                      "glueLevel": 0,
+                      "applyOnlyIfDamaged": false,
+                      "stackCount": 0,
+                      "dontCopy": false,
+                      "parentDamageModel": null,
+                      "chance": 0.0,
+                      "dontRemoveOnBloonDegrade": true,
+                      "overlayType": "",
+                      "collisionPass": 1,
+                      "name": "AddBehaviorToBloonModel_DesperadoGiveCash"
                     },
                     {
                       "$type": "Il2CppAssets.Scripts.Models.GenericBehaviors.DisplayModel, Assembly-CSharp",
@@ -1754,6 +1891,7 @@
                       "delayedReveal": 0.0,
                       "category": 16,
                       "isAnimationPaused": false,
+                      "lockDisplayDelayModification": false,
                       "name": "DisplayModel_ProjectileDisplay"
                     }
                   ],
@@ -1793,6 +1931,7 @@
                 "customStartCooldown": 0.0,
                 "customStartCooldownFrames": 0,
                 "animateOnMainAttack": false,
+                "storeTargetOnAnimationStart": false,
                 "isStunned": false,
                 "modelName": "Weapon",
                 "Rate": 0.2,
@@ -1809,6 +1948,7 @@
                 "additionalRotation": 0,
                 "rotateTower": false,
                 "useMainAttackRotation": false,
+                "ignoreMainAttackIfPaused": false,
                 "name": ""
               },
               {
@@ -1841,6 +1981,7 @@
                 "isSelectable": false,
                 "canTargetMarked": true,
                 "canPrioritiseCamo": true,
+                "cantPrioritiseCamoOverride": false,
                 "isOnSubTower": false,
                 "name": ""
               },
@@ -1849,6 +1990,7 @@
                 "isSelectable": false,
                 "canTargetMarked": true,
                 "canPrioritiseCamo": true,
+                "cantPrioritiseCamoOverride": false,
                 "isOnSubTower": false,
                 "name": ""
               },
@@ -1857,6 +1999,7 @@
                 "isSelectable": false,
                 "canTargetMarked": true,
                 "canPrioritiseCamo": true,
+                "cantPrioritiseCamoOverride": false,
                 "isOnSubTower": false,
                 "name": ""
               },
@@ -1865,6 +2008,7 @@
                 "isSelectable": false,
                 "canTargetMarked": true,
                 "canPrioritiseCamo": true,
+                "cantPrioritiseCamoOverride": false,
                 "isOnSubTower": false,
                 "name": ""
               }
@@ -1986,6 +2130,7 @@
                       "delayedReveal": 0.0,
                       "category": 16,
                       "isAnimationPaused": false,
+                      "lockDisplayDelayModification": false,
                       "name": "DisplayModel_ProjectileDisplay"
                     }
                   ],
@@ -2048,7 +2193,7 @@
                     "$type": "Il2CppAssets.Scripts.Models.Towers.Weapons.Behaviors.CritRollWithDistanceModel, Assembly-CSharp",
                     "bonusPerDistance": 0.0025,
                     "damageAdditive": 0.0,
-                    "damageMultiplier": 8.0,
+                    "damageMultiplier": 6.0,
                     "chance": 0.025,
                     "display": {
                       "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
@@ -2123,6 +2268,7 @@
                 "customStartCooldown": 0.0,
                 "customStartCooldownFrames": 0,
                 "animateOnMainAttack": false,
+                "storeTargetOnAnimationStart": false,
                 "isStunned": false,
                 "modelName": "Weapon",
                 "Rate": 0.05,
@@ -2139,6 +2285,7 @@
                 "additionalRotation": 0,
                 "rotateTower": true,
                 "useMainAttackRotation": false,
+                "ignoreMainAttackIfPaused": false,
                 "name": ""
               },
               {
@@ -2171,6 +2318,7 @@
                 "isSelectable": false,
                 "canTargetMarked": true,
                 "canPrioritiseCamo": true,
+                "cantPrioritiseCamoOverride": false,
                 "isOnSubTower": false,
                 "name": ""
               },
@@ -2179,6 +2327,7 @@
                 "isSelectable": false,
                 "canTargetMarked": true,
                 "canPrioritiseCamo": true,
+                "cantPrioritiseCamoOverride": false,
                 "isOnSubTower": false,
                 "name": ""
               },
@@ -2187,6 +2336,7 @@
                 "isSelectable": false,
                 "canTargetMarked": true,
                 "canPrioritiseCamo": true,
+                "cantPrioritiseCamoOverride": false,
                 "isOnSubTower": false,
                 "name": ""
               },
@@ -2195,6 +2345,7 @@
                 "isSelectable": false,
                 "canTargetMarked": true,
                 "canPrioritiseCamo": true,
+                "cantPrioritiseCamoOverride": false,
                 "isOnSubTower": false,
                 "name": ""
               }
@@ -2295,6 +2446,7 @@
       "delayedReveal": 0.0,
       "category": 4,
       "isAnimationPaused": false,
+      "lockDisplayDelayModification": false,
       "name": "DisplayModel_TowerDisplay"
     }
   ],

@@ -81,7 +81,7 @@
     {
       "$type": "Il2CppAssets.Scripts.Models.Towers.Mods.ApplyModModel, Assembly-CSharp",
       "mod": "AcceleratedAerodarts",
-      "target": "MainProjectile,SpectreDartProjectile",
+      "target": "MainProjectile,SpectreDartProjectile,RedTippedDart",
       "name": "MonkeyAceUpgrades"
     },
     {
@@ -199,6 +199,7 @@
   "useAirUnitHeight": false,
   "isTransformedTower": false,
   "cantBeStunned": false,
+  "cantBeFrozen": false,
   "_powerProTowerModel": null,
   "frontierId": -1,
   "towerSize": 0,
@@ -610,6 +611,7 @@
         "useRoundTime": false,
         "name": "EffectModel_PlacementEffect"
       },
+      "createOnAirUnit": false,
       "name": "CreateEffectOnPlaceModel_MonkeyAce-Paragon"
     },
     {
@@ -648,10 +650,11 @@
             "angle": 360.0,
             "offsetStart": 0.0,
             "offset": 0.0,
-            "sliceSize": 0.0,
             "useProjectileRotation": false,
             "useAirUnitRotation": false,
+            "SliceSize": 0.0,
             "Count": 12,
+            "sliceSize": 0.0,
             "count": 12,
             "behaviors": null,
             "name": ""
@@ -837,6 +840,7 @@
                       "delayedReveal": 0.0,
                       "category": 16,
                       "isAnimationPaused": false,
+                      "lockDisplayDelayModification": false,
                       "name": "DisplayModel_ProjectileDisplay"
                     }
                   ],
@@ -945,6 +949,7 @@
                 "delayedReveal": 0.0,
                 "category": 16,
                 "isAnimationPaused": false,
+                "lockDisplayDelayModification": false,
                 "name": "DisplayModel_ProjectileDisplay"
               }
             ],
@@ -981,6 +986,7 @@
           "customStartCooldown": 0.0,
           "customStartCooldownFrames": 0,
           "animateOnMainAttack": false,
+          "storeTargetOnAnimationStart": false,
           "isStunned": false,
           "modelName": "Weapon",
           "Rate": 0.66,
@@ -1096,10 +1102,11 @@
             "angle": 360.0,
             "offsetStart": 0.0,
             "offset": 22.5,
-            "sliceSize": 0.0,
             "useProjectileRotation": false,
             "useAirUnitRotation": false,
+            "SliceSize": 0.0,
             "Count": 8,
+            "sliceSize": 0.0,
             "count": 8,
             "behaviors": null,
             "name": ""
@@ -1295,6 +1302,7 @@
                       "delayedReveal": 0.0,
                       "category": 16,
                       "isAnimationPaused": false,
+                      "lockDisplayDelayModification": false,
                       "name": "DisplayModel_ProjectileDisplay"
                     }
                   ],
@@ -1369,6 +1377,7 @@
                 "delayedReveal": 0.0,
                 "category": 16,
                 "isAnimationPaused": false,
+                "lockDisplayDelayModification": false,
                 "name": "DisplayModel_ProjectileDisplay"
               }
             ],
@@ -1405,6 +1414,7 @@
           "customStartCooldown": 0.0,
           "customStartCooldownFrames": 0,
           "animateOnMainAttack": false,
+          "storeTargetOnAnimationStart": false,
           "isStunned": false,
           "modelName": "Weapon",
           "Rate": 0.66,
@@ -1492,7 +1502,7 @@
               "guidRef": "dd95131fc40f98a4ab62ab8602356171",
               "AssetGUID": "dd95131fc40f98a4ab62ab8602356171"
             },
-            "id": "Projectile",
+            "id": "RedTippedDart",
             "maxPierce": 0.0,
             "pierce": 50.0,
             "scale": 1.0,
@@ -1521,7 +1531,7 @@
                 "ignoreDamageMultipliers": false,
                 "CappedDamage": 150.0,
                 "collisionPass": 0,
-                "name": "DamageModel_Projectile_"
+                "name": "DamageModel_RedTippedDart_"
               },
               {
                 "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.TravelStraitModel, Assembly-CSharp",
@@ -1532,7 +1542,7 @@
                 "Speed": 350.0,
                 "Lifespan": 1.2857143,
                 "collisionPass": 0,
-                "name": "TravelStraitModel_Projectile"
+                "name": "TravelStraitModel_RedTippedDart"
               },
               {
                 "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.ProjectileFilterModel, Assembly-CSharp",
@@ -1545,7 +1555,7 @@
                   }
                 ],
                 "collisionPass": 0,
-                "name": "ProjectileFilterModel_Projectile"
+                "name": "ProjectileFilterModel_RedTippedDart"
               },
               {
                 "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.DamageModifierForTagModel, Assembly-CSharp",
@@ -1559,7 +1569,7 @@
                 "applyOverMaxDamage": false,
                 "ignoreTag": false,
                 "collisionPass": 0,
-                "name": "DamageModifierForTagModel_Projectile"
+                "name": "DamageModifierForTagModel_RedTippedDart"
               },
               {
                 "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.TrackTargetModel, Assembly-CSharp",
@@ -1601,6 +1611,7 @@
                 "delayedReveal": 0.0,
                 "category": 16,
                 "isAnimationPaused": false,
+                "lockDisplayDelayModification": false,
                 "name": "DisplayModel_ProjectileDisplay"
               }
             ],
@@ -1620,7 +1631,7 @@
             "displayModel": null,
             "cantCreateSubProjectiles": false,
             "CappedPierce": 50.0,
-            "name": "ProjectileModel_Projectile"
+            "name": "ProjectileModel_RedTippedDart"
           },
           "fireWithoutTarget": false,
           "fireBetweenRounds": false,
@@ -1637,6 +1648,7 @@
           "customStartCooldown": 0.0,
           "customStartCooldownFrames": 0,
           "animateOnMainAttack": false,
+          "storeTargetOnAnimationStart": false,
           "isStunned": false,
           "modelName": "Weapon",
           "Rate": 0.11,
@@ -1882,6 +1894,7 @@
                       "multiplier": 0.0,
                       "chance": 0.0,
                       "dontRemoveOnBloonDegrade": false,
+                      "checkFilterBeforeApplying": false,
                       "Lifespan": 8.0,
                       "Multiplier": 0.0,
                       "overlayType": "Stun",
@@ -1962,6 +1975,7 @@
                       "delayedReveal": 0.0,
                       "category": 16,
                       "isAnimationPaused": false,
+                      "lockDisplayDelayModification": false,
                       "name": "DisplayModel_ProjectileDisplay"
                     }
                   ],
@@ -2021,6 +2035,7 @@
                 "delayedReveal": 0.0,
                 "category": 16,
                 "isAnimationPaused": false,
+                "lockDisplayDelayModification": false,
                 "name": "DisplayModel_ProjectileDisplay"
               }
             ],
@@ -2155,6 +2170,7 @@
       "selectableRadius": 0.0,
       "blocksPlacement": false,
       "blockingRadius": 0.0,
+      "delayedReveal": 0.0,
       "name": "AirUnitModel_Plane_"
     },
     {
@@ -2181,6 +2197,7 @@
       "delayedReveal": 0.0,
       "category": 4,
       "isAnimationPaused": false,
+      "lockDisplayDelayModification": false,
       "name": "DisplayModel_TowerDisplay"
     }
   ],

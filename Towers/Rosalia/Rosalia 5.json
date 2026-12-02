@@ -1,8 +1,8 @@
 {
   "$type": "Il2CppAssets.Scripts.Models.Towers.TowerModel, Assembly-CSharp",
   "cost": 875.0,
-  "range": 60.0,
-  "ignoreBlockers": false,
+  "range": 50.0,
+  "ignoreBlockers": true,
   "isGlobalRange": false,
   "tier": 5,
   "tiers": [
@@ -69,7 +69,7 @@
     {
       "$type": "Il2CppAssets.Scripts.Models.Towers.Mods.ApplyModModel, Assembly-CSharp",
       "mod": "BigBloonBlueprints",
-      "target": "EnergyProjectile,GrenadeProjectile,PalmBlastProjectile,PalmBlastExplosion,ScatterExplosion",
+      "target": "EnergyProjectile,GrenadeProjectile,PalmBlastProjectile,PalmBlastExplosion",
       "name": "RosaliaUpgrades"
     },
     {
@@ -228,6 +228,7 @@
   "useAirUnitHeight": false,
   "isTransformedTower": false,
   "cantBeStunned": false,
+  "cantBeFrozen": false,
   "_powerProTowerModel": null,
   "frontierId": -1,
   "towerSize": 0,
@@ -310,6 +311,7 @@
         "useRoundTime": false,
         "name": "EffectModel_PlaceEffect"
       },
+      "createOnAirUnit": false,
       "name": "CreateEffectOnPlaceModel_Rosalia 5"
     },
     {
@@ -798,6 +800,7 @@
                 "delayedReveal": 0.0,
                 "category": 16,
                 "isAnimationPaused": false,
+                "lockDisplayDelayModification": false,
                 "name": "DisplayModel_ProjectileDisplay"
               }
             ],
@@ -919,6 +922,7 @@
                     "delayedReveal": 0.0,
                     "category": 16,
                     "isAnimationPaused": false,
+                    "lockDisplayDelayModification": false,
                     "name": "DisplayModel_ProjectileDisplay"
                   }
                 ],
@@ -1076,6 +1080,7 @@
                           "delayedReveal": 0.0,
                           "category": 16,
                           "isAnimationPaused": false,
+                          "lockDisplayDelayModification": false,
                           "name": "DisplayModel_ProjectileDisplay"
                         }
                       ],
@@ -1105,6 +1110,8 @@
                     "passOnCollidedWith": false,
                     "dontCreateAtBloon": false,
                     "passOnDirectionToContact": false,
+                    "useChance": false,
+                    "chance": 0.0,
                     "collisionPass": 0,
                     "name": ""
                   },
@@ -1244,6 +1251,7 @@
                     "delayedReveal": 0.0,
                     "category": 16,
                     "isAnimationPaused": false,
+                    "lockDisplayDelayModification": false,
                     "name": "DisplayModel_ProjectileDisplay"
                   }
                 ],
@@ -1353,13 +1361,6 @@
               "projBSound2": null,
               "projBSound3": null,
               "projBSound4": null,
-              "name": ""
-            },
-            {
-              "$type": "Il2CppAssets.Scripts.Models.Towers.Weapons.Behaviors.BloonsInRangeAttackSpeedModel, Assembly-CSharp",
-              "rateIncreasePerStack": 0.01,
-              "bloonsPerStack": 2,
-              "maxStacks": 25,
               "name": ""
             },
             {
@@ -1500,6 +1501,7 @@
                           "delayedReveal": 0.0,
                           "category": 16,
                           "isAnimationPaused": false,
+                          "lockDisplayDelayModification": false,
                           "name": "DisplayModel_ProjectileDisplay"
                         }
                       ],
@@ -1529,6 +1531,8 @@
                     "passOnCollidedWith": false,
                     "dontCreateAtBloon": false,
                     "passOnDirectionToContact": false,
+                    "useChance": false,
+                    "chance": 0.0,
                     "collisionPass": 0,
                     "name": ""
                   },
@@ -1668,6 +1672,7 @@
                     "delayedReveal": 0.0,
                     "category": 16,
                     "isAnimationPaused": false,
+                    "lockDisplayDelayModification": false,
                     "name": "DisplayModel_ProjectileDisplay"
                   }
                 ],
@@ -1712,9 +1717,9 @@
                 "useRoundTime": false,
                 "name": "EffectModel_GrenadesChargedEffect"
               },
-              "effectMarkerX": 1.8,
-              "effectMarkerY": 6.75,
-              "effectMarkerZ": 7.44,
+              "effectMarkerX": 0.0,
+              "effectMarkerY": 0.0,
+              "effectMarkerZ": 0.0,
               "name": ""
             },
             {
@@ -1805,6 +1810,7 @@
                     "delayedReveal": 0.0,
                     "category": 16,
                     "isAnimationPaused": false,
+                    "lockDisplayDelayModification": false,
                     "name": "DisplayModel_ProjectileDisplay"
                   }
                 ],
@@ -1989,6 +1995,7 @@
                     "delayedReveal": 0.0,
                     "category": 16,
                     "isAnimationPaused": false,
+                    "lockDisplayDelayModification": false,
                     "name": "DisplayModel_ProjectileDisplay"
                   }
                 ],
@@ -2033,9 +2040,9 @@
                 "useRoundTime": false,
                 "name": "EffectModel_PalmBlastChargedEffect"
               },
-              "effectMarkerX": -1.8,
-              "effectMarkerY": 6.75,
-              "effectMarkerZ": 7.44,
+              "effectMarkerX": 0.0,
+              "effectMarkerY": 0.0,
+              "effectMarkerZ": 0.0,
               "name": ""
             }
           ],
@@ -2046,6 +2053,7 @@
           "customStartCooldown": 0.0,
           "customStartCooldownFrames": 0,
           "animateOnMainAttack": false,
+          "storeTargetOnAnimationStart": false,
           "isStunned": false,
           "modelName": "Weapon",
           "Rate": 1.0,
@@ -2086,6 +2094,7 @@
           "additionalRotation": 0,
           "rotateTower": true,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
@@ -2101,7 +2110,7 @@
           "name": ""
         }
       ],
-      "range": 40.0,
+      "range": 32.0,
       "targetProvider": null,
       "offsetX": 0.0,
       "offsetY": 0.0,
@@ -2110,7 +2119,7 @@
       "fireWithoutTarget": false,
       "framesBeforeRetarget": 0,
       "addsToSharedGrid": true,
-      "sharedGridRange": 60.0,
+      "sharedGridRange": 50.0,
       "drawRangeCircle": false,
       "disableOnCreate": false,
       "fixedRange": false,
@@ -2322,6 +2331,7 @@
                               "multiplier": 0.0,
                               "chance": 0.0,
                               "dontRemoveOnBloonDegrade": false,
+                              "checkFilterBeforeApplying": false,
                               "Lifespan": 1.0,
                               "Multiplier": 0.0,
                               "overlayType": "Stun",
@@ -2414,6 +2424,7 @@
                               "delayedReveal": 0.0,
                               "category": 16,
                               "isAnimationPaused": false,
+                              "lockDisplayDelayModification": false,
                               "name": "DisplayModel_ProjectileDisplay"
                             }
                           ],
@@ -2509,6 +2520,7 @@
                         "delayedReveal": 0.0,
                         "category": 16,
                         "isAnimationPaused": false,
+                        "lockDisplayDelayModification": false,
                         "name": "DisplayModel_ProjectileDisplay"
                       }
                     ],
@@ -2546,6 +2558,7 @@
                   "customStartCooldown": 0.0,
                   "customStartCooldownFrames": 0,
                   "animateOnMainAttack": false,
+                  "storeTargetOnAnimationStart": false,
                   "isStunned": false,
                   "modelName": "Weapon",
                   "Rate": 99999.0,
@@ -2677,12 +2690,12 @@
       "cooldownSpeedScale": 0.0,
       "animationOffset": 0.0,
       "animationOffsetFrames": 0,
-      "cooldown": 45.0,
+      "cooldown": 60.0,
       "cooldownFrames": 0,
       "CooldownSpeedScale": 0.0,
       "AnimationOffset": 0.0,
       "IsPassive": false,
-      "Cooldown": 45.0,
+      "Cooldown": 60.0,
       "name": "AbilityModel_ScatterMissileAbility"
     },
     {
@@ -2690,21 +2703,21 @@
       "behaviors": [
         {
           "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.RosaliaMovementModel, Assembly-CSharp",
-          "maxSpeed": 84.0,
+          "maxSpeed": 80.0,
           "rotationSpeed": 0.5,
-          "movementForceStart": 375.0,
-          "movementForceEnd": 165.0,
-          "movementForceEndSquared": 27225.0,
+          "movementForceStart": 475.0,
+          "movementForceEnd": 265.0,
+          "movementForceEndSquared": 70225.0,
           "brakeForce": 95.0,
-          "slowdownRadiusMax": 0.0,
-          "slowdownRadiusMaxSquared": 0.0,
+          "slowdownRadiusMax": 20.0,
+          "slowdownRadiusMaxSquared": 400.0,
           "slowdownRadiusMin": 0.0,
           "slowdownRadiusMinSquared": 0.0,
           "minVelocityCapScale": 0.01,
           "destinationYOffset": 0.0,
           "tiltAngle": 24.0,
-          "pursuitDistance": 38.0,
-          "groupingOffset": 24.0,
+          "pursuitDistance": 30.4,
+          "groupingOffset": 19.2,
           "jumpUpTime": 1.0,
           "jumpUpTimeFrames": 60.0,
           "jumpDownTime": 1.0,
@@ -2712,50 +2725,36 @@
           "jumpUpAnimationState": 1,
           "jumpRelocateAnimationState": 2,
           "jumpDownAnimationState": 3,
-          "jumpBlockerRadius": 6.0,
+          "jumpBlockerRadius": 0.0,
           "jumpSpeedScale": 1.5,
           "idleLaserPrefab": {
+            "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
+            "guidRef": "42bfa386854c1ca44847fc5ebed06cf6",
+            "AssetGUID": "42bfa386854c1ca44847fc5ebed06cf6"
+          },
+          "hoveringLaserPrefab": {
             "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
             "guidRef": "f6a59556d44f8cc4f96f71a78c711f65",
             "AssetGUID": "f6a59556d44f8cc4f96f71a78c711f65"
           },
-          "idleGrenadePrefab": {
+          "hoveringGrenadePrefab": {
             "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
             "guidRef": "f6f020dacbfd09547ac943ce9f8c6112",
             "AssetGUID": "f6f020dacbfd09547ac943ce9f8c6112"
           },
-          "jumpingLaserPrefab": {
-            "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
-            "guidRef": "7fcff54eb031b614085badf34e183d31",
-            "AssetGUID": "7fcff54eb031b614085badf34e183d31"
-          },
-          "jumpingGrenadePrefab": {
-            "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
-            "guidRef": "2d6a3236d914fd14298485277678d207",
-            "AssetGUID": "2d6a3236d914fd14298485277678d207"
-          },
-          "hoveringLaserPrefab": {
-            "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
-            "guidRef": null,
-            "AssetGUID": null
-          },
-          "hoveringGrenadePrefab": {
-            "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
-            "guidRef": null,
-            "AssetGUID": null
-          },
           "flightBoostLaserPrefab": {
             "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
-            "guidRef": null,
-            "AssetGUID": null
+            "guidRef": "4b9d9f00ebf09494a86e53fb5ac4860a",
+            "AssetGUID": "4b9d9f00ebf09494a86e53fb5ac4860a"
           },
           "flightBoostGrenadePrefab": {
             "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
-            "guidRef": null,
-            "AssetGUID": null
+            "guidRef": "9cc8fff6ba66a784b9c03ac0aa328201",
+            "AssetGUID": "9cc8fff6ba66a784b9c03ac0aa328201"
           },
           "noTargetSlowdownDistance": 30.0,
           "noTargetVelocityScale": 0.97,
+          "isGlobal": false,
           "jumpSound1": {
             "$type": "Il2CppAssets.Scripts.Models.Audio.SoundModel, Assembly-CSharp",
             "assetId": {
@@ -2806,14 +2805,15 @@
       ],
       "display": {
         "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
-        "guidRef": "f6a59556d44f8cc4f96f71a78c711f65",
-        "AssetGUID": "f6a59556d44f8cc4f96f71a78c711f65"
+        "guidRef": "f6f020dacbfd09547ac943ce9f8c6112",
+        "AssetGUID": "f6f020dacbfd09547ac943ce9f8c6112"
       },
       "displayScale": 1.0,
       "isAirUnitSelectable": true,
       "selectableRadius": 6.0,
-      "blocksPlacement": true,
-      "blockingRadius": 6.0,
+      "blocksPlacement": false,
+      "blockingRadius": 0.0,
+      "delayedReveal": 0.0,
       "name": "AirUnitModel_Rosalia_"
     },
     {
@@ -2823,7 +2823,7 @@
         {
           "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.RandomPositionModel, Assembly-CSharp",
           "minDistance": 4.0,
-          "maxDistance": 60.0,
+          "maxDistance": 50.0,
           "targetRadius": 4.0,
           "targetRadiusSquared": 0.0,
           "isSelectable": false,
@@ -2832,17 +2832,17 @@
           "areaType": "Land",
           "useInverted": true,
           "ignoreTerrain": false,
-          "idealDistanceWithinTrack": 24.0,
+          "idealDistanceWithinTrack": 19.2,
           "towerSet": "",
           "isOnSubTower": false,
           "name": ""
         }
       ],
-      "range": 60.0,
+      "range": 50.0,
       "targetProvider": {
         "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.RandomPositionModel, Assembly-CSharp",
         "minDistance": 4.0,
-        "maxDistance": 60.0,
+        "maxDistance": 50.0,
         "targetRadius": 4.0,
         "targetRadiusSquared": 0.0,
         "isSelectable": false,
@@ -2851,7 +2851,7 @@
         "areaType": "Land",
         "useInverted": true,
         "ignoreTerrain": false,
-        "idealDistanceWithinTrack": 24.0,
+        "idealDistanceWithinTrack": 19.2,
         "towerSet": "",
         "isOnSubTower": false,
         "name": ""
@@ -2868,6 +2868,37 @@
       "disableOnCreate": false,
       "fixedRange": false,
       "name": "AttackModel_RosaliaMoverAttack_"
+    },
+    {
+      "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.PierceSupportModel, Assembly-CSharp",
+      "pierce": 1.0,
+      "mutatorId": "TinkerTargetPierce",
+      "isUnique": true,
+      "filters": [
+        {
+          "$type": "Il2CppAssets.Scripts.Models.Towers.TowerFilters.FilterInBaseTowerIdModel, Assembly-CSharp",
+          "baseIds": [
+            "TackShooter",
+            "MonkeySub",
+            "MonkeyAce",
+            "HeliPilot",
+            "SpikeFactory",
+            "Bloonscrapper"
+          ],
+          "name": ""
+        }
+      ],
+      "isGlobal": false,
+      "isCustomRadius": false,
+      "customRadius": 0.0,
+      "appliesToOwningTower": false,
+      "showBuffIcon": false,
+      "buffLocsName": "",
+      "buffIconName": "",
+      "maxStackSize": 0,
+      "onlyShowBuffIfMutated": false,
+      "onlyAffectParagon": false,
+      "name": "PierceSupportModel_TinkerTargetSupport_"
     },
     {
       "$type": "Il2CppAssets.Scripts.Models.GenericBehaviors.DisplayModel, Assembly-CSharp",
@@ -2893,6 +2924,7 @@
       "delayedReveal": 0.0,
       "category": 4,
       "isAnimationPaused": false,
+      "lockDisplayDelayModification": false,
       "name": "DisplayModel_TowerDisplay"
     }
   ],

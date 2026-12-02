@@ -154,13 +154,18 @@
       "continueToNextPriority": false
     }
   ],
-  "paragonUpgrade": null,
+  "paragonUpgrade": {
+    "$type": "Il2CppAssets.Scripts.Models.Towers.Upgrades.UpgradePathModel, Assembly-CSharp",
+    "tower": "SniperMonkey-Paragon",
+    "upgrade": "SniperMonkey Paragon",
+    "name": "UpgradePathModel_UpgradePathModel"
+  },
   "isSubTower": false,
   "isBakable": true,
   "powerName": null,
   "showPowerTowerBuffs": false,
   "animationSpeed": 1.0,
-  "towerSelectionMenuThemeId": "Camo",
+  "towerSelectionMenuThemeId": "AmmoSwap",
   "secondarySelectionMenu": {
     "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
     "guidRef": null,
@@ -189,6 +194,7 @@
   "useAirUnitHeight": false,
   "isTransformedTower": false,
   "cantBeStunned": false,
+  "cantBeFrozen": false,
   "_powerProTowerModel": null,
   "frontierId": -1,
   "towerSize": 0,
@@ -312,6 +318,7 @@
         "useRoundTime": false,
         "name": "EffectModel_PlacementEffect"
       },
+      "createOnAirUnit": false,
       "name": "CreateEffectOnPlaceModel_SniperMonkey-250"
     },
     {
@@ -554,7 +561,7 @@
                   },
                   "id": "Shrapnel",
                   "maxPierce": 0.0,
-                  "pierce": 5.0,
+                  "pierce": 3.0,
                   "scale": 1.0,
                   "ignoreBlockers": false,
                   "usePointCollisionWithBloons": false,
@@ -645,6 +652,7 @@
                       "delayedReveal": 0.0,
                       "category": 16,
                       "isAnimationPaused": false,
+                      "lockDisplayDelayModification": false,
                       "name": "DisplayModel_ProjectileDisplay"
                     }
                   ],
@@ -663,7 +671,7 @@
                   "saveId": null,
                   "displayModel": null,
                   "cantCreateSubProjectiles": false,
-                  "CappedPierce": 5.0,
+                  "CappedPierce": 3.0,
                   "name": "ProjectileModel_Shrapnel"
                 },
                 "emission": {
@@ -671,10 +679,11 @@
                   "angle": 45.0,
                   "offsetStart": 0.0,
                   "offset": 0.0,
-                  "sliceSize": 0.0,
                   "useProjectileRotation": true,
                   "useAirUnitRotation": false,
+                  "SliceSize": 0.0,
                   "Count": 5,
+                  "sliceSize": 0.0,
                   "count": 5,
                   "behaviors": null,
                   "name": ""
@@ -802,6 +811,7 @@
                 "delayedReveal": 0.0,
                 "category": 16,
                 "isAnimationPaused": false,
+                "lockDisplayDelayModification": false,
                 "name": "DisplayModel_ProjectileDisplay"
               }
             ],
@@ -863,6 +873,7 @@
           "customStartCooldown": 0.0,
           "customStartCooldownFrames": 0,
           "animateOnMainAttack": false,
+          "storeTargetOnAnimationStart": false,
           "isStunned": false,
           "modelName": "Weapon",
           "Rate": 0.636,
@@ -879,6 +890,7 @@
           "additionalRotation": 0,
           "rotateTower": true,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
@@ -897,6 +909,7 @@
           "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetEliteTargettingModel, Assembly-CSharp",
           "isSelectable": true,
           "percentageThroughMap": 0.75,
+          "cantPrioritiseCamoOverride": false,
           "isOnSubTower": false,
           "name": ""
         },
@@ -907,24 +920,28 @@
         {
           "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetFirstPrioCamoModel, Assembly-CSharp",
           "isSelectable": true,
+          "cantPrioritiseCamoOverride": false,
           "isOnSubTower": false,
           "name": ""
         },
         {
           "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetLastPrioCamoModel, Assembly-CSharp",
           "isSelectable": true,
+          "cantPrioritiseCamoOverride": false,
           "isOnSubTower": false,
           "name": ""
         },
         {
           "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetClosePrioCamoModel, Assembly-CSharp",
           "isSelectable": true,
+          "cantPrioritiseCamoOverride": false,
           "isOnSubTower": false,
           "name": ""
         },
         {
           "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetStrongPrioCamoModel, Assembly-CSharp",
           "isSelectable": true,
+          "cantPrioritiseCamoOverride": false,
           "isOnSubTower": false,
           "name": ""
         }
@@ -947,12 +964,12 @@
     {
       "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Abilities.AbilityModel, Assembly-CSharp",
       "modelName": "Ability",
-      "displayName": "Supply Drop",
+      "displayName": "Supply Drop 5",
       "description": "Drops a crate full of cash.",
       "icon": {
         "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.SpriteReference, Il2CppNinjaKiwi.Common",
-        "guidRef": "625ae9a145fb447399e7a6b37235f75d",
-        "AssetGUID": "625ae9a145fb447399e7a6b37235f75d"
+        "guidRef": "8c1270b00e326734c87c3edc37e32eaf",
+        "AssetGUID": "8c1270b00e326734c87c3edc37e32eaf"
       },
       "behaviors": [
         {
@@ -978,8 +995,8 @@
                     "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.ProjectileModel, Assembly-CSharp",
                     "display": {
                       "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
-                      "guidRef": "d218ebda9cb3fac428c95550e9f51f43",
-                      "AssetGUID": "d218ebda9cb3fac428c95550e9f51f43"
+                      "guidRef": "939d1277e679ac740bfb6de5bc7a2476",
+                      "AssetGUID": "939d1277e679ac740bfb6de5bc7a2476"
                     },
                     "id": "Plane",
                     "maxPierce": 0.0,
@@ -1129,6 +1146,7 @@
                               "delayedReveal": 0.0,
                               "category": 16,
                               "isAnimationPaused": false,
+                              "lockDisplayDelayModification": false,
                               "name": "DisplayModel_ProjectileDisplay"
                             }
                           ],
@@ -1167,8 +1185,8 @@
                         "$type": "Il2CppAssets.Scripts.Models.GenericBehaviors.DisplayModel, Assembly-CSharp",
                         "display": {
                           "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
-                          "guidRef": "d218ebda9cb3fac428c95550e9f51f43",
-                          "AssetGUID": "d218ebda9cb3fac428c95550e9f51f43"
+                          "guidRef": "939d1277e679ac740bfb6de5bc7a2476",
+                          "AssetGUID": "939d1277e679ac740bfb6de5bc7a2476"
                         },
                         "layer": 0,
                         "positionOffset": {
@@ -1187,6 +1205,7 @@
                         "delayedReveal": 0.0,
                         "category": 16,
                         "isAnimationPaused": false,
+                        "lockDisplayDelayModification": false,
                         "name": "DisplayModel_ProjectileDisplay"
                       }
                     ],
@@ -1225,6 +1244,7 @@
                   "customStartCooldown": 0.0,
                   "customStartCooldownFrames": 0,
                   "animateOnMainAttack": false,
+                  "storeTargetOnAnimationStart": false,
                   "isStunned": false,
                   "modelName": "Weapon",
                   "Rate": 99999.0,
@@ -1324,6 +1344,20 @@
         {
           "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Abilities.Behaviors.ActivateAbilitiesOnAbilityModel, Assembly-CSharp",
           "abilityToFind": "Supply Drop",
+          "dontUseHighestTierAbilityIcon": true,
+          "name": "ActivateAbilitiesOnAbilityModel_Ability_"
+        },
+        {
+          "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Abilities.Behaviors.ToggleableAbilityBehaviorModel, Assembly-CSharp",
+          "toggleableAbilityId": "ammoSwap",
+          "startsToggledOn": true,
+          "syncAbilityCooldowns": true,
+          "name": ""
+        },
+        {
+          "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Abilities.Behaviors.ActivateAbilitiesOnAbilityModel, Assembly-CSharp",
+          "abilityToFind": "Supply Drop",
+          "dontUseHighestTierAbilityIcon": true,
           "name": "ActivateAbilitiesOnAbilityModel_Ability_"
         }
       ],
@@ -1361,12 +1395,497 @@
       "name": "AbilityModel_Ability"
     },
     {
+      "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Abilities.AbilityModel, Assembly-CSharp",
+      "modelName": "AmmoSwapAbility",
+      "displayName": "Tier5AmmoSwap",
+      "description": "AmmoSwap",
+      "icon": {
+        "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.SpriteReference, Il2CppNinjaKiwi.Common",
+        "guidRef": "fd1060323daa25142ab8850892a86a23",
+        "AssetGUID": "fd1060323daa25142ab8850892a86a23"
+      },
+      "behaviors": [
+        {
+          "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Abilities.Behaviors.SniperAmmoSwapBehaviorModel, Assembly-CSharp",
+          "mutationId": "Tier5SniperAmmoSwap",
+          "projectileDisplayToSwap": {
+            "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
+            "guidRef": "4f037aa86b2789a448901265ade0bff4",
+            "AssetGUID": "4f037aa86b2789a448901265ade0bff4"
+          },
+          "pierceIncrease": 3,
+          "lifeSpanMultiplier": 2.0,
+          "damageMultiplier": 2.0,
+          "overrideDamageType": true,
+          "newImmuneBloonProperties": 0,
+          "amtOfAttacksBeforeExpire": 24,
+          "abilityDuration": -1.0,
+          "abilityDurationFrames": 0,
+          "appliesToSelf": true,
+          "effectRange": -1.0,
+          "maxAmountOfTowersEffected": 3,
+          "towerBaseIdToTarget": "SniperMonkey",
+          "filterSpecificTowerPaths": true,
+          "towerTiers": [
+            0,
+            2,
+            0
+          ],
+          "includeHigherPaths": true,
+          "initialDelay": 3.6,
+          "initialDelayFrames": 0,
+          "towerBehaviorsToAdd": [
+            {
+              "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.SniperAmmoSwapTowerBehaviorModel, Assembly-CSharp",
+              "name": "SniperAmmoSwapTowerBehaviorModel_Tier5SniperAmmoSwap"
+            }
+          ],
+          "paragonProjectileBehaviorsToAdd": [],
+          "buffLocsName": "BuffIconSniperAmmo",
+          "buffIconName": "BuffIconSniperAmmo",
+          "mainMonkeyAbilityEffect": {
+            "$type": "Il2CppAssets.Scripts.Models.Effects.EffectModel, Assembly-CSharp",
+            "assetId": {
+              "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
+              "guidRef": "1bf827d0a79e2e541a198cbefa38130c",
+              "AssetGUID": "1bf827d0a79e2e541a198cbefa38130c"
+            },
+            "scale": 1.0,
+            "lifespan": 6.0,
+            "fullscreen": 0,
+            "useCenterPosition": false,
+            "useTransformPosition": false,
+            "useTransfromRotation": false,
+            "destroyOnTransformDestroy": false,
+            "alwaysUseAge": false,
+            "useRoundTime": false,
+            "name": "EffectModel_MainMonkeyAbilityEffect"
+          },
+          "secondaryMonkeyAbilityEffect": {
+            "$type": "Il2CppAssets.Scripts.Models.Effects.EffectModel, Assembly-CSharp",
+            "assetId": {
+              "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
+              "guidRef": "1bf827d0a79e2e541a198cbefa38130c",
+              "AssetGUID": "1bf827d0a79e2e541a198cbefa38130c"
+            },
+            "scale": 1.0,
+            "lifespan": 6.0,
+            "fullscreen": 0,
+            "useCenterPosition": false,
+            "useTransformPosition": false,
+            "useTransfromRotation": false,
+            "destroyOnTransformDestroy": false,
+            "alwaysUseAge": false,
+            "useRoundTime": false,
+            "name": "EffectModel_SecondaryMonkeyAbilityEffect"
+          },
+          "isParagon": false,
+          "AbilityDuration": -1.0,
+          "Initialdelay": 3.6,
+          "name": ""
+        },
+        {
+          "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Abilities.Behaviors.ActivateAttackModel, Assembly-CSharp",
+          "attacks": [
+            {
+              "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.AttackModel, Assembly-CSharp",
+              "weapons": [
+                {
+                  "$type": "Il2CppAssets.Scripts.Models.Towers.Weapons.WeaponModel, Assembly-CSharp",
+                  "animation": 2,
+                  "animationOffset": 0.0,
+                  "animationOffsetFrames": 0,
+                  "emission": {
+                    "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Emissions.SingleEmissionModel, Assembly-CSharp",
+                    "behaviors": null,
+                    "name": ""
+                  },
+                  "ejectX": 0.0,
+                  "ejectY": 0.0,
+                  "ejectZ": 0.0,
+                  "projectile": {
+                    "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.ProjectileModel, Assembly-CSharp",
+                    "display": {
+                      "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
+                      "guidRef": "939d1277e679ac740bfb6de5bc7a2476",
+                      "AssetGUID": "939d1277e679ac740bfb6de5bc7a2476"
+                    },
+                    "id": "Plane",
+                    "maxPierce": 0.0,
+                    "pierce": 9999999.0,
+                    "scale": 1.0,
+                    "ignoreBlockers": true,
+                    "usePointCollisionWithBloons": false,
+                    "canCollisionBeBlockedByMapLos": false,
+                    "filters": null,
+                    "behaviors": [
+                      {
+                        "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.AgeModel, Assembly-CSharp",
+                        "rounds": 9999999,
+                        "useRoundTime": false,
+                        "lifespan": 3.0,
+                        "lifespanFrames": 0,
+                        "endOfRoundClearBypassModel": null,
+                        "Lifespan": 3.0,
+                        "collisionPass": 0,
+                        "name": "AgeModel_Plane"
+                      },
+                      {
+                        "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.InstantModel, Assembly-CSharp",
+                        "destroyIfInvalid": false,
+                        "ignoreTargetZ": false,
+                        "dontFollowTarget": false,
+                        "collisionPass": 0,
+                        "name": ""
+                      },
+                      {
+                        "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.CreateProjectileOnExhaustFractionModel, Assembly-CSharp",
+                        "projectile": {
+                          "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.ProjectileModel, Assembly-CSharp",
+                          "display": {
+                            "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
+                            "guidRef": "f8a6a6edc505f84468510b2b96b34546",
+                            "AssetGUID": "f8a6a6edc505f84468510b2b96b34546"
+                          },
+                          "id": "Collectable",
+                          "maxPierce": 0.0,
+                          "pierce": 9999999.0,
+                          "scale": 1.0,
+                          "ignoreBlockers": true,
+                          "usePointCollisionWithBloons": false,
+                          "canCollisionBeBlockedByMapLos": false,
+                          "filters": [
+                            {
+                              "$type": "Il2CppAssets.Scripts.Models.Towers.Filters.FilterAllModel, Assembly-CSharp",
+                              "name": ""
+                            }
+                          ],
+                          "behaviors": [
+                            {
+                              "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.CreateSoundOnPickupModel, Assembly-CSharp",
+                              "sound": {
+                                "$type": "Il2CppAssets.Scripts.Models.Audio.SoundModel, Assembly-CSharp",
+                                "assetId": {
+                                  "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.AudioClipReference, Il2CppNinjaKiwi.Common",
+                                  "guidRef": "3d63e0b9466da2a41aa6c264db0cda08",
+                                  "AssetGUID": "3d63e0b9466da2a41aa6c264db0cda08"
+                                },
+                                "name": "SoundModel_UIGetGold"
+                              },
+                              "collisionPass": 0,
+                              "name": "CreateSoundOnPickupModel_Collectable"
+                            },
+                            {
+                              "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.AgeModel, Assembly-CSharp",
+                              "rounds": 9999999,
+                              "useRoundTime": false,
+                              "lifespan": 2.2,
+                              "lifespanFrames": 0,
+                              "endOfRoundClearBypassModel": null,
+                              "Lifespan": 2.2,
+                              "collisionPass": 0,
+                              "name": "AgeModel_Collectable"
+                            },
+                            {
+                              "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.ProjectileFilterModel, Assembly-CSharp",
+                              "filters": [
+                                {
+                                  "$type": "Il2CppAssets.Scripts.Models.Towers.Filters.FilterAllModel, Assembly-CSharp",
+                                  "name": ""
+                                }
+                              ],
+                              "collisionPass": 0,
+                              "name": "ProjectileFilterModel_Collectable"
+                            },
+                            {
+                              "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.CreateEffectOnExpireModel, Assembly-CSharp",
+                              "assetId": {
+                                "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
+                                "guidRef": null,
+                                "AssetGUID": null
+                              },
+                              "lifespan": 2.0,
+                              "fullscreen": 0,
+                              "randomRotation": false,
+                              "effectModel": {
+                                "$type": "Il2CppAssets.Scripts.Models.Effects.EffectModel, Assembly-CSharp",
+                                "assetId": {
+                                  "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
+                                  "guidRef": "93414f35558e30248850116cd25ddcc7",
+                                  "AssetGUID": "93414f35558e30248850116cd25ddcc7"
+                                },
+                                "scale": 1.0,
+                                "lifespan": 3.0,
+                                "fullscreen": 0,
+                                "useCenterPosition": false,
+                                "useTransformPosition": false,
+                                "useTransfromRotation": false,
+                                "destroyOnTransformDestroy": false,
+                                "alwaysUseAge": false,
+                                "useRoundTime": false,
+                                "name": ""
+                              },
+                              "useTargetPosition": false,
+                              "collisionPass": 0,
+                              "name": ""
+                            },
+                            {
+                              "$type": "Il2CppAssets.Scripts.Models.GenericBehaviors.DisplayModel, Assembly-CSharp",
+                              "display": {
+                                "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
+                                "guidRef": "f8a6a6edc505f84468510b2b96b34546",
+                                "AssetGUID": "f8a6a6edc505f84468510b2b96b34546"
+                              },
+                              "layer": 0,
+                              "positionOffset": {
+                                "$type": "Il2CppAssets.Scripts.Simulation.SMath.Vector3, Assembly-CSharp",
+                                "x": 0.0,
+                                "y": 0.0,
+                                "z": 0.0,
+                                "MagnitudeSquared": 0.0,
+                                "Magnitude": 0.0,
+                                "Rotation": 0.0,
+                                "SimToDispRotation": 180.0
+                              },
+                              "scale": 1.0,
+                              "ignoreRotation": false,
+                              "animationChanges": null,
+                              "delayedReveal": 0.0,
+                              "category": 16,
+                              "isAnimationPaused": false,
+                              "lockDisplayDelayModification": false,
+                              "name": "DisplayModel_ProjectileDisplay"
+                            }
+                          ],
+                          "collisionPasses": [
+                            0
+                          ],
+                          "canCollideWithBloons": false,
+                          "radius": 2.0,
+                          "vsBlockerRadius": 0.0,
+                          "hasDamageModifiers": false,
+                          "dontUseCollisionChecker": false,
+                          "checkCollisionInterval": 0.0,
+                          "checkCollisionIntervalFrames": 0,
+                          "ignoreNonTargetable": false,
+                          "ignorePierceExhaustion": false,
+                          "saveId": null,
+                          "displayModel": null,
+                          "cantCreateSubProjectiles": false,
+                          "CappedPierce": 9999999.0,
+                          "name": "ProjectileModel_Collectable"
+                        },
+                        "emission": {
+                          "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Emissions.SingleEmissionModel, Assembly-CSharp",
+                          "behaviors": null,
+                          "name": ""
+                        },
+                        "fraction": 0.5,
+                        "durationfraction": 0.45,
+                        "canCreateInBetweenRounds": true,
+                        "collideOnSubProjectile": false,
+                        "passOnCollidedWith": false,
+                        "collisionPass": 0,
+                        "name": ""
+                      },
+                      {
+                        "$type": "Il2CppAssets.Scripts.Models.GenericBehaviors.DisplayModel, Assembly-CSharp",
+                        "display": {
+                          "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
+                          "guidRef": "939d1277e679ac740bfb6de5bc7a2476",
+                          "AssetGUID": "939d1277e679ac740bfb6de5bc7a2476"
+                        },
+                        "layer": 0,
+                        "positionOffset": {
+                          "$type": "Il2CppAssets.Scripts.Simulation.SMath.Vector3, Assembly-CSharp",
+                          "x": 0.0,
+                          "y": 0.0,
+                          "z": 0.0,
+                          "MagnitudeSquared": 0.0,
+                          "Magnitude": 0.0,
+                          "Rotation": 0.0,
+                          "SimToDispRotation": 180.0
+                        },
+                        "scale": 1.0,
+                        "ignoreRotation": false,
+                        "animationChanges": null,
+                        "delayedReveal": 0.0,
+                        "category": 16,
+                        "isAnimationPaused": false,
+                        "lockDisplayDelayModification": false,
+                        "name": "DisplayModel_ProjectileDisplay"
+                      }
+                    ],
+                    "collisionPasses": [
+                      0
+                    ],
+                    "canCollideWithBloons": true,
+                    "radius": 2.0,
+                    "vsBlockerRadius": 0.0,
+                    "hasDamageModifiers": false,
+                    "dontUseCollisionChecker": true,
+                    "checkCollisionInterval": 0.0,
+                    "checkCollisionIntervalFrames": 0,
+                    "ignoreNonTargetable": false,
+                    "ignorePierceExhaustion": false,
+                    "saveId": null,
+                    "displayModel": null,
+                    "cantCreateSubProjectiles": false,
+                    "CappedPierce": 9999999.0,
+                    "name": "ProjectileModel_Plane"
+                  },
+                  "fireWithoutTarget": false,
+                  "fireBetweenRounds": true,
+                  "behaviors": [
+                    {
+                      "$type": "Il2CppAssets.Scripts.Models.Towers.Weapons.Behaviors.OffsetModel, Assembly-CSharp",
+                      "range": 360.0,
+                      "angleOffset": 0.0,
+                      "name": ""
+                    }
+                  ],
+                  "rate": 99999.0,
+                  "rateFrames": 0,
+                  "useAttackPosition": false,
+                  "startInCooldown": false,
+                  "customStartCooldown": 0.0,
+                  "customStartCooldownFrames": 0,
+                  "animateOnMainAttack": false,
+                  "storeTargetOnAnimationStart": false,
+                  "isStunned": false,
+                  "modelName": "Weapon",
+                  "Rate": 99999.0,
+                  "UseThrowMarker": false,
+                  "name": "WeaponModel_Weapon"
+                }
+              ],
+              "behaviors": [
+                {
+                  "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.RandomPositionBasicModel, Assembly-CSharp",
+                  "minRadius": 7.0,
+                  "maxRadius": 40.0,
+                  "mapBorder": 10.0,
+                  "useTerrainHeight": true,
+                  "isOnSubTower": false,
+                  "name": ""
+                }
+              ],
+              "range": 32.0,
+              "targetProvider": {
+                "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.RandomPositionBasicModel, Assembly-CSharp",
+                "minRadius": 7.0,
+                "maxRadius": 40.0,
+                "mapBorder": 10.0,
+                "useTerrainHeight": true,
+                "isOnSubTower": false,
+                "name": ""
+              },
+              "offsetX": -845.12744,
+              "offsetY": 857.2147,
+              "offsetZ": -270.75378,
+              "attackThroughWalls": true,
+              "fireWithoutTarget": false,
+              "framesBeforeRetarget": 0,
+              "addsToSharedGrid": false,
+              "sharedGridRange": 0.0,
+              "drawRangeCircle": false,
+              "disableOnCreate": false,
+              "fixedRange": false,
+              "name": "AttackModel_Attack_"
+            }
+          ],
+          "processOnActivate": true,
+          "cancelIfNoTargets": false,
+          "turnOffExisting": false,
+          "endOnRoundEnd": false,
+          "endOnDefeatScreen": false,
+          "isOneShot": true,
+          "isSaved": false,
+          "lifespan": 0.0,
+          "lifespanFrames": 0,
+          "Lifespan": 0.0,
+          "name": "ActivateAttackModel_AmmoSwapAbility"
+        },
+        {
+          "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Abilities.Behaviors.ToggleableAbilityBehaviorModel, Assembly-CSharp",
+          "toggleableAbilityId": "ammoSwap",
+          "startsToggledOn": false,
+          "syncAbilityCooldowns": true,
+          "name": ""
+        },
+        {
+          "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Abilities.Behaviors.CreateEffectOnAbilityModel, Assembly-CSharp",
+          "effectModel": {
+            "$type": "Il2CppAssets.Scripts.Models.Effects.EffectModel, Assembly-CSharp",
+            "assetId": {
+              "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
+              "guidRef": "f739a299e8922ee41b3edc751ac53d97",
+              "AssetGUID": "f739a299e8922ee41b3edc751ac53d97"
+            },
+            "scale": 1.0,
+            "lifespan": 3.0,
+            "fullscreen": 0,
+            "useCenterPosition": false,
+            "useTransformPosition": false,
+            "useTransfromRotation": true,
+            "destroyOnTransformDestroy": false,
+            "alwaysUseAge": false,
+            "useRoundTime": false,
+            "name": ""
+          },
+          "randomRotation": false,
+          "centerEffect": false,
+          "destroyOnEnd": false,
+          "useAttackTransform": false,
+          "canSave": false,
+          "name": "CreateEffectOnAbilityModel_AmmoSwapAbility_"
+        }
+      ],
+      "activateOnPreLeak": false,
+      "activateOnLeak": false,
+      "addedViaUpgrade": null,
+      "livesCost": 0,
+      "maxActivationsPerRound": 3,
+      "maxActivationsPerGame": -1,
+      "animation": 0,
+      "enabled": true,
+      "canActivateBetweenRounds": false,
+      "resetCooldownOnTierUpgrade": true,
+      "activateOnLivesLost": false,
+      "sharedCooldown": false,
+      "dontShowStacked": false,
+      "animateOnMainAttackDisplay": false,
+      "additionalCharges": 0,
+      "hideAbilityIfInCooldown": false,
+      "startOffCooldown": false,
+      "alwaysSetAnimationState": false,
+      "rechargeMonkeyMoneyCost": 0,
+      "activateOnRoundEnd": false,
+      "restrictAbilityAfterMaxRoundTimer": true,
+      "isHidden": false,
+      "cooldownSpeedScale": 0.0,
+      "animationOffset": 0.0,
+      "animationOffsetFrames": 0,
+      "cooldown": 90.0,
+      "cooldownFrames": 0,
+      "CooldownSpeedScale": 0.0,
+      "AnimationOffset": 0.0,
+      "IsPassive": false,
+      "Cooldown": 90.0,
+      "name": "AbilityModel_AmmoSwapAbility"
+    },
+    {
+      "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.SniperAmmoSwapTowerBehaviorModel, Assembly-CSharp",
+      "name": "SniperAmmoSwapTowerBehaviorModel_Tier5SniperAmmoSwap"
+    },
+    {
       "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.TargetSupplierSupportModel, Assembly-CSharp",
       "mutatorId": "EliteSupport",
       "targetSupplier": {
         "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetEliteTargettingModel, Assembly-CSharp",
         "isSelectable": true,
         "percentageThroughMap": 0.75,
+        "cantPrioritiseCamoOverride": false,
         "isOnSubTower": false,
         "name": ""
       },
@@ -1443,6 +1962,7 @@
       "delayedReveal": 0.0,
       "category": 4,
       "isAnimationPaused": false,
+      "lockDisplayDelayModification": false,
       "name": "DisplayModel_TowerDisplay"
     }
   ],

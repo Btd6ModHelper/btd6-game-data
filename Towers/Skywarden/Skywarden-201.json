@@ -184,6 +184,7 @@
   "useAirUnitHeight": false,
   "isTransformedTower": false,
   "cantBeStunned": false,
+  "cantBeFrozen": false,
   "_powerProTowerModel": null,
   "frontierId": -1,
   "towerSize": 0,
@@ -246,13 +247,17 @@
     },
     {
       "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.ToggleFocusStanceModel, Assembly-CSharp",
-      "rangeMultiplier": 1.35,
+      "rangeMultiplier": 1.25,
       "rateMultiplier": 1.25,
       "projectilelifespanMultiplier": 1.1,
       "cooldown": 0.0,
       "mutatorId": "",
       "isUnique": false,
       "swapWeapon": true,
+      "weaponSwapsIds": [
+        "MainWeapon",
+        "LongWeapon"
+      ],
       "name": ""
     },
     {
@@ -275,6 +280,7 @@
         "useRoundTime": false,
         "name": "EffectModel_PlacementEffect"
       },
+      "createOnAirUnit": false,
       "name": "CreateEffectOnPlaceModel_Skywarden-201"
     },
     {
@@ -474,9 +480,9 @@
             "angle": 3.0,
             "offsetStart": 0.0,
             "offset": 0.0,
-            "sliceSize": 0.0,
             "useProjectileRotation": false,
             "useAirUnitRotation": false,
+            "sliceSize": 0.0,
             "count": 1,
             "behaviors": null,
             "name": ""
@@ -493,7 +499,7 @@
             },
             "id": "Projectile",
             "maxPierce": -1.0,
-            "pierce": 6.0,
+            "pierce": 5.0,
             "scale": 1.0,
             "ignoreBlockers": false,
             "usePointCollisionWithBloons": false,
@@ -616,6 +622,7 @@
                 "delayedReveal": 0.0,
                 "category": 16,
                 "isAnimationPaused": false,
+                "lockDisplayDelayModification": false,
                 "name": "DisplayModel_ProjectileDisplay"
               }
             ],
@@ -635,7 +642,7 @@
             "saveId": null,
             "displayModel": null,
             "cantCreateSubProjectiles": false,
-            "CappedPierce": 6.0,
+            "CappedPierce": 5.0,
             "name": "ProjectileModel_Projectile"
           },
           "fireWithoutTarget": false,
@@ -648,6 +655,7 @@
           "customStartCooldown": 0.0,
           "customStartCooldownFrames": 0,
           "animateOnMainAttack": false,
+          "storeTargetOnAnimationStart": false,
           "isStunned": false,
           "modelName": "MainWeapon",
           "Rate": 1.55,
@@ -666,9 +674,9 @@
             "angle": 3.0,
             "offsetStart": 0.0,
             "offset": 0.0,
-            "sliceSize": 0.0,
             "useProjectileRotation": false,
             "useAirUnitRotation": false,
+            "sliceSize": 0.0,
             "count": 1,
             "behaviors": null,
             "name": ""
@@ -685,7 +693,7 @@
             },
             "id": "LongProjectile",
             "maxPierce": -1.0,
-            "pierce": 6.0,
+            "pierce": 5.0,
             "scale": 1.0,
             "ignoreBlockers": false,
             "usePointCollisionWithBloons": false,
@@ -816,6 +824,7 @@
                 "delayedReveal": 0.0,
                 "category": 16,
                 "isAnimationPaused": false,
+                "lockDisplayDelayModification": false,
                 "name": "DisplayModel_ProjectileDisplay"
               }
             ],
@@ -835,7 +844,7 @@
             "saveId": null,
             "displayModel": null,
             "cantCreateSubProjectiles": false,
-            "CappedPierce": 6.0,
+            "CappedPierce": 5.0,
             "name": "ProjectileModel_LongProjectile"
           },
           "fireWithoutTarget": false,
@@ -848,6 +857,7 @@
           "customStartCooldown": 0.0,
           "customStartCooldownFrames": 0,
           "animateOnMainAttack": false,
+          "storeTargetOnAnimationStart": false,
           "isStunned": false,
           "modelName": "LongWeapon",
           "Rate": 1.55,
@@ -864,6 +874,7 @@
           "additionalRotation": 0,
           "rotateTower": true,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
@@ -881,24 +892,21 @@
         {
           "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetFirstPrioCamoModel, Assembly-CSharp",
           "isSelectable": true,
+          "cantPrioritiseCamoOverride": false,
           "isOnSubTower": false,
           "name": ""
         },
         {
           "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetLastPrioCamoModel, Assembly-CSharp",
           "isSelectable": true,
+          "cantPrioritiseCamoOverride": false,
           "isOnSubTower": false,
           "name": ""
         },
         {
           "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetClosePrioCamoModel, Assembly-CSharp",
           "isSelectable": true,
-          "isOnSubTower": false,
-          "name": ""
-        },
-        {
-          "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetStrongPrioCamoModel, Assembly-CSharp",
-          "isSelectable": true,
+          "cantPrioritiseCamoOverride": false,
           "isOnSubTower": false,
           "name": ""
         },
@@ -922,6 +930,14 @@
           "alwaysShowTarget": false,
           "projectileToExpireOnTargetChangeModel": null,
           "useTerrainHeight": true,
+          "hidePrevious": false,
+          "isOnSubTower": false,
+          "name": ""
+        },
+        {
+          "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetStrongPrioCamoModel, Assembly-CSharp",
+          "isSelectable": true,
+          "cantPrioritiseCamoOverride": false,
           "isOnSubTower": false,
           "name": ""
         }
@@ -953,11 +969,23 @@
     {
       "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.RangeSupportModel, Assembly-CSharp",
       "multiplier": 0.0,
-      "additive": 2.0,
+      "additive": 3.0,
       "mutatorId": "SkyWarden:RangeSupport",
       "isUnique": false,
-      "maxStacks": 5,
-      "filters": null,
+      "maxStacks": 3,
+      "excludeAddToSubtower": true,
+      "filters": [
+        {
+          "$type": "Il2CppAssets.Scripts.Models.Towers.TowerFilters.FilterHighestTowerTierModel, Assembly-CSharp",
+          "minTier": 0,
+          "maxTier": 3,
+          "applyFilterToHeroLevel": false,
+          "forTowerIds": "",
+          "towerIds": null,
+          "TowerIds": [],
+          "name": ""
+        }
+      ],
       "isGlobal": false,
       "isCustomRadius": false,
       "customRadius": 0.0,
@@ -965,7 +993,7 @@
       "showBuffIcon": true,
       "buffLocsName": "BuffIconSkywardenRange",
       "buffIconName": "BuffIconSkywardenRange",
-      "maxStackSize": 5,
+      "maxStackSize": 3,
       "onlyShowBuffIfMutated": false,
       "onlyAffectParagon": false,
       "name": "RangeSupportModel_RangeSupport_"
@@ -994,6 +1022,7 @@
       "delayedReveal": 0.0,
       "category": 4,
       "isAnimationPaused": false,
+      "lockDisplayDelayModification": false,
       "name": "DisplayModel_TowerDisplay"
     }
   ],

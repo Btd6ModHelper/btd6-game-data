@@ -188,6 +188,7 @@
   "useAirUnitHeight": false,
   "isTransformedTower": false,
   "cantBeStunned": false,
+  "cantBeFrozen": false,
   "_powerProTowerModel": null,
   "frontierId": -1,
   "towerSize": 0,
@@ -421,6 +422,7 @@
         "useAirUnitHeight": false,
         "isTransformedTower": false,
         "cantBeStunned": false,
+        "cantBeFrozen": false,
         "_powerProTowerModel": null,
         "frontierId": -1,
         "towerSize": 0,
@@ -613,6 +615,7 @@
                       "delayedReveal": 0.0,
                       "category": 16,
                       "isAnimationPaused": false,
+                      "lockDisplayDelayModification": false,
                       "name": "DisplayModel_ProjectileDisplay"
                     }
                   ],
@@ -678,6 +681,7 @@
                 "customStartCooldown": 0.0,
                 "customStartCooldownFrames": 0,
                 "animateOnMainAttack": false,
+                "storeTargetOnAnimationStart": false,
                 "isStunned": false,
                 "modelName": "WeaponPrimaryDarts",
                 "Rate": 0.228,
@@ -805,6 +809,7 @@
                       "delayedReveal": 0.0,
                       "category": 16,
                       "isAnimationPaused": false,
+                      "lockDisplayDelayModification": false,
                       "name": "DisplayModel_ProjectileDisplay"
                     }
                   ],
@@ -980,6 +985,7 @@
                             "delayedReveal": 0.0,
                             "category": 16,
                             "isAnimationPaused": false,
+                            "lockDisplayDelayModification": false,
                             "name": "DisplayModel_ProjectileDisplay"
                           }
                         ],
@@ -1045,6 +1051,7 @@
                       "customStartCooldown": 0.0,
                       "customStartCooldownFrames": 0,
                       "animateOnMainAttack": false,
+                      "storeTargetOnAnimationStart": false,
                       "isStunned": false,
                       "modelName": "WeaponPrimaryDarts",
                       "Rate": 0.228,
@@ -1061,6 +1068,7 @@
                 "customStartCooldown": 0.0,
                 "customStartCooldownFrames": 0,
                 "animateOnMainAttack": false,
+                "storeTargetOnAnimationStart": false,
                 "isStunned": false,
                 "modelName": "WeaponSecondaryDarts",
                 "Rate": 0.228,
@@ -1072,6 +1080,7 @@
               {
                 "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.FollowTouchSettingModel, Assembly-CSharp",
                 "isSelectable": true,
+                "stayInTowerRange": false,
                 "isOnSubTower": true,
                 "name": ""
               },
@@ -1083,6 +1092,7 @@
                   "guidRef": null,
                   "AssetGUID": null
                 },
+                "lockToInsideTowerRange": false,
                 "isOnSubTower": true,
                 "name": ""
               },
@@ -1095,7 +1105,13 @@
                 "minimumPointDistanceSquared": 0.0,
                 "dotSpacing": 12.0,
                 "dotOffset": 18.0,
+                "lockToInsideTowerRange": false,
                 "display": {
+                  "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
+                  "guidRef": null,
+                  "AssetGUID": null
+                },
+                "displayInvalid": {
                   "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
                   "guidRef": null,
                   "AssetGUID": null
@@ -1118,12 +1134,14 @@
                 "additionalRotation": 0,
                 "rotateTower": true,
                 "useMainAttackRotation": false,
+                "ignoreMainAttackIfPaused": false,
                 "name": ""
               },
               {
                 "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.PursuitSettingModel, Assembly-CSharp",
                 "isSelectable": true,
                 "pursuitDistance": 44.6,
+                "stayInTowerRange": false,
                 "isOnSubTower": true,
                 "name": ""
               },
@@ -1349,6 +1367,7 @@
                             "delayedReveal": 0.0,
                             "category": 16,
                             "isAnimationPaused": false,
+                            "lockDisplayDelayModification": false,
                             "name": "DisplayModel_ProjectileDisplay"
                           }
                         ],
@@ -1378,6 +1397,8 @@
                       "passOnCollidedWith": false,
                       "dontCreateAtBloon": false,
                       "passOnDirectionToContact": false,
+                      "useChance": false,
+                      "chance": 0.0,
                       "collisionPass": 0,
                       "name": ""
                     },
@@ -1478,6 +1499,7 @@
                       "delayedReveal": 0.0,
                       "category": 16,
                       "isAnimationPaused": false,
+                      "lockDisplayDelayModification": false,
                       "name": "DisplayModel_ProjectileDisplay"
                     }
                   ],
@@ -1514,6 +1536,7 @@
                 "customStartCooldown": 0.0,
                 "customStartCooldownFrames": 0,
                 "animateOnMainAttack": false,
+                "storeTargetOnAnimationStart": false,
                 "isStunned": false,
                 "modelName": "Weapon",
                 "Rate": 3.0,
@@ -1542,6 +1565,7 @@
                 "additionalRotation": 0,
                 "rotateTower": true,
                 "useMainAttackRotation": false,
+                "ignoreMainAttackIfPaused": false,
                 "name": ""
               },
               {
@@ -1608,6 +1632,7 @@
             "selectableRadius": 0.0,
             "blocksPlacement": false,
             "blockingRadius": 0.0,
+            "delayedReveal": 0.0,
             "name": "AirUnitModel_Heli_"
           },
           {
@@ -1634,6 +1659,7 @@
             "delayedReveal": 0.0,
             "category": 4,
             "isAnimationPaused": false,
+            "lockDisplayDelayModification": false,
             "name": "DisplayModel_TowerDisplay"
           }
         ],
@@ -1678,6 +1704,7 @@
         "useRoundTime": false,
         "name": "EffectModel_PlacementEffect"
       },
+      "createOnAirUnit": false,
       "name": "CreateEffectOnPlaceModel_HeliPilot-204"
     },
     {
@@ -2005,6 +2032,7 @@
                 "delayedReveal": 0.0,
                 "category": 16,
                 "isAnimationPaused": false,
+                "lockDisplayDelayModification": false,
                 "name": "DisplayModel_ProjectileDisplay"
               }
             ],
@@ -2062,6 +2090,7 @@
           "customStartCooldown": 0.0,
           "customStartCooldownFrames": 0,
           "animateOnMainAttack": false,
+          "storeTargetOnAnimationStart": false,
           "isStunned": false,
           "modelName": "WeaponPrimaryDarts",
           "Rate": 0.456,
@@ -2189,6 +2218,7 @@
                 "delayedReveal": 0.0,
                 "category": 16,
                 "isAnimationPaused": false,
+                "lockDisplayDelayModification": false,
                 "name": "DisplayModel_ProjectileDisplay"
               }
             ],
@@ -2364,6 +2394,7 @@
                       "delayedReveal": 0.0,
                       "category": 16,
                       "isAnimationPaused": false,
+                      "lockDisplayDelayModification": false,
                       "name": "DisplayModel_ProjectileDisplay"
                     }
                   ],
@@ -2429,6 +2460,7 @@
                 "customStartCooldown": 0.0,
                 "customStartCooldownFrames": 0,
                 "animateOnMainAttack": false,
+                "storeTargetOnAnimationStart": false,
                 "isStunned": false,
                 "modelName": "WeaponPrimaryDarts",
                 "Rate": 0.228,
@@ -2445,6 +2477,7 @@
           "customStartCooldown": 0.0,
           "customStartCooldownFrames": 0,
           "animateOnMainAttack": false,
+          "storeTargetOnAnimationStart": false,
           "isStunned": false,
           "modelName": "WeaponSecondaryDarts",
           "Rate": 0.456,
@@ -2456,6 +2489,7 @@
         {
           "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.FollowTouchSettingModel, Assembly-CSharp",
           "isSelectable": true,
+          "stayInTowerRange": false,
           "isOnSubTower": false,
           "name": ""
         },
@@ -2467,6 +2501,7 @@
             "guidRef": "3008bec461557b24a9556e9e8c4673a5",
             "AssetGUID": "3008bec461557b24a9556e9e8c4673a5"
           },
+          "lockToInsideTowerRange": false,
           "isOnSubTower": false,
           "name": ""
         },
@@ -2479,10 +2514,16 @@
           "minimumPointDistanceSquared": 0.0,
           "dotSpacing": 12.0,
           "dotOffset": 18.0,
+          "lockToInsideTowerRange": false,
           "display": {
             "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
             "guidRef": "3008bec461557b24a9556e9e8c4673a5",
             "AssetGUID": "3008bec461557b24a9556e9e8c4673a5"
+          },
+          "displayInvalid": {
+            "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
+            "guidRef": null,
+            "AssetGUID": null
           },
           "lineDisplay": {
             "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
@@ -2502,6 +2543,7 @@
           "additionalRotation": 0,
           "rotateTower": true,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
@@ -2520,6 +2562,7 @@
           "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.PursuitSettingModel, Assembly-CSharp",
           "isSelectable": true,
           "pursuitDistance": 44.6,
+          "stayInTowerRange": false,
           "isOnSubTower": false,
           "name": ""
         }
@@ -2733,6 +2776,7 @@
                       "delayedReveal": 0.0,
                       "category": 16,
                       "isAnimationPaused": false,
+                      "lockDisplayDelayModification": false,
                       "name": "DisplayModel_ProjectileDisplay"
                     }
                   ],
@@ -2762,6 +2806,8 @@
                 "passOnCollidedWith": false,
                 "dontCreateAtBloon": false,
                 "passOnDirectionToContact": false,
+                "useChance": false,
+                "chance": 0.0,
                 "collisionPass": 0,
                 "name": ""
               },
@@ -2862,6 +2908,7 @@
                 "delayedReveal": 0.0,
                 "category": 16,
                 "isAnimationPaused": false,
+                "lockDisplayDelayModification": false,
                 "name": "DisplayModel_ProjectileDisplay"
               }
             ],
@@ -2898,6 +2945,7 @@
           "customStartCooldown": 0.0,
           "customStartCooldownFrames": 0,
           "animateOnMainAttack": false,
+          "storeTargetOnAnimationStart": false,
           "isStunned": false,
           "modelName": "Weapon",
           "Rate": 1.0,
@@ -2926,6 +2974,7 @@
           "additionalRotation": 0,
           "rotateTower": true,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
@@ -2961,12 +3010,14 @@
       "moabPushSpeedScaleCap": -0.4,
       "bfbPushSpeedScaleCap": 0.0,
       "zomgPushSpeedScaleCap": 0.2,
-      "filterInvisibleModel": {
-        "$type": "Il2CppAssets.Scripts.Models.Towers.Filters.FilterInvisibleModel, Assembly-CSharp",
-        "isActive": true,
-        "ignoreBroadPhase": false,
-        "name": ""
-      },
+      "filters": [
+        {
+          "$type": "Il2CppAssets.Scripts.Models.Towers.Filters.FilterInvisibleModel, Assembly-CSharp",
+          "isActive": true,
+          "ignoreBroadPhase": false,
+          "name": ""
+        }
+      ],
       "name": ""
     },
     {
@@ -3006,6 +3057,7 @@
       "selectableRadius": 0.0,
       "blocksPlacement": false,
       "blockingRadius": 0.0,
+      "delayedReveal": 0.0,
       "name": "AirUnitModel_Heli_"
     },
     {
@@ -3032,6 +3084,7 @@
       "delayedReveal": 0.0,
       "category": 4,
       "isAnimationPaused": false,
+      "lockDisplayDelayModification": false,
       "name": "DisplayModel_TowerDisplay"
     }
   ],

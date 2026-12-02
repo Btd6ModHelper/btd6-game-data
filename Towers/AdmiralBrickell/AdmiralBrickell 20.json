@@ -1,7 +1,7 @@
 {
   "$type": "Il2CppAssets.Scripts.Models.Towers.TowerModel, Assembly-CSharp",
   "cost": 900.0,
-  "range": 62.0,
+  "range": 58.0,
   "ignoreBlockers": false,
   "isGlobalRange": false,
   "tier": 20,
@@ -75,7 +75,7 @@
     {
       "$type": "Il2CppAssets.Scripts.Models.Towers.Mods.ApplyModModel, Assembly-CSharp",
       "mod": "BigBloonBlueprints",
-      "target": "BaseProjectile,SeaMineSeeking,Explosion",
+      "target": "BaseProjectile,SeaMineSeeking,BaseProjectileAOE",
       "name": "AdmiralBrickellUpgrades"
     },
     {
@@ -241,6 +241,7 @@
   "useAirUnitHeight": false,
   "isTransformedTower": false,
   "cantBeStunned": false,
+  "cantBeFrozen": false,
   "_powerProTowerModel": null,
   "frontierId": -1,
   "towerSize": 0,
@@ -534,6 +535,7 @@
         "useRoundTime": false,
         "name": "EffectModel_PlacementEffect"
       },
+      "createOnAirUnit": false,
       "name": "CreateEffectOnPlaceModel_AdmiralBrickell 20"
     },
     {
@@ -660,7 +662,7 @@
                     "guidRef": null,
                     "AssetGUID": null
                   },
-                  "id": "Explosion",
+                  "id": "BaseProjectileAOE",
                   "maxPierce": 0.0,
                   "pierce": 3.0,
                   "scale": 1.0,
@@ -689,7 +691,7 @@
                       "ignoreDamageMultipliers": false,
                       "CappedDamage": 40.0,
                       "collisionPass": 0,
-                      "name": "DamageModel_Explosion_"
+                      "name": "DamageModel_BaseProjectileAOE_"
                     },
                     {
                       "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.ProjectileFilterModel, Assembly-CSharp",
@@ -702,7 +704,7 @@
                         }
                       ],
                       "collisionPass": 0,
-                      "name": "ProjectileFilterModel_Explosion"
+                      "name": "ProjectileFilterModel_BaseProjectileAOE"
                     },
                     {
                       "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.AgeModel, Assembly-CSharp",
@@ -713,7 +715,7 @@
                       "endOfRoundClearBypassModel": null,
                       "Lifespan": 0.1,
                       "collisionPass": 0,
-                      "name": "AgeModel_Explosion"
+                      "name": "AgeModel_BaseProjectileAOE"
                     },
                     {
                       "$type": "Il2CppAssets.Scripts.Models.GenericBehaviors.DisplayModel, Assembly-CSharp",
@@ -739,6 +741,7 @@
                       "delayedReveal": 0.0,
                       "category": 16,
                       "isAnimationPaused": false,
+                      "lockDisplayDelayModification": false,
                       "name": "DisplayModel_ProjectileDisplay"
                     }
                   ],
@@ -758,7 +761,7 @@
                   "displayModel": null,
                   "cantCreateSubProjectiles": false,
                   "CappedPierce": 3.0,
-                  "name": "ProjectileModel_Explosion"
+                  "name": "ProjectileModel_BaseProjectileAOE"
                 },
                 "emission": {
                   "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Emissions.SingleEmissionModel, Assembly-CSharp",
@@ -797,6 +800,7 @@
                 "delayedReveal": 0.0,
                 "category": 16,
                 "isAnimationPaused": false,
+                "lockDisplayDelayModification": false,
                 "name": "DisplayModel_ProjectileDisplay"
               }
             ],
@@ -914,6 +918,7 @@
           "customStartCooldown": 0.0,
           "customStartCooldownFrames": 0,
           "animateOnMainAttack": false,
+          "storeTargetOnAnimationStart": false,
           "isStunned": false,
           "modelName": "Weapon",
           "Rate": 0.35,
@@ -974,6 +979,7 @@
           "additionalRotation": 0,
           "rotateTower": false,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
@@ -1000,10 +1006,11 @@
           "delayedReveal": 0.0,
           "category": 1,
           "isAnimationPaused": false,
+          "lockDisplayDelayModification": false,
           "name": "DisplayModel_AttackDisplay"
         }
       ],
-      "range": 62.0,
+      "range": 58.0,
       "targetProvider": null,
       "offsetX": 0.0,
       "offsetY": 4.0,
@@ -1182,7 +1189,7 @@
                           },
                           {
                             "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.DamageModel, Assembly-CSharp",
-                            "damage": 22.0,
+                            "damage": 18.0,
                             "maxDamage": 0.0,
                             "distributeToChildren": true,
                             "overrideDistributeBlocker": false,
@@ -1191,7 +1198,7 @@
                             "immuneBloonPropertiesOriginal": 0,
                             "ignoreImmunityDestroy": false,
                             "ignoreDamageMultipliers": false,
-                            "CappedDamage": 22.0,
+                            "CappedDamage": 18.0,
                             "collisionPass": 0,
                             "name": "DamageModel_SeaMineSeeking_"
                           },
@@ -1206,7 +1213,7 @@
                               },
                               "id": "Explosion",
                               "maxPierce": 0.0,
-                              "pierce": 28.0,
+                              "pierce": 20.0,
                               "scale": 1.0,
                               "ignoreBlockers": true,
                               "usePointCollisionWithBloons": false,
@@ -1222,7 +1229,7 @@
                               "behaviors": [
                                 {
                                   "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.DamageModel, Assembly-CSharp",
-                                  "damage": 22.0,
+                                  "damage": 18.0,
                                   "maxDamage": 0.0,
                                   "distributeToChildren": true,
                                   "overrideDistributeBlocker": false,
@@ -1231,7 +1238,7 @@
                                   "immuneBloonPropertiesOriginal": 0,
                                   "ignoreImmunityDestroy": false,
                                   "ignoreDamageMultipliers": false,
-                                  "CappedDamage": 22.0,
+                                  "CappedDamage": 18.0,
                                   "collisionPass": 0,
                                   "name": "DamageModel_Explosion_"
                                 },
@@ -1297,6 +1304,7 @@
                                   "delayedReveal": 0.0,
                                   "category": 16,
                                   "isAnimationPaused": false,
+                                  "lockDisplayDelayModification": false,
                                   "name": "DisplayModel_ProjectileDisplay"
                                 }
                               ],
@@ -1316,7 +1324,7 @@
                               "saveId": null,
                               "displayModel": null,
                               "cantCreateSubProjectiles": false,
-                              "CappedPierce": 28.0,
+                              "CappedPierce": 20.0,
                               "name": "ProjectileModel_Explosion"
                             },
                             "emission": {
@@ -1475,6 +1483,7 @@
                             "delayedReveal": 0.0,
                             "category": 16,
                             "isAnimationPaused": false,
+                            "lockDisplayDelayModification": false,
                             "name": "DisplayModel_ProjectileDisplay"
                           }
                         ],
@@ -1505,6 +1514,8 @@
                       "passOnCollidedWith": false,
                       "dontCreateAtBloon": true,
                       "passOnDirectionToContact": true,
+                      "useChance": false,
+                      "chance": 0.0,
                       "collisionPass": 0,
                       "name": ""
                     },
@@ -1550,6 +1561,7 @@
                       "delayedReveal": 0.0,
                       "category": 16,
                       "isAnimationPaused": false,
+                      "lockDisplayDelayModification": false,
                       "name": "DisplayModel_ProjectileDisplay"
                     }
                   ],
@@ -1742,6 +1754,7 @@
                 "rotateToTarget": false,
                 "maxTurnAngle": 0.0,
                 "positionAboveMoabTypes": false,
+                "animCurve": null,
                 "collisionPass": 0,
                 "name": "ArriveAtTargetModel_SeaMineThrowing"
               },
@@ -1852,6 +1865,7 @@
                 "delayedReveal": 0.0,
                 "category": 16,
                 "isAnimationPaused": false,
+                "lockDisplayDelayModification": false,
                 "name": "DisplayModel_ProjectileDisplay"
               }
             ],
@@ -1904,6 +1918,7 @@
           "customStartCooldown": 0.0,
           "customStartCooldownFrames": 0,
           "animateOnMainAttack": false,
+          "storeTargetOnAnimationStart": false,
           "isStunned": false,
           "modelName": "Weapon",
           "Rate": 2.5,
@@ -1927,7 +1942,7 @@
         {
           "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.RandomPositionModel, Assembly-CSharp",
           "minDistance": 7.0,
-          "maxDistance": 62.0,
+          "maxDistance": 58.0,
           "targetRadius": 6.0,
           "targetRadiusSquared": 0.0,
           "isSelectable": false,
@@ -1942,11 +1957,11 @@
           "name": ""
         }
       ],
-      "range": 62.0,
+      "range": 58.0,
       "targetProvider": {
         "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.RandomPositionModel, Assembly-CSharp",
         "minDistance": 7.0,
-        "maxDistance": 62.0,
+        "maxDistance": 58.0,
         "targetRadius": 6.0,
         "targetRadiusSquared": 0.0,
         "isSelectable": false,
@@ -2076,6 +2091,7 @@
             "delayedReveal": 0.0,
             "category": 64,
             "isAnimationPaused": false,
+            "lockDisplayDelayModification": false,
             "name": "DisplayModel_RateSupportZone"
           },
           "filters": [
@@ -2084,7 +2100,7 @@
               "areaTypes": [
                 1
               ],
-              "exclusive": true,
+              "exclusive": false,
               "name": ""
             }
           ],
@@ -2113,7 +2129,7 @@
               "areaTypes": [
                 1
               ],
-              "exclusive": true,
+              "exclusive": false,
               "name": ""
             }
           ],
@@ -2127,7 +2143,7 @@
         {
           "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Abilities.Behaviors.ActivateTowerDamageSupportZoneModel, Assembly-CSharp",
           "range": 2000.0,
-          "damageIncrease": 0.0,
+          "damageIncrease": 1.0,
           "maxNumTowersModified": 9999999.0,
           "mutatorId": "NavalTacticsDamage",
           "isUnique": true,
@@ -2144,7 +2160,7 @@
               "areaTypes": [
                 1
               ],
-              "exclusive": true,
+              "exclusive": false,
               "name": ""
             }
           ],
@@ -2170,7 +2186,7 @@
               "areaTypes": [
                 1
               ],
-              "exclusive": true,
+              "exclusive": false,
               "name": ""
             }
           ],
@@ -2448,6 +2464,7 @@
                             "multiplier": 0.0,
                             "chance": 0.0,
                             "dontRemoveOnBloonDegrade": false,
+                            "checkFilterBeforeApplying": false,
                             "Lifespan": 10.0,
                             "Multiplier": 0.0,
                             "overlayType": "Stun",
@@ -2459,6 +2476,7 @@
                             "bloonTag": "Moabs",
                             "extraAmount": 1,
                             "destroyProjectileIfPierceNotEnough": false,
+                            "bloonTags": null,
                             "collisionPass": -1,
                             "name": ""
                           },
@@ -2486,6 +2504,7 @@
                             "delayedReveal": 0.0,
                             "category": 16,
                             "isAnimationPaused": false,
+                            "lockDisplayDelayModification": false,
                             "name": "DisplayModel_ProjectileDisplay"
                           }
                         ],
@@ -2678,6 +2697,7 @@
                       "delayedReveal": 0.0,
                       "category": 16,
                       "isAnimationPaused": false,
+                      "lockDisplayDelayModification": false,
                       "name": "DisplayModel_ProjectileDisplay"
                     }
                   ],
@@ -2707,6 +2727,8 @@
                 "passOnCollidedWith": false,
                 "dontCreateAtBloon": true,
                 "passOnDirectionToContact": true,
+                "useChance": false,
+                "chance": 0.0,
                 "collisionPass": 0,
                 "name": ""
               },
@@ -2771,6 +2793,7 @@
                 "delayedReveal": 0.0,
                 "category": 16,
                 "isAnimationPaused": false,
+                "lockDisplayDelayModification": false,
                 "name": "DisplayModel_ProjectileDisplay"
               }
             ],
@@ -2944,6 +2967,7 @@
             "useAirUnitHeight": false,
             "isTransformedTower": false,
             "cantBeStunned": false,
+            "cantBeFrozen": false,
             "_powerProTowerModel": null,
             "frontierId": -1,
             "towerSize": 0,
@@ -2991,6 +3015,7 @@
                 "delayedReveal": 0.0,
                 "category": 4,
                 "isAnimationPaused": false,
+                "lockDisplayDelayModification": false,
                 "name": "DisplayModel_TowerDisplay"
               }
             ],
@@ -3040,12 +3065,12 @@
       "cooldownSpeedScale": 0.0,
       "animationOffset": 0.0,
       "animationOffsetFrames": 0,
-      "cooldown": 40.0,
+      "cooldown": 50.0,
       "cooldownFrames": 0,
       "CooldownSpeedScale": 0.0,
       "AnimationOffset": 0.0,
       "IsPassive": false,
-      "Cooldown": 40.0,
+      "Cooldown": 50.0,
       "name": "AbilityModel_SecondAbility"
     },
     {
@@ -3067,9 +3092,9 @@
       "isCustomRadius": false,
       "customRadius": 0.0,
       "appliesToOwningTower": false,
-      "showBuffIcon": false,
-      "buffLocsName": "",
-      "buffIconName": "",
+      "showBuffIcon": true,
+      "buffLocsName": "BuffIconBrickell",
+      "buffIconName": "BuffIconBrickell",
       "maxStackSize": 0,
       "onlyShowBuffIfMutated": false,
       "onlyAffectParagon": false,
@@ -3146,7 +3171,7 @@
         },
         {
           "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Abilities.Behaviors.BrickellFreezeMinesAbilityBuffModel, Assembly-CSharp",
-          "multiplier": 0.25,
+          "multiplier": 0.2,
           "projectileSpeedMultiplier": 2.0,
           "lifespan": 15.0,
           "lifespanFrames": 0,
@@ -3214,6 +3239,7 @@
       "delayedReveal": 0.0,
       "category": 4,
       "isAnimationPaused": false,
+      "lockDisplayDelayModification": false,
       "name": "DisplayModel_TowerDisplay"
     }
   ],

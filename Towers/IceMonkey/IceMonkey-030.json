@@ -161,6 +161,7 @@
   "useAirUnitHeight": false,
   "isTransformedTower": false,
   "cantBeStunned": false,
+  "cantBeFrozen": false,
   "_powerProTowerModel": null,
   "frontierId": -1,
   "towerSize": 0,
@@ -213,6 +214,7 @@
         "useRoundTime": false,
         "name": "EffectModel_PlacementEffect"
       },
+      "createOnAirUnit": false,
       "name": "CreateEffectOnPlaceModel_IceMonkey-030"
     },
     {
@@ -473,17 +475,18 @@
               "name": "DamageModel_BaseProjectile_Snapfreeze"
             },
             "canFreezeMoabs": false,
+            "bossImmunity": false,
             "cascadeMutators": true,
             "growBlockModel": {
               "$type": "Il2CppAssets.Scripts.Models.Bloons.Behaviors.GrowBlockModel, Assembly-CSharp",
               "name": "GrowBlockModel_FreezeGrowBlock"
             },
-            "applyAfterDamage": false,
+            "applyAfterDamage": true,
             "lifespan": 2.2,
             "lifespanFrames": 0,
             "Lifespan": 2.2,
             "overlayType": "Ice",
-            "collisionPass": -1,
+            "collisionPass": 1,
             "name": "FreezeModel_Ice"
           },
           {
@@ -525,12 +528,13 @@
             "delayedReveal": 0.0,
             "category": 16,
             "isAnimationPaused": false,
+            "lockDisplayDelayModification": false,
             "name": "DisplayModel_ProjectileDisplay"
           }
         ],
         "collisionPasses": [
-          -1,
-          0
+          0,
+          1
         ],
         "canCollideWithBloons": true,
         "radius": 20.0,
@@ -851,17 +855,18 @@
                   "name": "DamageModel_BaseProjectile_Snapfreeze"
                 },
                 "canFreezeMoabs": false,
+                "bossImmunity": false,
                 "cascadeMutators": true,
                 "growBlockModel": {
                   "$type": "Il2CppAssets.Scripts.Models.Bloons.Behaviors.GrowBlockModel, Assembly-CSharp",
                   "name": "GrowBlockModel_FreezeGrowBlock"
                 },
-                "applyAfterDamage": false,
+                "applyAfterDamage": true,
                 "lifespan": 2.2,
                 "lifespanFrames": 0,
                 "Lifespan": 2.2,
                 "overlayType": "Ice",
-                "collisionPass": -1,
+                "collisionPass": 1,
                 "name": "FreezeModel_Ice"
               },
               {
@@ -903,12 +908,13 @@
                 "delayedReveal": 0.0,
                 "category": 16,
                 "isAnimationPaused": false,
+                "lockDisplayDelayModification": false,
                 "name": "DisplayModel_ProjectileDisplay"
               }
             ],
             "collisionPasses": [
-              -1,
-              0
+              0,
+              1
             ],
             "canCollideWithBloons": true,
             "radius": 20.0,
@@ -1021,6 +1027,7 @@
           "customStartCooldown": 0.0,
           "customStartCooldownFrames": 0,
           "animateOnMainAttack": false,
+          "storeTargetOnAnimationStart": false,
           "isStunned": false,
           "modelName": "Weapon",
           "Rate": 1.8,
@@ -1114,6 +1121,8 @@
       "bloonTag": "",
       "bloonTags": [],
       "inclusive": false,
+      "restrictToConeAngle": 0.0,
+      "followAirUnit": false,
       "name": ""
     },
     {
@@ -1140,6 +1149,7 @@
       "delayedReveal": 0.0,
       "category": 4,
       "isAnimationPaused": false,
+      "lockDisplayDelayModification": false,
       "name": "DisplayModel_TowerDisplay"
     },
     {
@@ -1166,6 +1176,7 @@
       "delayedReveal": 0.0,
       "category": 32,
       "isAnimationPaused": false,
+      "lockDisplayDelayModification": false,
       "name": ""
     }
   ],

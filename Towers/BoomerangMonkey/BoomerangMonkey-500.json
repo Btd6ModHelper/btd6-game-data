@@ -203,6 +203,7 @@
   "useAirUnitHeight": false,
   "isTransformedTower": false,
   "cantBeStunned": false,
+  "cantBeFrozen": false,
   "_powerProTowerModel": null,
   "frontierId": -1,
   "towerSize": 0,
@@ -399,6 +400,7 @@
         "useRoundTime": false,
         "name": "EffectModel_PlacementEffect"
       },
+      "createOnAirUnit": false,
       "name": "CreateEffectOnPlaceModel_BoomerangMonkey-500"
     },
     {
@@ -549,6 +551,7 @@
             "delayedReveal": 0.0,
             "category": 16,
             "isAnimationPaused": false,
+            "lockDisplayDelayModification": false,
             "name": "DisplayModel_ProjectileDisplay"
           }
         ],
@@ -806,6 +809,7 @@
                       "delayedReveal": 0.0,
                       "category": 16,
                       "isAnimationPaused": false,
+                      "lockDisplayDelayModification": false,
                       "name": "DisplayModel_ProjectileDisplay"
                     }
                   ],
@@ -897,6 +901,7 @@
                 "delayedReveal": 0.0,
                 "category": 16,
                 "isAnimationPaused": false,
+                "lockDisplayDelayModification": false,
                 "name": "DisplayModel_ProjectileDisplay"
               }
             ],
@@ -953,6 +958,7 @@
           "customStartCooldown": 0.0,
           "customStartCooldownFrames": 0,
           "animateOnMainAttack": false,
+          "storeTargetOnAnimationStart": false,
           "isStunned": false,
           "modelName": "Weapon",
           "Rate": 0.4,
@@ -969,6 +975,7 @@
           "additionalRotation": 0,
           "rotateTower": true,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
@@ -1046,7 +1053,7 @@
               "guidRef": null,
               "AssetGUID": null
             },
-            "id": "Projectile",
+            "id": "OrbitingGlaive",
             "maxPierce": 0.0,
             "pierce": 200.0,
             "scale": 1.0,
@@ -1075,7 +1082,7 @@
                 "ignoreDamageMultipliers": false,
                 "CappedDamage": 4.0,
                 "collisionPass": 0,
-                "name": "DamageModel_Projectile_"
+                "name": "DamageModel_OrbitingGlaive_"
               },
               {
                 "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.AgeModel, Assembly-CSharp",
@@ -1086,7 +1093,7 @@
                 "endOfRoundClearBypassModel": null,
                 "Lifespan": 0.05,
                 "collisionPass": 0,
-                "name": "AgeModel_Projectile"
+                "name": "AgeModel_OrbitingGlaive"
               },
               {
                 "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.ProjectileFilterModel, Assembly-CSharp",
@@ -1099,7 +1106,7 @@
                   }
                 ],
                 "collisionPass": 0,
-                "name": "ProjectileFilterModel_Projectile"
+                "name": "ProjectileFilterModel_OrbitingGlaive"
               },
               {
                 "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.DamageModifierForTagModel, Assembly-CSharp",
@@ -1113,12 +1120,12 @@
                 "applyOverMaxDamage": false,
                 "ignoreTag": false,
                 "collisionPass": 0,
-                "name": "DamageModifierForTagModel_Projectile"
+                "name": "DamageModifierForTagModel_OrbitingGlaive"
               },
               {
                 "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.CantBeReflectedModel, Assembly-CSharp",
                 "collisionPass": 0,
-                "name": "CantBeReflectedModel_Projectile"
+                "name": "CantBeReflectedModel_OrbitingGlaive"
               },
               {
                 "$type": "Il2CppAssets.Scripts.Models.GenericBehaviors.DisplayModel, Assembly-CSharp",
@@ -1144,6 +1151,7 @@
                 "delayedReveal": 0.0,
                 "category": 16,
                 "isAnimationPaused": false,
+                "lockDisplayDelayModification": false,
                 "name": "DisplayModel_ProjectileDisplay"
               }
             ],
@@ -1163,7 +1171,7 @@
             "displayModel": null,
             "cantCreateSubProjectiles": false,
             "CappedPierce": 200.0,
-            "name": "ProjectileModel_Projectile"
+            "name": "ProjectileModel_OrbitingGlaive"
           },
           "fireWithoutTarget": true,
           "fireBetweenRounds": false,
@@ -1180,6 +1188,7 @@
           "customStartCooldown": 0.0,
           "customStartCooldownFrames": 0,
           "animateOnMainAttack": false,
+          "storeTargetOnAnimationStart": false,
           "isStunned": false,
           "modelName": "OrbitDamage",
           "Rate": 0.05,
@@ -1240,6 +1249,7 @@
       "delayedReveal": 0.0,
       "category": 4,
       "isAnimationPaused": false,
+      "lockDisplayDelayModification": false,
       "name": "DisplayModel_TowerDisplay"
     }
   ],

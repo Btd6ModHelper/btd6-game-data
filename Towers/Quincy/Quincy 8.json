@@ -19,8 +19,8 @@
   },
   "icon3D": {
     "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
-    "guidRef": null,
-    "AssetGUID": null
+    "guidRef": "ca0fee5528a513443b733c8cb676ef3d",
+    "AssetGUID": "ca0fee5528a513443b733c8cb676ef3d"
   },
   "portrait": {
     "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.SpriteReference, Il2CppNinjaKiwi.Common",
@@ -201,7 +201,7 @@
   "powerName": null,
   "showPowerTowerBuffs": false,
   "animationSpeed": 1.0,
-  "towerSelectionMenuThemeId": "Default",
+  "towerSelectionMenuThemeId": "ZephyrSense",
   "secondarySelectionMenu": {
     "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
     "guidRef": null,
@@ -230,6 +230,7 @@
   "useAirUnitHeight": false,
   "isTransformedTower": false,
   "cantBeStunned": false,
+  "cantBeFrozen": false,
   "_powerProTowerModel": null,
   "frontierId": -1,
   "towerSize": 0,
@@ -287,6 +288,25 @@
   },
   "behaviors": [
     {
+      "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.ZephyrSenseToggleModel, Assembly-CSharp",
+      "name": ""
+    },
+    {
+      "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.ToggleFocusStanceModel, Assembly-CSharp",
+      "rangeMultiplier": 1.2,
+      "rateMultiplier": 1.25,
+      "projectilelifespanMultiplier": 1.0,
+      "cooldown": 0.0,
+      "mutatorId": "FocusStance",
+      "isUnique": true,
+      "swapWeapon": true,
+      "weaponSwapsIds": [
+        "MainWeapon",
+        "LongWeapon"
+      ],
+      "name": ""
+    },
+    {
       "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.HeroModel, Assembly-CSharp",
       "xpScale": 1.0,
       "costPerXpToLevel": 1.0,
@@ -312,6 +332,7 @@
         "useRoundTime": false,
         "name": "EffectModel_PlacementEffect"
       },
+      "createOnAirUnit": false,
       "name": "CreateEffectOnPlaceModel_Quincy 8"
     },
     {
@@ -633,12 +654,12 @@
       "reactSoundAlt2": null,
       "reactSound3": null,
       "reactSoundAlt3": null,
-      "towerType1": null,
-      "towerSkin1": null,
-      "towerType2": null,
-      "towerSkin2": null,
-      "towerType3": null,
-      "towerSkin3": null,
+      "towerType1": "",
+      "towerSkin1": "",
+      "towerType2": "",
+      "towerSkin2": "",
+      "towerType3": "",
+      "towerSkin3": "",
       "reactDelay": 0.0,
       "name": "CreateSoundOnTowerPlaceModel_Quincy 8"
     },
@@ -701,10 +722,11 @@
             "angle": 10.0,
             "offsetStart": 0.0,
             "offset": 0.0,
-            "sliceSize": 0.0,
             "useProjectileRotation": false,
             "useAirUnitRotation": false,
+            "SliceSize": 0.0,
             "Count": 2,
+            "sliceSize": 0.0,
             "count": 2,
             "behaviors": null,
             "name": ""
@@ -831,6 +853,7 @@
                 "delayedReveal": 0.0,
                 "category": 16,
                 "isAnimationPaused": false,
+                "lockDisplayDelayModification": false,
                 "name": "DisplayModel_ProjectileDisplay"
               }
             ],
@@ -1036,6 +1059,7 @@
                           "delayedReveal": 0.0,
                           "category": 16,
                           "isAnimationPaused": false,
+                          "lockDisplayDelayModification": false,
                           "name": "DisplayModel_ProjectileDisplay"
                         }
                       ],
@@ -1170,6 +1194,7 @@
                     "delayedReveal": 0.0,
                     "category": 16,
                     "isAnimationPaused": false,
+                    "lockDisplayDelayModification": false,
                     "name": "DisplayModel_ProjectileDisplay"
                   }
                 ],
@@ -1205,11 +1230,569 @@
           "customStartCooldown": 0.0,
           "customStartCooldownFrames": 0,
           "animateOnMainAttack": false,
+          "storeTargetOnAnimationStart": false,
           "isStunned": false,
-          "modelName": "Weapon",
+          "modelName": "MainWeapon",
           "Rate": 0.95,
           "UseThrowMarker": true,
-          "name": "WeaponModel_Weapon"
+          "name": "WeaponModel_MainWeapon"
+        },
+        {
+          "$type": "Il2CppAssets.Scripts.Models.Towers.Weapons.WeaponModel, Assembly-CSharp",
+          "animation": 1,
+          "animationOffset": 0.0,
+          "animationOffsetFrames": 0,
+          "emission": {
+            "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Emissions.ArcEmissionModel, Assembly-CSharp",
+            "angle": 10.0,
+            "offsetStart": 0.0,
+            "offset": 0.0,
+            "useProjectileRotation": false,
+            "useAirUnitRotation": false,
+            "SliceSize": 0.0,
+            "Count": 2,
+            "sliceSize": 0.0,
+            "count": 2,
+            "behaviors": null,
+            "name": ""
+          },
+          "ejectX": 0.0,
+          "ejectY": 4.2,
+          "ejectZ": 7.78,
+          "projectile": {
+            "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.ProjectileModel, Assembly-CSharp",
+            "display": {
+              "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
+              "guidRef": "d17c2a5dd3eaea04492e47828050e554",
+              "AssetGUID": "d17c2a5dd3eaea04492e47828050e554"
+            },
+            "id": "LongProjectile",
+            "maxPierce": 0.0,
+            "pierce": 4.0,
+            "scale": 1.0,
+            "ignoreBlockers": false,
+            "usePointCollisionWithBloons": false,
+            "canCollisionBeBlockedByMapLos": false,
+            "filters": [
+              {
+                "$type": "Il2CppAssets.Scripts.Models.Towers.Filters.FilterInvisibleModel, Assembly-CSharp",
+                "isActive": false,
+                "ignoreBroadPhase": false,
+                "name": ""
+              }
+            ],
+            "behaviors": [
+              {
+                "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.DamageModel, Assembly-CSharp",
+                "damage": 1.0,
+                "maxDamage": 0.0,
+                "distributeToChildren": true,
+                "overrideDistributeBlocker": false,
+                "createPopEffect": true,
+                "immuneBloonProperties": 17,
+                "immuneBloonPropertiesOriginal": 17,
+                "ignoreImmunityDestroy": false,
+                "ignoreDamageMultipliers": false,
+                "CappedDamage": 1.0,
+                "collisionPass": 0,
+                "name": "DamageModel_LongProjectile_"
+              },
+              {
+                "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.TravelStraitModel, Assembly-CSharp",
+                "speed": 525.0,
+                "speedFrames": 0.0,
+                "lifespan": 0.45714286,
+                "lifespanFrames": 0,
+                "Speed": 525.0,
+                "Lifespan": 0.45714286,
+                "collisionPass": 0,
+                "name": "TravelStraitModel_LongProjectile"
+              },
+              {
+                "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.ProjectileFilterModel, Assembly-CSharp",
+                "filters": [
+                  {
+                    "$type": "Il2CppAssets.Scripts.Models.Towers.Filters.FilterInvisibleModel, Assembly-CSharp",
+                    "isActive": false,
+                    "ignoreBroadPhase": false,
+                    "name": ""
+                  }
+                ],
+                "collisionPass": 0,
+                "name": "ProjectileFilterModel_LongProjectile"
+              },
+              {
+                "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.RetargetOnContactModel, Assembly-CSharp",
+                "distance": 52.0,
+                "minDistance": 0.0,
+                "maxBounces": 4,
+                "delay": 0.0,
+                "delayFrames": 0,
+                "targetType": {
+                  "$type": "Il2CppAssets.Scripts.Models.Towers.TargetType, Assembly-CSharp",
+                  "id": "Close",
+                  "isActionable": false,
+                  "actionOnCreate": false,
+                  "intID": 2,
+                  "continueToNextPriority": false
+                },
+                "expireIfNoTargetFound": false,
+                "collisionPass": 0,
+                "name": ""
+              },
+              {
+                "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.DamageModifierForTagModel, Assembly-CSharp",
+                "tag": "Moabs",
+                "tags": [
+                  "Moabs"
+                ],
+                "damageMultiplier": 1.0,
+                "damageAddative": 2.0,
+                "mustIncludeAllTags": false,
+                "applyOverMaxDamage": false,
+                "ignoreTag": false,
+                "collisionPass": 0,
+                "name": "DamageModifierForTagModel_LongProjectile"
+              },
+              {
+                "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.TrackTargetModel, Assembly-CSharp",
+                "distance": 240.0,
+                "trackNewTargets": false,
+                "constantlyAquireNewTarget": false,
+                "maxSeekAngle": 45.0,
+                "ignoreSeekAngle": false,
+                "overrideRotation": true,
+                "useLifetimeAsDistance": true,
+                "expireOnContactTarget": false,
+                "turnRate": 360.0,
+                "turnRatePerFrame": 0.0,
+                "TurnRate": 360.0,
+                "collisionPass": 0,
+                "name": ""
+              },
+              {
+                "$type": "Il2CppAssets.Scripts.Models.GenericBehaviors.DisplayModel, Assembly-CSharp",
+                "display": {
+                  "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
+                  "guidRef": "d17c2a5dd3eaea04492e47828050e554",
+                  "AssetGUID": "d17c2a5dd3eaea04492e47828050e554"
+                },
+                "layer": 0,
+                "positionOffset": {
+                  "$type": "Il2CppAssets.Scripts.Simulation.SMath.Vector3, Assembly-CSharp",
+                  "x": 0.0,
+                  "y": 0.0,
+                  "z": 0.0,
+                  "MagnitudeSquared": 0.0,
+                  "Magnitude": 0.0,
+                  "Rotation": 0.0,
+                  "SimToDispRotation": 180.0
+                },
+                "scale": 1.0,
+                "ignoreRotation": false,
+                "animationChanges": null,
+                "delayedReveal": 0.0,
+                "category": 16,
+                "isAnimationPaused": false,
+                "lockDisplayDelayModification": false,
+                "name": "DisplayModel_ProjectileDisplay"
+              }
+            ],
+            "collisionPasses": [
+              0
+            ],
+            "canCollideWithBloons": true,
+            "radius": 0.0,
+            "vsBlockerRadius": 0.0,
+            "hasDamageModifiers": true,
+            "dontUseCollisionChecker": false,
+            "checkCollisionInterval": 0.0,
+            "checkCollisionIntervalFrames": 0,
+            "ignoreNonTargetable": false,
+            "ignorePierceExhaustion": false,
+            "saveId": null,
+            "displayModel": null,
+            "cantCreateSubProjectiles": false,
+            "CappedPierce": 4.0,
+            "name": "ProjectileModel_LongProjectile"
+          },
+          "fireWithoutTarget": false,
+          "fireBetweenRounds": false,
+          "behaviors": [
+            {
+              "$type": "Il2CppAssets.Scripts.Models.Towers.Weapons.Behaviors.AlternateProjectileModel, Assembly-CSharp",
+              "projectile": {
+                "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.ProjectileModel, Assembly-CSharp",
+                "display": {
+                  "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
+                  "guidRef": "ee9cae436c55ea046b1dbb380f152401",
+                  "AssetGUID": "ee9cae436c55ea046b1dbb380f152401"
+                },
+                "id": "ExplodingProjectile",
+                "maxPierce": 0.0,
+                "pierce": 4.0,
+                "scale": 1.0,
+                "ignoreBlockers": false,
+                "usePointCollisionWithBloons": false,
+                "canCollisionBeBlockedByMapLos": false,
+                "filters": [
+                  {
+                    "$type": "Il2CppAssets.Scripts.Models.Towers.Filters.FilterInvisibleModel, Assembly-CSharp",
+                    "isActive": false,
+                    "ignoreBroadPhase": false,
+                    "name": ""
+                  }
+                ],
+                "behaviors": [
+                  {
+                    "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.TravelStraitModel, Assembly-CSharp",
+                    "speed": 525.0,
+                    "speedFrames": 0.0,
+                    "lifespan": 0.45714286,
+                    "lifespanFrames": 0,
+                    "Speed": 525.0,
+                    "Lifespan": 0.45714286,
+                    "collisionPass": 0,
+                    "name": "TravelStraitModel_ExplodingProjectile"
+                  },
+                  {
+                    "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.ProjectileFilterModel, Assembly-CSharp",
+                    "filters": [
+                      {
+                        "$type": "Il2CppAssets.Scripts.Models.Towers.Filters.FilterInvisibleModel, Assembly-CSharp",
+                        "isActive": false,
+                        "ignoreBroadPhase": false,
+                        "name": ""
+                      }
+                    ],
+                    "collisionPass": 0,
+                    "name": "ProjectileFilterModel_ExplodingProjectile"
+                  },
+                  {
+                    "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.CreateProjectileOnExhaustFractionModel, Assembly-CSharp",
+                    "projectile": {
+                      "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.ProjectileModel, Assembly-CSharp",
+                      "display": {
+                        "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
+                        "guidRef": null,
+                        "AssetGUID": null
+                      },
+                      "id": "Explosion",
+                      "maxPierce": 0.0,
+                      "pierce": 10.0,
+                      "scale": 1.0,
+                      "ignoreBlockers": true,
+                      "usePointCollisionWithBloons": false,
+                      "canCollisionBeBlockedByMapLos": false,
+                      "filters": null,
+                      "behaviors": [
+                        {
+                          "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.DamageModel, Assembly-CSharp",
+                          "damage": 1.0,
+                          "maxDamage": 0.0,
+                          "distributeToChildren": true,
+                          "overrideDistributeBlocker": false,
+                          "createPopEffect": false,
+                          "immuneBloonProperties": 2,
+                          "immuneBloonPropertiesOriginal": 2,
+                          "ignoreImmunityDestroy": false,
+                          "ignoreDamageMultipliers": false,
+                          "CappedDamage": 1.0,
+                          "collisionPass": 0,
+                          "name": "DamageModel_Explosion_"
+                        },
+                        {
+                          "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.AgeModel, Assembly-CSharp",
+                          "rounds": 0,
+                          "useRoundTime": false,
+                          "lifespan": 0.1,
+                          "lifespanFrames": 0,
+                          "endOfRoundClearBypassModel": null,
+                          "Lifespan": 0.1,
+                          "collisionPass": 0,
+                          "name": "AgeModel_Explosion"
+                        },
+                        {
+                          "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.DamageModifierForTagModel, Assembly-CSharp",
+                          "tag": "Moabs",
+                          "tags": [
+                            "Moabs"
+                          ],
+                          "damageMultiplier": 1.0,
+                          "damageAddative": 2.0,
+                          "mustIncludeAllTags": false,
+                          "applyOverMaxDamage": false,
+                          "ignoreTag": false,
+                          "collisionPass": 0,
+                          "name": "DamageModifierForTagModel_Explosion"
+                        },
+                        {
+                          "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.CreateSoundOnProjectileCollisionModel, Assembly-CSharp",
+                          "sound1": {
+                            "$type": "Il2CppAssets.Scripts.Models.Audio.SoundModel, Assembly-CSharp",
+                            "assetId": {
+                              "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.AudioClipReference, Il2CppNinjaKiwi.Common",
+                              "guidRef": "ec9a5a7531a750e4c82bf8429e0812e4",
+                              "AssetGUID": "ec9a5a7531a750e4c82bf8429e0812e4"
+                            },
+                            "name": "SoundModel_Explosion01"
+                          },
+                          "sound2": {
+                            "$type": "Il2CppAssets.Scripts.Models.Audio.SoundModel, Assembly-CSharp",
+                            "assetId": {
+                              "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.AudioClipReference, Il2CppNinjaKiwi.Common",
+                              "guidRef": "57fac571daa668140b0674eb515f9586",
+                              "AssetGUID": "57fac571daa668140b0674eb515f9586"
+                            },
+                            "name": "SoundModel_Explosion02"
+                          },
+                          "sound3": {
+                            "$type": "Il2CppAssets.Scripts.Models.Audio.SoundModel, Assembly-CSharp",
+                            "assetId": {
+                              "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.AudioClipReference, Il2CppNinjaKiwi.Common",
+                              "guidRef": "5b1ee796433122141a0db034af251f15",
+                              "AssetGUID": "5b1ee796433122141a0db034af251f15"
+                            },
+                            "name": "SoundModel_Explosion03"
+                          },
+                          "sound4": {
+                            "$type": "Il2CppAssets.Scripts.Models.Audio.SoundModel, Assembly-CSharp",
+                            "assetId": {
+                              "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.AudioClipReference, Il2CppNinjaKiwi.Common",
+                              "guidRef": "f5f616027b9887c4db5b1341a614b352",
+                              "AssetGUID": "f5f616027b9887c4db5b1341a614b352"
+                            },
+                            "name": "SoundModel_Explosion04"
+                          },
+                          "sound5": {
+                            "$type": "Il2CppAssets.Scripts.Models.Audio.SoundModel, Assembly-CSharp",
+                            "assetId": {
+                              "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.AudioClipReference, Il2CppNinjaKiwi.Common",
+                              "guidRef": "9a36e64ca09a7ef42bd4af49c1cf4ef6",
+                              "AssetGUID": "9a36e64ca09a7ef42bd4af49c1cf4ef6"
+                            },
+                            "name": "SoundModel_Explosion05"
+                          },
+                          "collisionPass": 0,
+                          "name": "CreateSoundOnProjectileCollisionModel_Explosion"
+                        },
+                        {
+                          "$type": "Il2CppAssets.Scripts.Models.GenericBehaviors.DisplayModel, Assembly-CSharp",
+                          "display": {
+                            "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
+                            "guidRef": null,
+                            "AssetGUID": null
+                          },
+                          "layer": 0,
+                          "positionOffset": {
+                            "$type": "Il2CppAssets.Scripts.Simulation.SMath.Vector3, Assembly-CSharp",
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0,
+                            "MagnitudeSquared": 0.0,
+                            "Magnitude": 0.0,
+                            "Rotation": 0.0,
+                            "SimToDispRotation": 180.0
+                          },
+                          "scale": 1.0,
+                          "ignoreRotation": false,
+                          "animationChanges": null,
+                          "delayedReveal": 0.0,
+                          "category": 16,
+                          "isAnimationPaused": false,
+                          "lockDisplayDelayModification": false,
+                          "name": "DisplayModel_ProjectileDisplay"
+                        }
+                      ],
+                      "collisionPasses": [
+                        0
+                      ],
+                      "canCollideWithBloons": true,
+                      "radius": 25.7,
+                      "vsBlockerRadius": 0.0,
+                      "hasDamageModifiers": true,
+                      "dontUseCollisionChecker": false,
+                      "checkCollisionInterval": 0.0,
+                      "checkCollisionIntervalFrames": 0,
+                      "ignoreNonTargetable": false,
+                      "ignorePierceExhaustion": false,
+                      "saveId": null,
+                      "displayModel": null,
+                      "cantCreateSubProjectiles": false,
+                      "CappedPierce": 10.0,
+                      "name": "ProjectileModel_Explosion"
+                    },
+                    "emission": {
+                      "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Emissions.SingleEmissionModel, Assembly-CSharp",
+                      "behaviors": null,
+                      "name": ""
+                    },
+                    "fraction": 0.001,
+                    "durationfraction": -1.0,
+                    "canCreateInBetweenRounds": false,
+                    "collideOnSubProjectile": false,
+                    "passOnCollidedWith": false,
+                    "collisionPass": 0,
+                    "name": ""
+                  },
+                  {
+                    "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.CreateEffectOnExhaustFractionModel, Assembly-CSharp",
+                    "lifespan": 1.0,
+                    "fullscreen": 0,
+                    "fraction": 0.001,
+                    "durationFraction": -1.0,
+                    "randomRotation": false,
+                    "effectModel": {
+                      "$type": "Il2CppAssets.Scripts.Models.Effects.EffectModel, Assembly-CSharp",
+                      "assetId": {
+                        "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
+                        "guidRef": "687e8d737f9d8874d9197037d9971c59",
+                        "AssetGUID": "687e8d737f9d8874d9197037d9971c59"
+                      },
+                      "scale": 0.75,
+                      "lifespan": 2.0,
+                      "fullscreen": 0,
+                      "useCenterPosition": false,
+                      "useTransformPosition": false,
+                      "useTransfromRotation": false,
+                      "destroyOnTransformDestroy": false,
+                      "alwaysUseAge": false,
+                      "useRoundTime": false,
+                      "name": ""
+                    },
+                    "collisionPass": 0,
+                    "name": ""
+                  },
+                  {
+                    "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.DamageModel, Assembly-CSharp",
+                    "damage": 1.0,
+                    "maxDamage": 0.0,
+                    "distributeToChildren": true,
+                    "overrideDistributeBlocker": false,
+                    "createPopEffect": true,
+                    "immuneBloonProperties": 17,
+                    "immuneBloonPropertiesOriginal": 17,
+                    "ignoreImmunityDestroy": false,
+                    "ignoreDamageMultipliers": false,
+                    "CappedDamage": 1.0,
+                    "collisionPass": 0,
+                    "name": "DamageModel_ExplodingProjectile_"
+                  },
+                  {
+                    "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.RetargetOnContactModel, Assembly-CSharp",
+                    "distance": 52.0,
+                    "minDistance": 0.0,
+                    "maxBounces": 4,
+                    "delay": 0.0,
+                    "delayFrames": 0,
+                    "targetType": {
+                      "$type": "Il2CppAssets.Scripts.Models.Towers.TargetType, Assembly-CSharp",
+                      "id": "Close",
+                      "isActionable": false,
+                      "actionOnCreate": false,
+                      "intID": 2,
+                      "continueToNextPriority": false
+                    },
+                    "expireIfNoTargetFound": false,
+                    "collisionPass": 0,
+                    "name": ""
+                  },
+                  {
+                    "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.DamageModifierForTagModel, Assembly-CSharp",
+                    "tag": "Moabs",
+                    "tags": [
+                      "Moabs"
+                    ],
+                    "damageMultiplier": 1.0,
+                    "damageAddative": 2.0,
+                    "mustIncludeAllTags": false,
+                    "applyOverMaxDamage": false,
+                    "ignoreTag": false,
+                    "collisionPass": 0,
+                    "name": "DamageModifierForTagModel_ExplodingProjectile"
+                  },
+                  {
+                    "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.TrackTargetModel, Assembly-CSharp",
+                    "distance": 240.0,
+                    "trackNewTargets": false,
+                    "constantlyAquireNewTarget": false,
+                    "maxSeekAngle": 45.0,
+                    "ignoreSeekAngle": false,
+                    "overrideRotation": true,
+                    "useLifetimeAsDistance": true,
+                    "expireOnContactTarget": false,
+                    "turnRate": 360.0,
+                    "turnRatePerFrame": 0.0,
+                    "TurnRate": 360.0,
+                    "collisionPass": 0,
+                    "name": ""
+                  },
+                  {
+                    "$type": "Il2CppAssets.Scripts.Models.GenericBehaviors.DisplayModel, Assembly-CSharp",
+                    "display": {
+                      "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
+                      "guidRef": "ee9cae436c55ea046b1dbb380f152401",
+                      "AssetGUID": "ee9cae436c55ea046b1dbb380f152401"
+                    },
+                    "layer": 0,
+                    "positionOffset": {
+                      "$type": "Il2CppAssets.Scripts.Simulation.SMath.Vector3, Assembly-CSharp",
+                      "x": 0.0,
+                      "y": 0.0,
+                      "z": 0.0,
+                      "MagnitudeSquared": 0.0,
+                      "Magnitude": 0.0,
+                      "Rotation": 0.0,
+                      "SimToDispRotation": 180.0
+                    },
+                    "scale": 1.0,
+                    "ignoreRotation": false,
+                    "animationChanges": null,
+                    "delayedReveal": 0.0,
+                    "category": 16,
+                    "isAnimationPaused": false,
+                    "lockDisplayDelayModification": false,
+                    "name": "DisplayModel_ProjectileDisplay"
+                  }
+                ],
+                "collisionPasses": [
+                  0
+                ],
+                "canCollideWithBloons": true,
+                "radius": 0.0,
+                "vsBlockerRadius": 0.0,
+                "hasDamageModifiers": true,
+                "dontUseCollisionChecker": false,
+                "checkCollisionInterval": 0.0,
+                "checkCollisionIntervalFrames": 0,
+                "ignoreNonTargetable": false,
+                "ignorePierceExhaustion": false,
+                "saveId": null,
+                "displayModel": null,
+                "cantCreateSubProjectiles": false,
+                "CappedPierce": 4.0,
+                "name": "ProjectileModel_ExplodingProjectile"
+              },
+              "emissionModel": null,
+              "interval": 3,
+              "alternateAnimation": -1,
+              "priority": 0,
+              "name": ""
+            }
+          ],
+          "rate": 0.95,
+          "rateFrames": 0,
+          "useAttackPosition": false,
+          "startInCooldown": false,
+          "customStartCooldown": 0.0,
+          "customStartCooldownFrames": 0,
+          "animateOnMainAttack": false,
+          "storeTargetOnAnimationStart": false,
+          "isStunned": false,
+          "modelName": "LongWeapon",
+          "Rate": 0.95,
+          "UseThrowMarker": true,
+          "name": "WeaponModel_LongWeapon"
         }
       ],
       "behaviors": [
@@ -1221,6 +1804,7 @@
           "additionalRotation": 0,
           "rotateTower": true,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
@@ -1371,7 +1955,7 @@
       "addedViaUpgrade": "Quincy Rapid Shot",
       "livesCost": 0,
       "maxActivationsPerRound": -1,
-      "maxActivationsPerGame": -1,
+      "maxActivationsPerGame": 0,
       "animation": 1,
       "enabled": true,
       "canActivateBetweenRounds": false,
@@ -1423,6 +2007,7 @@
       "delayedReveal": 0.0,
       "category": 4,
       "isAnimationPaused": false,
+      "lockDisplayDelayModification": false,
       "name": "DisplayModel_TowerDisplay"
     }
   ],

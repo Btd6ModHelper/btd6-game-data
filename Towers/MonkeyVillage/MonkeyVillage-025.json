@@ -154,6 +154,7 @@
   "useAirUnitHeight": false,
   "isTransformedTower": false,
   "cantBeStunned": false,
+  "cantBeFrozen": false,
   "_powerProTowerModel": null,
   "frontierId": -1,
   "towerSize": 0,
@@ -338,6 +339,7 @@
         "useRoundTime": false,
         "name": "EffectModel_PlacementEffect"
       },
+      "createOnAirUnit": false,
       "name": "CreateEffectOnPlaceModel_MonkeyVillage-025"
     },
     {
@@ -424,6 +426,7 @@
       "mutatorId": "Range:Support",
       "isUnique": true,
       "maxStacks": 0,
+      "excludeAddToSubtower": false,
       "filters": null,
       "isGlobal": false,
       "isCustomRadius": false,
@@ -468,6 +471,7 @@
       "upgradeId": "",
       "dontAffectOthersInCoop": false,
       "isGlobal": false,
+      "filters": null,
       "buffLocsName": "MonkeyBusinessBuff",
       "buffIconName": "BuffIconVillagexx1",
       "maxStackSize": 1,
@@ -488,6 +492,7 @@
       "upgradeId": "",
       "dontAffectOthersInCoop": false,
       "isGlobal": false,
+      "filters": null,
       "buffLocsName": "MonkeyCommerceBuff",
       "buffIconName": "BuffIconVillagexx2",
       "maxStackSize": 3,
@@ -500,7 +505,8 @@
         {
           "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.CashIncreaseModel, Assembly-CSharp",
           "increase": 0.0,
-          "multiplier": 1.5,
+          "multiplier": 0.5,
+          "allowDoubleCash": true,
           "name": "CashIncreaseModel_CashUpBehavior"
         }
       ],
@@ -521,7 +527,8 @@
     {
       "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.CashIncreaseModel, Assembly-CSharp",
       "increase": 0.0,
-      "multiplier": 1.5,
+      "multiplier": 0.5,
+      "allowDoubleCash": true,
       "name": "CashIncreaseModel_CashUpBehavior"
     },
     {
@@ -833,6 +840,7 @@
                 "rotateToTarget": false,
                 "maxTurnAngle": 0.0,
                 "positionAboveMoabTypes": false,
+                "animCurve": null,
                 "collisionPass": 0,
                 "name": "ArriveAtTargetModel_Projectile"
               },
@@ -932,6 +940,7 @@
                 "delayedReveal": 0.0,
                 "category": 16,
                 "isAnimationPaused": false,
+                "lockDisplayDelayModification": false,
                 "name": "DisplayModel_ProjectileDisplay"
               }
             ],
@@ -974,6 +983,7 @@
           "customStartCooldown": 0.0,
           "customStartCooldownFrames": 0,
           "animateOnMainAttack": false,
+          "storeTargetOnAnimationStart": false,
           "isStunned": false,
           "modelName": "Weapon",
           "Rate": 0.05,
@@ -1039,6 +1049,7 @@
       "delayedReveal": 0.0,
       "category": 4,
       "isAnimationPaused": false,
+      "lockDisplayDelayModification": false,
       "name": "DisplayModel_TowerDisplay"
     }
   ],

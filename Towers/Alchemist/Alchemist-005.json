@@ -192,6 +192,7 @@
   "useAirUnitHeight": false,
   "isTransformedTower": false,
   "cantBeStunned": false,
+  "cantBeFrozen": false,
   "_powerProTowerModel": null,
   "frontierId": -1,
   "towerSize": 0,
@@ -268,6 +269,7 @@
         "useRoundTime": false,
         "name": "EffectModel_PlacementEffect"
       },
+      "createOnAirUnit": false,
       "name": "CreateEffectOnPlaceModel_Alchemist-005"
     },
     {
@@ -625,76 +627,6 @@
                       "name": ""
                     },
                     {
-                      "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.IncreaseBloonWorthModel, Assembly-CSharp",
-                      "mutatorId": "LeadToGold",
-                      "cash": 50.0,
-                      "cashMultiplier": 1.0,
-                      "filter": {
-                        "$type": "Il2CppAssets.Scripts.Models.Towers.Filters.FilterWithTagModel, Assembly-CSharp",
-                        "moabTag": false,
-                        "camoTag": false,
-                        "growTag": false,
-                        "fortifiedTag": false,
-                        "tag": "Lead",
-                        "inclusive": false,
-                        "hasMoabTag": false,
-                        "name": ""
-                      },
-                      "charges": 1,
-                      "bloonPropertiesToRemove": 0,
-                      "duration": 0.0,
-                      "durationFrames": 0,
-                      "overlayType": "",
-                      "collisionPass": -1,
-                      "name": ""
-                    },
-                    {
-                      "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.AddBehaviorToBloonModel, Assembly-CSharp",
-                      "mutationId": "LeadToGoldEffect",
-                      "layers": 1,
-                      "lifespan": -1.0,
-                      "lifespanFrames": 0,
-                      "filter": {
-                        "$type": "Il2CppAssets.Scripts.Models.Towers.Filters.FilterWithTagModel, Assembly-CSharp",
-                        "moabTag": false,
-                        "camoTag": false,
-                        "growTag": false,
-                        "fortifiedTag": false,
-                        "tag": "Lead",
-                        "inclusive": false,
-                        "hasMoabTag": false,
-                        "name": ""
-                      },
-                      "filters": null,
-                      "behaviors": [
-                        {
-                          "$type": "Il2CppAssets.Scripts.Models.Bloons.Behaviors.IncreaseWorthTextEffectModel, Assembly-CSharp",
-                          "assetId": {
-                            "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
-                            "guidRef": "bd98e628eea9bf8468888069c1c5651d",
-                            "AssetGUID": "bd98e628eea9bf8468888069c1c5651d"
-                          },
-                          "lifespan": 1.0,
-                          "displayFullPayout": false,
-                          "name": "LeadToGoldEffect"
-                        }
-                      ],
-                      "isUnique": true,
-                      "lastAppliesFirst": false,
-                      "collideThisFrame": true,
-                      "cascadeMutators": false,
-                      "glueLevel": 0,
-                      "applyOnlyIfDamaged": false,
-                      "stackCount": 0,
-                      "dontCopy": false,
-                      "parentDamageModel": null,
-                      "chance": 0.0,
-                      "dontRemoveOnBloonDegrade": false,
-                      "overlayType": "",
-                      "collisionPass": -1,
-                      "name": "AddBehaviorToBloonModel_LeadToGoldEffect"
-                    },
-                    {
                       "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.AcidPoolModel, Assembly-CSharp",
                       "lifespan": 0.05,
                       "lifespanFrames": 0,
@@ -734,6 +666,56 @@
                       "name": "DamageModifierForTagModel_AcidSplash"
                     },
                     {
+                      "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.AddBehaviorToBloonModel, Assembly-CSharp",
+                      "mutationId": "LeadToGold",
+                      "layers": 1,
+                      "lifespan": -1.0,
+                      "lifespanFrames": 0,
+                      "filter": null,
+                      "filters": [
+                        {
+                          "$type": "Il2CppAssets.Scripts.Models.Towers.Filters.FilterWithTagModel, Assembly-CSharp",
+                          "moabTag": false,
+                          "camoTag": false,
+                          "growTag": false,
+                          "fortifiedTag": false,
+                          "tag": "Lead",
+                          "inclusive": false,
+                          "hasMoabTag": false,
+                          "name": ""
+                        }
+                      ],
+                      "behaviors": [
+                        {
+                          "$type": "Il2CppAssets.Scripts.Models.Bloons.Behaviors.GiveCashOnPopModel, Assembly-CSharp",
+                          "flatCashAmount": 50.0,
+                          "cashMultiplier": 0.0,
+                          "assetId": {
+                            "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
+                            "guidRef": "bd98e628eea9bf8468888069c1c5651d",
+                            "AssetGUID": "bd98e628eea9bf8468888069c1c5651d"
+                          },
+                          "lifespan": 1.0,
+                          "allowDoubleCash": true,
+                          "name": "LeadToGold"
+                        }
+                      ],
+                      "isUnique": true,
+                      "lastAppliesFirst": false,
+                      "collideThisFrame": true,
+                      "cascadeMutators": false,
+                      "glueLevel": 0,
+                      "applyOnlyIfDamaged": false,
+                      "stackCount": 0,
+                      "dontCopy": false,
+                      "parentDamageModel": null,
+                      "chance": 0.0,
+                      "dontRemoveOnBloonDegrade": false,
+                      "overlayType": "",
+                      "collisionPass": -1,
+                      "name": "AddBehaviorToBloonModel_LeadToGold"
+                    },
+                    {
                       "$type": "Il2CppAssets.Scripts.Models.GenericBehaviors.DisplayModel, Assembly-CSharp",
                       "display": {
                         "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
@@ -757,6 +739,7 @@
                       "delayedReveal": 0.0,
                       "category": 16,
                       "isAnimationPaused": false,
+                      "lockDisplayDelayModification": false,
                       "name": "DisplayModel_ProjectileDisplay"
                     }
                   ],
@@ -976,6 +959,7 @@
                 "rotateToTarget": false,
                 "maxTurnAngle": 0.0,
                 "positionAboveMoabTypes": false,
+                "animCurve": null,
                 "collisionPass": 0,
                 "name": "ArriveAtTargetModel_Projectile"
               },
@@ -1014,6 +998,7 @@
                 "delayedReveal": 0.0,
                 "category": 16,
                 "isAnimationPaused": false,
+                "lockDisplayDelayModification": false,
                 "name": "DisplayModel_ProjectileDisplay"
               }
             ],
@@ -1045,6 +1030,7 @@
           "customStartCooldown": 0.0,
           "customStartCooldownFrames": 0,
           "animateOnMainAttack": false,
+          "storeTargetOnAnimationStart": false,
           "isStunned": false,
           "modelName": "Weapon",
           "Rate": 1.6,
@@ -1061,6 +1047,7 @@
           "additionalRotation": 0,
           "rotateTower": true,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
@@ -1250,18 +1237,53 @@
                       "name": "ProjectileFilterModel_RubberSplash"
                     },
                     {
-                      "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.IncreaseBloonWorthModel, Assembly-CSharp",
-                      "mutatorId": "RubberToGold",
-                      "cash": 0.0,
-                      "cashMultiplier": 2.0,
+                      "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.AddBehaviorToBloonModel, Assembly-CSharp",
+                      "mutationId": "RubberToGold",
+                      "layers": 9999999,
+                      "lifespan": 14.0,
+                      "lifespanFrames": 0,
                       "filter": null,
-                      "charges": 9999999,
-                      "bloonPropertiesToRemove": 15,
-                      "duration": 14.0,
-                      "durationFrames": 0,
+                      "filters": null,
+                      "behaviors": [
+                        {
+                          "$type": "Il2CppAssets.Scripts.Models.Bloons.Behaviors.GiveCashOnPopModel, Assembly-CSharp",
+                          "flatCashAmount": 0.0,
+                          "cashMultiplier": 1.0,
+                          "assetId": {
+                            "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
+                            "guidRef": null,
+                            "AssetGUID": null
+                          },
+                          "lifespan": 0.0,
+                          "allowDoubleCash": true,
+                          "name": "RubberToGold"
+                        }
+                      ],
+                      "isUnique": true,
+                      "lastAppliesFirst": false,
+                      "collideThisFrame": true,
+                      "cascadeMutators": false,
+                      "glueLevel": 0,
+                      "applyOnlyIfDamaged": false,
+                      "stackCount": 0,
+                      "dontCopy": false,
+                      "parentDamageModel": null,
+                      "chance": 0.0,
+                      "dontRemoveOnBloonDegrade": false,
                       "overlayType": "AlchemistGold",
                       "collisionPass": -1,
-                      "name": "IncreaseBloonWorthModel_RubberToGold"
+                      "name": ""
+                    },
+                    {
+                      "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.RemoveBloonTypeModifierModel, Assembly-CSharp",
+                      "lifespan": 14.0,
+                      "lifespanFrames": 0,
+                      "layers": 9999999,
+                      "mutationId": "RubberToGoldBloonType",
+                      "removeAll": false,
+                      "bloonPropertiesToRemove": 15,
+                      "collisionPass": 0,
+                      "name": ""
                     },
                     {
                       "$type": "Il2CppAssets.Scripts.Models.GenericBehaviors.DisplayModel, Assembly-CSharp",
@@ -1287,6 +1309,7 @@
                       "delayedReveal": 0.0,
                       "category": 16,
                       "isAnimationPaused": false,
+                      "lockDisplayDelayModification": false,
                       "name": "DisplayModel_ProjectileDisplay"
                     }
                   ],
@@ -1561,6 +1584,7 @@
                 "rotateToTarget": false,
                 "maxTurnAngle": 0.0,
                 "positionAboveMoabTypes": false,
+                "animCurve": null,
                 "collisionPass": 0,
                 "name": "ArriveAtTargetModel_Projectile"
               },
@@ -1588,6 +1612,7 @@
                 "delayedReveal": 0.0,
                 "category": 16,
                 "isAnimationPaused": false,
+                "lockDisplayDelayModification": false,
                 "name": "DisplayModel_ProjectileDisplay"
               }
             ],
@@ -1619,6 +1644,7 @@
           "customStartCooldown": 0.0,
           "customStartCooldownFrames": 0,
           "animateOnMainAttack": false,
+          "storeTargetOnAnimationStart": false,
           "isStunned": false,
           "modelName": "Weapon",
           "Rate": 2.0,
@@ -1669,6 +1695,7 @@
           "additionalRotation": 0,
           "rotateTower": true,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         }
       ],
@@ -1785,6 +1812,7 @@
                       "bloonTag": "Moab",
                       "extraAmount": 19,
                       "destroyProjectileIfPierceNotEnough": false,
+                      "bloonTags": null,
                       "collisionPass": -1,
                       "name": "CollideExtraPierceReductionModel_MoabPierceReduction"
                     },
@@ -1793,6 +1821,7 @@
                       "bloonTag": "Bfb",
                       "extraAmount": 49,
                       "destroyProjectileIfPierceNotEnough": false,
+                      "bloonTags": null,
                       "collisionPass": -1,
                       "name": "CollideExtraPierceReductionModel_BfbPierceReduction"
                     },
@@ -1801,6 +1830,7 @@
                       "bloonTag": "Ddt",
                       "extraAmount": 49,
                       "destroyProjectileIfPierceNotEnough": false,
+                      "bloonTags": null,
                       "collisionPass": -1,
                       "name": "CollideExtraPierceReductionModel_DdtPierceReduction"
                     },
@@ -1809,6 +1839,7 @@
                       "bloonTag": "Zomg",
                       "extraAmount": 99,
                       "destroyProjectileIfPierceNotEnough": false,
+                      "bloonTags": null,
                       "collisionPass": -1,
                       "name": "CollideExtraPierceReductionModel_ZomgPierceReduction"
                     },
@@ -1836,6 +1867,7 @@
                       "delayedReveal": 0.0,
                       "category": 16,
                       "isAnimationPaused": false,
+                      "lockDisplayDelayModification": false,
                       "name": "DisplayModel_ProjectileDisplay"
                     }
                   ],
@@ -2110,6 +2142,7 @@
                 "rotateToTarget": false,
                 "maxTurnAngle": 0.0,
                 "positionAboveMoabTypes": false,
+                "animCurve": null,
                 "collisionPass": 0,
                 "name": "ArriveAtTargetModel_Projectile"
               },
@@ -2137,6 +2170,7 @@
                 "delayedReveal": 0.0,
                 "category": 16,
                 "isAnimationPaused": false,
+                "lockDisplayDelayModification": false,
                 "name": "DisplayModel_ProjectileDisplay"
               }
             ],
@@ -2168,6 +2202,7 @@
           "customStartCooldown": 0.0,
           "customStartCooldownFrames": 0,
           "animateOnMainAttack": false,
+          "storeTargetOnAnimationStart": false,
           "isStunned": false,
           "modelName": "Weapon",
           "Rate": 10.0,
@@ -2208,6 +2243,7 @@
           "additionalRotation": 0,
           "rotateTower": true,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         }
       ],
@@ -2255,6 +2291,7 @@
       "delayedReveal": 0.0,
       "category": 4,
       "isAnimationPaused": false,
+      "lockDisplayDelayModification": false,
       "name": "DisplayModel_TowerDisplay"
     }
   ],

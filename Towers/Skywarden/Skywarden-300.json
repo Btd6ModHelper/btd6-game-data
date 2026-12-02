@@ -190,6 +190,7 @@
   "useAirUnitHeight": false,
   "isTransformedTower": false,
   "cantBeStunned": false,
+  "cantBeFrozen": false,
   "_powerProTowerModel": null,
   "frontierId": -1,
   "towerSize": 0,
@@ -252,13 +253,17 @@
     },
     {
       "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.ToggleFocusStanceModel, Assembly-CSharp",
-      "rangeMultiplier": 1.35,
+      "rangeMultiplier": 1.25,
       "rateMultiplier": 1.25,
       "projectilelifespanMultiplier": 1.1,
       "cooldown": 0.0,
       "mutatorId": "",
       "isUnique": false,
       "swapWeapon": true,
+      "weaponSwapsIds": [
+        "MainWeapon",
+        "LongWeapon"
+      ],
       "name": ""
     },
     {
@@ -281,6 +286,7 @@
         "useRoundTime": false,
         "name": "EffectModel_PlacementEffect"
       },
+      "createOnAirUnit": false,
       "name": "CreateEffectOnPlaceModel_Skywarden-300"
     },
     {
@@ -480,9 +486,9 @@
             "angle": 12.0,
             "offsetStart": 0.0,
             "offset": 0.0,
-            "sliceSize": 0.0,
             "useProjectileRotation": false,
             "useAirUnitRotation": false,
+            "sliceSize": 0.0,
             "count": 1,
             "behaviors": [
               {
@@ -508,7 +514,7 @@
             },
             "id": "Projectile",
             "maxPierce": -1.0,
-            "pierce": 4.0,
+            "pierce": 3.0,
             "scale": 1.0,
             "ignoreBlockers": false,
             "usePointCollisionWithBloons": false,
@@ -609,7 +615,7 @@
               },
               {
                 "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.WindlashModel, Assembly-CSharp",
-                "windlashDuration": 2.0,
+                "windlashDuration": 3.0,
                 "distanceMin": 10.0,
                 "distanceMax": 20.0,
                 "windInterval": 0.5,
@@ -624,7 +630,7 @@
                   },
                   "id": "WindlashArrow",
                   "maxPierce": -1.0,
-                  "pierce": 4.0,
+                  "pierce": 3.0,
                   "scale": 1.0,
                   "ignoreBlockers": false,
                   "usePointCollisionWithBloons": false,
@@ -749,6 +755,7 @@
                       "delayedReveal": 0.0,
                       "category": 16,
                       "isAnimationPaused": false,
+                      "lockDisplayDelayModification": false,
                       "name": "DisplayModel_ProjectileDisplay"
                     }
                   ],
@@ -767,7 +774,7 @@
                   "saveId": null,
                   "displayModel": null,
                   "cantCreateSubProjectiles": false,
-                  "CappedPierce": 4.0,
+                  "CappedPierce": 3.0,
                   "name": "ProjectileModel_WindlashArrow"
                 },
                 "emission": {
@@ -775,10 +782,11 @@
                   "angle": 45.0,
                   "offsetStart": 0.0,
                   "offset": 0.0,
-                  "sliceSize": 0.0,
                   "useProjectileRotation": false,
                   "useAirUnitRotation": false,
+                  "SliceSize": 0.0,
                   "Count": 2,
+                  "sliceSize": 0.0,
                   "count": 2,
                   "behaviors": [
                     {
@@ -819,7 +827,7 @@
                   },
                   "id": "WindVacuum",
                   "maxPierce": -1.0,
-                  "pierce": 4.0,
+                  "pierce": 3.0,
                   "scale": 1.0,
                   "ignoreBlockers": true,
                   "usePointCollisionWithBloons": false,
@@ -830,6 +838,12 @@
                       "isActive": false,
                       "ignoreBroadPhase": false,
                       "name": ""
+                    },
+                    {
+                      "$type": "Il2CppAssets.Scripts.Models.Towers.Filters.FilterOutTagModel, Assembly-CSharp",
+                      "tag": "Moabs",
+                      "disableWhenSupportMutatorIDs": [],
+                      "name": "FilterOutTagModel_WindVacuum"
                     }
                   ],
                   "behaviors": [
@@ -856,6 +870,12 @@
                           "isActive": false,
                           "ignoreBroadPhase": false,
                           "name": ""
+                        },
+                        {
+                          "$type": "Il2CppAssets.Scripts.Models.Towers.Filters.FilterOutTagModel, Assembly-CSharp",
+                          "tag": "Moabs",
+                          "disableWhenSupportMutatorIDs": [],
+                          "name": "FilterOutTagModel_WindVacuum"
                         }
                       ],
                       "collisionPass": 0,
@@ -879,6 +899,7 @@
                       "speedMultiplier": 2.0,
                       "tagFilter": [],
                       "tagInclusive": false,
+                      "constantSpeed": 0.0,
                       "overlayType": "",
                       "collisionPass": 0,
                       "name": ""
@@ -890,7 +911,7 @@
                       "disableRotateWithPathDirection": true,
                       "speed": 300.0,
                       "speedFrames": 0.0,
-                      "lifespan": 0.5,
+                      "lifespan": 0.8333333,
                       "lifespanFrames": 0,
                       "rotationLerp": 0.0,
                       "collisionPass": 0,
@@ -920,6 +941,7 @@
                       "delayedReveal": 0.0,
                       "category": 16,
                       "isAnimationPaused": false,
+                      "lockDisplayDelayModification": false,
                       "name": "DisplayModel_ProjectileDisplay"
                     }
                   ],
@@ -938,7 +960,7 @@
                   "saveId": null,
                   "displayModel": null,
                   "cantCreateSubProjectiles": false,
-                  "CappedPierce": 4.0,
+                  "CappedPierce": 3.0,
                   "name": "ProjectileModel_WindVacuum"
                 },
                 "vacuumEmission": {
@@ -978,9 +1000,9 @@
                 "overlayStageTwo": "Windlash2",
                 "overlayStageThree": "Windlash3",
                 "lifespanFrames": 0,
-                "Lifespan": 2.0,
+                "Lifespan": 3.0,
                 "overlayType": "Windlash",
-                "collisionPass": 0,
+                "collisionPass": -1,
                 "name": ""
               },
               {
@@ -1007,6 +1029,7 @@
                 "delayedReveal": 0.0,
                 "category": 16,
                 "isAnimationPaused": false,
+                "lockDisplayDelayModification": false,
                 "name": "DisplayModel_ProjectileDisplay"
               }
             ],
@@ -1026,7 +1049,7 @@
             "saveId": null,
             "displayModel": null,
             "cantCreateSubProjectiles": false,
-            "CappedPierce": 4.0,
+            "CappedPierce": 3.0,
             "name": "ProjectileModel_Projectile"
           },
           "fireWithoutTarget": false,
@@ -1039,6 +1062,7 @@
           "customStartCooldown": 0.0,
           "customStartCooldownFrames": 0,
           "animateOnMainAttack": false,
+          "storeTargetOnAnimationStart": false,
           "isStunned": false,
           "modelName": "MainWeapon",
           "Rate": 1.55,
@@ -1057,9 +1081,9 @@
             "angle": 12.0,
             "offsetStart": 0.0,
             "offset": 0.0,
-            "sliceSize": 0.0,
             "useProjectileRotation": false,
             "useAirUnitRotation": false,
+            "sliceSize": 0.0,
             "count": 1,
             "behaviors": [
               {
@@ -1085,7 +1109,7 @@
             },
             "id": "LongProjectile",
             "maxPierce": -1.0,
-            "pierce": 4.0,
+            "pierce": 3.0,
             "scale": 1.0,
             "ignoreBlockers": false,
             "usePointCollisionWithBloons": false,
@@ -1194,7 +1218,7 @@
               },
               {
                 "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.WindlashModel, Assembly-CSharp",
-                "windlashDuration": 2.0,
+                "windlashDuration": 3.0,
                 "distanceMin": 10.0,
                 "distanceMax": 20.0,
                 "windInterval": 0.5,
@@ -1209,7 +1233,7 @@
                   },
                   "id": "WindlashArrow",
                   "maxPierce": -1.0,
-                  "pierce": 4.0,
+                  "pierce": 3.0,
                   "scale": 1.0,
                   "ignoreBlockers": false,
                   "usePointCollisionWithBloons": false,
@@ -1334,6 +1358,7 @@
                       "delayedReveal": 0.0,
                       "category": 16,
                       "isAnimationPaused": false,
+                      "lockDisplayDelayModification": false,
                       "name": "DisplayModel_ProjectileDisplay"
                     }
                   ],
@@ -1352,7 +1377,7 @@
                   "saveId": null,
                   "displayModel": null,
                   "cantCreateSubProjectiles": false,
-                  "CappedPierce": 4.0,
+                  "CappedPierce": 3.0,
                   "name": "ProjectileModel_WindlashArrow"
                 },
                 "emission": {
@@ -1360,10 +1385,11 @@
                   "angle": 45.0,
                   "offsetStart": 0.0,
                   "offset": 0.0,
-                  "sliceSize": 0.0,
                   "useProjectileRotation": false,
                   "useAirUnitRotation": false,
+                  "SliceSize": 0.0,
                   "Count": 2,
+                  "sliceSize": 0.0,
                   "count": 2,
                   "behaviors": [
                     {
@@ -1404,7 +1430,7 @@
                   },
                   "id": "WindVacuum",
                   "maxPierce": -1.0,
-                  "pierce": 4.0,
+                  "pierce": 3.0,
                   "scale": 1.0,
                   "ignoreBlockers": true,
                   "usePointCollisionWithBloons": false,
@@ -1415,6 +1441,12 @@
                       "isActive": false,
                       "ignoreBroadPhase": false,
                       "name": ""
+                    },
+                    {
+                      "$type": "Il2CppAssets.Scripts.Models.Towers.Filters.FilterOutTagModel, Assembly-CSharp",
+                      "tag": "Moabs",
+                      "disableWhenSupportMutatorIDs": [],
+                      "name": "FilterOutTagModel_WindVacuum"
                     }
                   ],
                   "behaviors": [
@@ -1441,6 +1473,12 @@
                           "isActive": false,
                           "ignoreBroadPhase": false,
                           "name": ""
+                        },
+                        {
+                          "$type": "Il2CppAssets.Scripts.Models.Towers.Filters.FilterOutTagModel, Assembly-CSharp",
+                          "tag": "Moabs",
+                          "disableWhenSupportMutatorIDs": [],
+                          "name": "FilterOutTagModel_WindVacuum"
                         }
                       ],
                       "collisionPass": 0,
@@ -1464,6 +1502,7 @@
                       "speedMultiplier": 2.0,
                       "tagFilter": [],
                       "tagInclusive": false,
+                      "constantSpeed": 0.0,
                       "overlayType": "",
                       "collisionPass": 0,
                       "name": ""
@@ -1475,7 +1514,7 @@
                       "disableRotateWithPathDirection": true,
                       "speed": 300.0,
                       "speedFrames": 0.0,
-                      "lifespan": 0.5,
+                      "lifespan": 0.8333333,
                       "lifespanFrames": 0,
                       "rotationLerp": 0.0,
                       "collisionPass": 0,
@@ -1505,6 +1544,7 @@
                       "delayedReveal": 0.0,
                       "category": 16,
                       "isAnimationPaused": false,
+                      "lockDisplayDelayModification": false,
                       "name": "DisplayModel_ProjectileDisplay"
                     }
                   ],
@@ -1523,7 +1563,7 @@
                   "saveId": null,
                   "displayModel": null,
                   "cantCreateSubProjectiles": false,
-                  "CappedPierce": 4.0,
+                  "CappedPierce": 3.0,
                   "name": "ProjectileModel_WindVacuum"
                 },
                 "vacuumEmission": {
@@ -1563,9 +1603,9 @@
                 "overlayStageTwo": "Windlash2",
                 "overlayStageThree": "Windlash3",
                 "lifespanFrames": 0,
-                "Lifespan": 2.0,
+                "Lifespan": 3.0,
                 "overlayType": "Windlash",
-                "collisionPass": 0,
+                "collisionPass": -1,
                 "name": ""
               },
               {
@@ -1592,6 +1632,7 @@
                 "delayedReveal": 0.0,
                 "category": 16,
                 "isAnimationPaused": false,
+                "lockDisplayDelayModification": false,
                 "name": "DisplayModel_ProjectileDisplay"
               }
             ],
@@ -1611,7 +1652,7 @@
             "saveId": null,
             "displayModel": null,
             "cantCreateSubProjectiles": false,
-            "CappedPierce": 4.0,
+            "CappedPierce": 3.0,
             "name": "ProjectileModel_LongProjectile"
           },
           "fireWithoutTarget": false,
@@ -1624,6 +1665,7 @@
           "customStartCooldown": 0.0,
           "customStartCooldownFrames": 0,
           "animateOnMainAttack": false,
+          "storeTargetOnAnimationStart": false,
           "isStunned": false,
           "modelName": "LongWeapon",
           "Rate": 1.55,
@@ -1640,6 +1682,7 @@
           "additionalRotation": 0,
           "rotateTower": true,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
@@ -1657,24 +1700,21 @@
         {
           "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetFirstPrioCamoModel, Assembly-CSharp",
           "isSelectable": true,
+          "cantPrioritiseCamoOverride": false,
           "isOnSubTower": false,
           "name": ""
         },
         {
           "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetLastPrioCamoModel, Assembly-CSharp",
           "isSelectable": true,
+          "cantPrioritiseCamoOverride": false,
           "isOnSubTower": false,
           "name": ""
         },
         {
           "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetClosePrioCamoModel, Assembly-CSharp",
           "isSelectable": true,
-          "isOnSubTower": false,
-          "name": ""
-        },
-        {
-          "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetStrongPrioCamoModel, Assembly-CSharp",
-          "isSelectable": true,
+          "cantPrioritiseCamoOverride": false,
           "isOnSubTower": false,
           "name": ""
         },
@@ -1698,6 +1738,14 @@
           "alwaysShowTarget": false,
           "projectileToExpireOnTargetChangeModel": null,
           "useTerrainHeight": true,
+          "hidePrevious": false,
+          "isOnSubTower": false,
+          "name": ""
+        },
+        {
+          "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetStrongPrioCamoModel, Assembly-CSharp",
+          "isSelectable": true,
+          "cantPrioritiseCamoOverride": false,
           "isOnSubTower": false,
           "name": ""
         }
@@ -1729,11 +1777,23 @@
     {
       "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.RangeSupportModel, Assembly-CSharp",
       "multiplier": 0.0,
-      "additive": 2.0,
+      "additive": 3.0,
       "mutatorId": "SkyWarden:RangeSupport",
       "isUnique": false,
-      "maxStacks": 5,
-      "filters": null,
+      "maxStacks": 3,
+      "excludeAddToSubtower": true,
+      "filters": [
+        {
+          "$type": "Il2CppAssets.Scripts.Models.Towers.TowerFilters.FilterHighestTowerTierModel, Assembly-CSharp",
+          "minTier": 0,
+          "maxTier": 4,
+          "applyFilterToHeroLevel": false,
+          "forTowerIds": "",
+          "towerIds": null,
+          "TowerIds": [],
+          "name": ""
+        }
+      ],
       "isGlobal": false,
       "isCustomRadius": false,
       "customRadius": 0.0,
@@ -1741,7 +1801,7 @@
       "showBuffIcon": true,
       "buffLocsName": "BuffIconSkywardenRange",
       "buffIconName": "BuffIconSkywardenRange",
-      "maxStackSize": 5,
+      "maxStackSize": 3,
       "onlyShowBuffIfMutated": false,
       "onlyAffectParagon": false,
       "name": "RangeSupportModel_RangeSupport_"
@@ -1770,6 +1830,7 @@
       "delayedReveal": 0.0,
       "category": 4,
       "isAnimationPaused": false,
+      "lockDisplayDelayModification": false,
       "name": "DisplayModel_TowerDisplay"
     }
   ],

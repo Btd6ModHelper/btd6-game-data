@@ -209,6 +209,7 @@
   "useAirUnitHeight": false,
   "isTransformedTower": false,
   "cantBeStunned": false,
+  "cantBeFrozen": false,
   "_powerProTowerModel": null,
   "frontierId": -1,
   "towerSize": 0,
@@ -399,6 +400,7 @@
         "useRoundTime": false,
         "name": "EffectModel_PlacementEffect"
       },
+      "createOnAirUnit": false,
       "name": "CreateEffectOnPlaceModel_MonkeyBuccaneer-400"
     },
     {
@@ -598,6 +600,7 @@
                 "delayedReveal": 0.0,
                 "category": 16,
                 "isAnimationPaused": false,
+                "lockDisplayDelayModification": false,
                 "name": "DisplayModel_ProjectileDisplay"
               }
             ],
@@ -635,6 +638,7 @@
           "customStartCooldown": 0.0,
           "customStartCooldownFrames": 0,
           "animateOnMainAttack": false,
+          "storeTargetOnAnimationStart": false,
           "isStunned": false,
           "modelName": "Weapon",
           "Rate": 0.15,
@@ -756,6 +760,7 @@
                 "delayedReveal": 0.0,
                 "category": 16,
                 "isAnimationPaused": false,
+                "lockDisplayDelayModification": false,
                 "name": "DisplayModel_ProjectileDisplay"
               }
             ],
@@ -801,6 +806,7 @@
           "customStartCooldown": 0.0,
           "customStartCooldownFrames": 0,
           "animateOnMainAttack": false,
+          "storeTargetOnAnimationStart": false,
           "isStunned": false,
           "modelName": "Weapon Secondary",
           "Rate": 0.05,
@@ -829,29 +835,34 @@
           "additionalRotation": -90,
           "rotateTower": false,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
           "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetFirstPrioCamoModel, Assembly-CSharp",
           "isSelectable": true,
+          "cantPrioritiseCamoOverride": false,
           "isOnSubTower": false,
           "name": ""
         },
         {
           "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetLastPrioCamoModel, Assembly-CSharp",
           "isSelectable": true,
+          "cantPrioritiseCamoOverride": false,
           "isOnSubTower": false,
           "name": ""
         },
         {
           "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetClosePrioCamoModel, Assembly-CSharp",
           "isSelectable": true,
+          "cantPrioritiseCamoOverride": false,
           "isOnSubTower": false,
           "name": ""
         },
         {
           "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetStrongPrioCamoModel, Assembly-CSharp",
           "isSelectable": true,
+          "cantPrioritiseCamoOverride": false,
           "isOnSubTower": false,
           "name": ""
         },
@@ -879,6 +890,7 @@
           "delayedReveal": 0.0,
           "category": 1,
           "isAnimationPaused": false,
+          "lockDisplayDelayModification": false,
           "name": "DisplayModel_AttackDisplay"
         }
       ],
@@ -1129,6 +1141,7 @@
                   "useAirUnitHeight": false,
                   "isTransformedTower": false,
                   "cantBeStunned": false,
+                  "cantBeFrozen": false,
                   "_powerProTowerModel": null,
                   "frontierId": -1,
                   "towerSize": 0,
@@ -1198,6 +1211,8 @@
                       "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.TowerExpireModel, Assembly-CSharp",
                       "expireOnRoundComplete": false,
                       "expireOnDefeatScreen": false,
+                      "buffLocsName": "",
+                      "buffIconName": "",
                       "lifespan": 9999999.0,
                       "lifespanFrames": 0,
                       "rounds": 0,
@@ -1367,6 +1382,7 @@
                                 "delayedReveal": 0.0,
                                 "category": 16,
                                 "isAnimationPaused": false,
+                                "lockDisplayDelayModification": false,
                                 "name": "DisplayModel_ProjectileDisplay"
                               }
                             ],
@@ -1419,6 +1435,7 @@
                           "customStartCooldown": 0.0,
                           "customStartCooldownFrames": 0,
                           "animateOnMainAttack": false,
+                          "storeTargetOnAnimationStart": false,
                           "isStunned": false,
                           "modelName": "Weapon",
                           "Rate": 0.21,
@@ -1503,10 +1520,11 @@
                             "angle": 360.0,
                             "offsetStart": 0.0,
                             "offset": 0.0,
-                            "sliceSize": 0.0,
                             "useProjectileRotation": false,
                             "useAirUnitRotation": false,
+                            "SliceSize": 0.0,
                             "Count": 8,
+                            "sliceSize": 0.0,
                             "count": 8,
                             "behaviors": null,
                             "name": ""
@@ -1600,6 +1618,7 @@
                                 "delayedReveal": 0.0,
                                 "category": 16,
                                 "isAnimationPaused": false,
+                                "lockDisplayDelayModification": false,
                                 "name": "DisplayModel_ProjectileDisplay"
                               }
                             ],
@@ -1636,6 +1655,7 @@
                           "customStartCooldown": 0.0,
                           "customStartCooldownFrames": 0,
                           "animateOnMainAttack": false,
+                          "storeTargetOnAnimationStart": false,
                           "isStunned": false,
                           "modelName": "Weapon",
                           "Rate": 1.2,
@@ -1957,6 +1977,7 @@
                                       "delayedReveal": 0.0,
                                       "category": 16,
                                       "isAnimationPaused": false,
+                                      "lockDisplayDelayModification": false,
                                       "name": "DisplayModel_ProjectileDisplay"
                                     }
                                   ],
@@ -1986,6 +2007,8 @@
                                 "passOnCollidedWith": false,
                                 "dontCreateAtBloon": false,
                                 "passOnDirectionToContact": false,
+                                "useChance": false,
+                                "chance": 0.0,
                                 "collisionPass": 0,
                                 "name": ""
                               },
@@ -2013,6 +2036,7 @@
                                 "delayedReveal": 0.0,
                                 "category": 16,
                                 "isAnimationPaused": false,
+                                "lockDisplayDelayModification": false,
                                 "name": "DisplayModel_ProjectileDisplay"
                               }
                             ],
@@ -2049,6 +2073,7 @@
                           "customStartCooldown": 0.0,
                           "customStartCooldownFrames": 0,
                           "animateOnMainAttack": false,
+                          "storeTargetOnAnimationStart": false,
                           "isStunned": false,
                           "modelName": "Weapon",
                           "Rate": 3.0,
@@ -2154,6 +2179,7 @@
                       "selectableRadius": 0.0,
                       "blocksPlacement": false,
                       "blockingRadius": 0.0,
+                      "delayedReveal": 0.0,
                       "name": "AirUnitModel_Plane_"
                     },
                     {
@@ -2180,6 +2206,7 @@
                       "delayedReveal": 0.0,
                       "category": 4,
                       "isAnimationPaused": false,
+                      "lockDisplayDelayModification": false,
                       "name": "DisplayModel_TowerDisplay"
                     }
                   ],
@@ -2221,6 +2248,7 @@
                 "delayedReveal": 0.0,
                 "category": 16,
                 "isAnimationPaused": false,
+                "lockDisplayDelayModification": false,
                 "name": "DisplayModel_ProjectileDisplay"
               }
             ],
@@ -2263,6 +2291,7 @@
           "customStartCooldown": 0.0,
           "customStartCooldownFrames": 0,
           "animateOnMainAttack": false,
+          "storeTargetOnAnimationStart": false,
           "isStunned": false,
           "modelName": "Weapon",
           "Rate": 1.25,
@@ -2310,6 +2339,7 @@
       "delayedReveal": 0.0,
       "category": 4,
       "isAnimationPaused": false,
+      "lockDisplayDelayModification": false,
       "name": "DisplayModel_TowerDisplay"
     }
   ],

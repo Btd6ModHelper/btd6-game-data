@@ -158,6 +158,7 @@
   "useAirUnitHeight": false,
   "isTransformedTower": false,
   "cantBeStunned": false,
+  "cantBeFrozen": false,
   "_powerProTowerModel": null,
   "frontierId": -1,
   "towerSize": 0,
@@ -210,6 +211,7 @@
         "useRoundTime": false,
         "name": "EffectModel_PlacementEffect"
       },
+      "createOnAirUnit": false,
       "name": "CreateEffectOnPlaceModel_IceMonkey-042"
     },
     {
@@ -440,17 +442,18 @@
               "name": "DamageModel_BaseProjectile_Snapfreeze"
             },
             "canFreezeMoabs": false,
+            "bossImmunity": false,
             "cascadeMutators": true,
             "growBlockModel": {
               "$type": "Il2CppAssets.Scripts.Models.Bloons.Behaviors.GrowBlockModel, Assembly-CSharp",
               "name": "GrowBlockModel_FreezeGrowBlock"
             },
-            "applyAfterDamage": false,
+            "applyAfterDamage": true,
             "lifespan": 3.0,
             "lifespanFrames": 0,
             "Lifespan": 3.0,
             "overlayType": "Ice",
-            "collisionPass": -1,
+            "collisionPass": 1,
             "name": "FreezeModel_Ice"
           },
           {
@@ -492,12 +495,13 @@
             "delayedReveal": 0.0,
             "category": 16,
             "isAnimationPaused": false,
+            "lockDisplayDelayModification": false,
             "name": "DisplayModel_ProjectileDisplay"
           }
         ],
         "collisionPasses": [
-          -1,
-          0
+          0,
+          1
         ],
         "canCollideWithBloons": true,
         "radius": 27.0,
@@ -661,8 +665,8 @@
         "$type": "Il2CppAssets.Scripts.Models.Effects.EffectModel, Assembly-CSharp",
         "assetId": {
           "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
-          "guidRef": "0df55a1a5432bf54eb811f8e099c49c3",
-          "AssetGUID": "0df55a1a5432bf54eb811f8e099c49c3"
+          "guidRef": "823809b31a6cbab4cab5efc530f919f7",
+          "AssetGUID": "823809b31a6cbab4cab5efc530f919f7"
         },
         "scale": 1.0,
         "lifespan": 6.0,
@@ -673,7 +677,7 @@
         "destroyOnTransformDestroy": false,
         "alwaysUseAge": false,
         "useRoundTime": false,
-        "name": "EffectModel_UpgradeEffect"
+        "name": "EffectModel_UpgradeEffectTier5"
       },
       "createOnAirUnit": false,
       "name": "CreateEffectOnUpgradeModel_IceMonkey-042"
@@ -788,17 +792,18 @@
                   "name": "DamageModel_BaseProjectile_Snapfreeze"
                 },
                 "canFreezeMoabs": false,
+                "bossImmunity": false,
                 "cascadeMutators": true,
                 "growBlockModel": {
                   "$type": "Il2CppAssets.Scripts.Models.Bloons.Behaviors.GrowBlockModel, Assembly-CSharp",
                   "name": "GrowBlockModel_FreezeGrowBlock"
                 },
-                "applyAfterDamage": false,
+                "applyAfterDamage": true,
                 "lifespan": 3.0,
                 "lifespanFrames": 0,
                 "Lifespan": 3.0,
                 "overlayType": "Ice",
-                "collisionPass": -1,
+                "collisionPass": 1,
                 "name": "FreezeModel_Ice"
               },
               {
@@ -840,12 +845,13 @@
                 "delayedReveal": 0.0,
                 "category": 16,
                 "isAnimationPaused": false,
+                "lockDisplayDelayModification": false,
                 "name": "DisplayModel_ProjectileDisplay"
               }
             ],
             "collisionPasses": [
-              -1,
-              0
+              0,
+              1
             ],
             "canCollideWithBloons": true,
             "radius": 27.0,
@@ -958,6 +964,7 @@
           "customStartCooldown": 0.0,
           "customStartCooldownFrames": 0,
           "animateOnMainAttack": false,
+          "storeTargetOnAnimationStart": false,
           "isStunned": false,
           "modelName": "Weapon",
           "Rate": 1.8,
@@ -1047,6 +1054,8 @@
       "bloonTag": "",
       "bloonTags": [],
       "inclusive": false,
+      "restrictToConeAngle": 0.0,
+      "followAirUnit": false,
       "name": ""
     },
     {
@@ -1161,6 +1170,7 @@
                           "name": "DamageModel_SnowstormProjectile_Snapfreeze"
                         },
                         "canFreezeMoabs": true,
+                        "bossImmunity": false,
                         "cascadeMutators": true,
                         "growBlockModel": {
                           "$type": "Il2CppAssets.Scripts.Models.Bloons.Behaviors.GrowBlockModel, Assembly-CSharp",
@@ -1246,6 +1256,7 @@
                         "delayedReveal": 0.0,
                         "category": 16,
                         "isAnimationPaused": false,
+                        "lockDisplayDelayModification": false,
                         "name": "DisplayModel_ProjectileDisplay"
                       }
                     ],
@@ -1307,6 +1318,7 @@
                   "customStartCooldown": 0.0,
                   "customStartCooldownFrames": 0,
                   "animateOnMainAttack": false,
+                  "storeTargetOnAnimationStart": false,
                   "isStunned": false,
                   "modelName": "Weapon",
                   "Rate": 99999.0,
@@ -1510,6 +1522,7 @@
       "delayedReveal": 0.0,
       "category": 4,
       "isAnimationPaused": false,
+      "lockDisplayDelayModification": false,
       "name": "DisplayModel_TowerDisplay"
     },
     {
@@ -1536,6 +1549,7 @@
       "delayedReveal": 0.0,
       "category": 32,
       "isAnimationPaused": false,
+      "lockDisplayDelayModification": false,
       "name": ""
     }
   ],

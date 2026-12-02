@@ -193,6 +193,7 @@
   "useAirUnitHeight": false,
   "isTransformedTower": false,
   "cantBeStunned": false,
+  "cantBeFrozen": false,
   "_powerProTowerModel": null,
   "frontierId": -1,
   "towerSize": 0,
@@ -389,6 +390,7 @@
         "useRoundTime": false,
         "name": "EffectModel_PlacementEffect"
       },
+      "createOnAirUnit": false,
       "name": "CreateEffectOnPlaceModel_GlueGunner-420"
     },
     {
@@ -521,12 +523,13 @@
                 "matchLayersWithDamage": false,
                 "mutationId": "Glue",
                 "countGlueAchievement": true,
-                "lifespan": 11.0,
+                "lifespan": 9.0,
                 "lifespanFrames": 0,
                 "multiplier": 0.5,
                 "chance": 0.0,
                 "dontRemoveOnBloonDegrade": false,
-                "Lifespan": 11.0,
+                "checkFilterBeforeApplying": false,
+                "Lifespan": 9.0,
                 "Multiplier": 0.5,
                 "overlayType": "GlueDissolve",
                 "collisionPass": -1,
@@ -536,7 +539,7 @@
                 "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.AddBehaviorToBloonModel, Assembly-CSharp",
                 "mutationId": "LiquifierDot",
                 "layers": 9999999,
-                "lifespan": 11.0,
+                "lifespan": 9.0,
                 "lifespanFrames": 0,
                 "filter": null,
                 "filters": null,
@@ -620,7 +623,7 @@
                 "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.AddBehaviorToBloonModel, Assembly-CSharp",
                 "mutationId": "LiquifierDot",
                 "layers": 9999999,
-                "lifespan": 11.0,
+                "lifespan": 9.0,
                 "lifespanFrames": 0,
                 "filter": null,
                 "filters": null,
@@ -725,12 +728,13 @@
                       "matchLayersWithDamage": false,
                       "mutationId": "Glue",
                       "countGlueAchievement": true,
-                      "lifespan": 11.0,
+                      "lifespan": 9.0,
                       "lifespanFrames": 0,
                       "multiplier": 0.5,
                       "chance": 0.0,
                       "dontRemoveOnBloonDegrade": false,
-                      "Lifespan": 11.0,
+                      "checkFilterBeforeApplying": false,
+                      "Lifespan": 9.0,
                       "Multiplier": 0.5,
                       "overlayType": "GlueDissolve",
                       "collisionPass": -1,
@@ -769,7 +773,7 @@
                       "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.AddBehaviorToBloonModel, Assembly-CSharp",
                       "mutationId": "LiquifierDot",
                       "layers": 9999999,
-                      "lifespan": 11.0,
+                      "lifespan": 9.0,
                       "lifespanFrames": 0,
                       "filter": null,
                       "filters": null,
@@ -847,7 +851,7 @@
                       "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.AddBehaviorToBloonModel, Assembly-CSharp",
                       "mutationId": "Glue:Linger",
                       "layers": 9999999,
-                      "lifespan": 11.0,
+                      "lifespan": 9.0,
                       "lifespanFrames": 0,
                       "filter": null,
                       "filters": null,
@@ -887,10 +891,10 @@
                                 "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.AgeModel, Assembly-CSharp",
                                 "rounds": 0,
                                 "useRoundTime": true,
-                                "lifespan": 7.7,
+                                "lifespan": 6.3,
                                 "lifespanFrames": 0,
                                 "endOfRoundClearBypassModel": null,
-                                "Lifespan": 7.7,
+                                "Lifespan": 6.3,
                                 "collisionPass": 0,
                                 "name": "AgeModel_Linger"
                               },
@@ -952,6 +956,7 @@
                                 "delayedReveal": 0.0,
                                 "category": 16,
                                 "isAnimationPaused": false,
+                                "lockDisplayDelayModification": false,
                                 "name": "DisplayModel_ProjectileDisplay"
                               }
                             ],
@@ -1023,6 +1028,7 @@
                       "delayedReveal": 0.0,
                       "category": 16,
                       "isAnimationPaused": false,
+                      "lockDisplayDelayModification": false,
                       "name": "DisplayModel_ProjectileDisplay"
                     }
                   ],
@@ -1054,6 +1060,8 @@
                 "passOnCollidedWith": true,
                 "dontCreateAtBloon": false,
                 "passOnDirectionToContact": false,
+                "useChance": false,
+                "chance": 0.0,
                 "collisionPass": 0,
                 "name": ""
               },
@@ -1146,7 +1154,7 @@
                 "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.AddBehaviorToBloonModel, Assembly-CSharp",
                 "mutationId": "Glue:Linger",
                 "layers": 9999999,
-                "lifespan": 11.0,
+                "lifespan": 9.0,
                 "lifespanFrames": 0,
                 "filter": null,
                 "filters": null,
@@ -1186,10 +1194,10 @@
                           "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.AgeModel, Assembly-CSharp",
                           "rounds": 0,
                           "useRoundTime": true,
-                          "lifespan": 7.7,
+                          "lifespan": 6.3,
                           "lifespanFrames": 0,
                           "endOfRoundClearBypassModel": null,
-                          "Lifespan": 7.7,
+                          "Lifespan": 6.3,
                           "collisionPass": 0,
                           "name": "AgeModel_Linger"
                         },
@@ -1251,6 +1259,7 @@
                           "delayedReveal": 0.0,
                           "category": 16,
                           "isAnimationPaused": false,
+                          "lockDisplayDelayModification": false,
                           "name": "DisplayModel_ProjectileDisplay"
                         }
                       ],
@@ -1322,6 +1331,7 @@
                 "delayedReveal": 0.0,
                 "category": 16,
                 "isAnimationPaused": false,
+                "lockDisplayDelayModification": false,
                 "name": "DisplayModel_ProjectileDisplay"
               }
             ],
@@ -1355,6 +1365,7 @@
           "customStartCooldown": 0.0,
           "customStartCooldownFrames": 0,
           "animateOnMainAttack": false,
+          "storeTargetOnAnimationStart": false,
           "isStunned": false,
           "modelName": "Weapon",
           "Rate": 0.5,
@@ -1371,6 +1382,7 @@
           "additionalRotation": 0,
           "rotateTower": true,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
@@ -1454,6 +1466,7 @@
       "delayedReveal": 0.0,
       "category": 4,
       "isAnimationPaused": false,
+      "lockDisplayDelayModification": false,
       "name": "DisplayModel_TowerDisplay"
     }
   ],

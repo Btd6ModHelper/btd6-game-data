@@ -124,7 +124,7 @@
   "ignoreTowerForSelection": false,
   "footprint": {
     "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.CircleFootprintModel, Assembly-CSharp",
-    "radius": 7.0,
+    "radius": 8.0,
     "doesntBlockTowerPlacement": false,
     "ignoresPlacementCheck": false,
     "ignoresTowerOverlap": false,
@@ -222,6 +222,7 @@
   "useAirUnitHeight": false,
   "isTransformedTower": true,
   "cantBeStunned": true,
+  "cantBeFrozen": false,
   "_powerProTowerModel": null,
   "frontierId": -1,
   "towerSize": 0,
@@ -298,6 +299,7 @@
         "useRoundTime": false,
         "name": "EffectModel_PlacementEffect"
       },
+      "createOnAirUnit": false,
       "name": "CreateEffectOnPlaceModel_MasquedMacaque 12"
     },
     {
@@ -727,6 +729,7 @@
                 "delayedReveal": 0.0,
                 "category": 16,
                 "isAnimationPaused": false,
+                "lockDisplayDelayModification": false,
                 "name": "DisplayModel_ProjectileDisplay"
               }
             ],
@@ -930,6 +933,7 @@
                           "delayedReveal": 0.0,
                           "category": 16,
                           "isAnimationPaused": false,
+                          "lockDisplayDelayModification": false,
                           "name": "DisplayModel_ProjectileDisplay"
                         }
                       ],
@@ -1052,6 +1056,7 @@
                           "delayedReveal": 0.0,
                           "category": 16,
                           "isAnimationPaused": false,
+                          "lockDisplayDelayModification": false,
                           "name": "DisplayModel_ProjectileDisplay"
                         }
                       ],
@@ -1110,6 +1115,7 @@
                     "delayedReveal": 0.0,
                     "category": 16,
                     "isAnimationPaused": false,
+                    "lockDisplayDelayModification": false,
                     "name": "DisplayModel_ProjectileDisplay"
                   }
                 ],
@@ -1206,6 +1212,7 @@
                     "speedMultiplier": 4.0,
                     "tagFilter": [],
                     "tagInclusive": false,
+                    "constantSpeed": 0.0,
                     "overlayType": "",
                     "collisionPass": 0,
                     "name": ""
@@ -1262,6 +1269,7 @@
                     "delayedReveal": 0.0,
                     "category": 16,
                     "isAnimationPaused": false,
+                    "lockDisplayDelayModification": false,
                     "name": "DisplayModel_ProjectileDisplay"
                   }
                 ],
@@ -1394,16 +1402,17 @@
               "name": ""
             }
           ],
-          "rate": 1.0,
+          "rate": 0.85,
           "rateFrames": 0,
           "useAttackPosition": false,
           "startInCooldown": false,
           "customStartCooldown": 0.0,
           "customStartCooldownFrames": 0,
           "animateOnMainAttack": false,
+          "storeTargetOnAnimationStart": false,
           "isStunned": false,
           "modelName": "Weapon",
-          "Rate": 1.0,
+          "Rate": 0.85,
           "UseThrowMarker": true,
           "name": "WeaponModel_Weapon"
         }
@@ -1417,6 +1426,7 @@
           "additionalRotation": 0,
           "rotateTower": true,
           "useMainAttackRotation": false,
+          "ignoreMainAttackIfPaused": false,
           "name": ""
         },
         {
@@ -1621,7 +1631,7 @@
                     },
                     {
                       "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.DamageModel, Assembly-CSharp",
-                      "damage": 3.0,
+                      "damage": 2.0,
                       "maxDamage": 0.0,
                       "distributeToChildren": true,
                       "overrideDistributeBlocker": false,
@@ -1630,7 +1640,7 @@
                       "immuneBloonPropertiesOriginal": 72,
                       "ignoreImmunityDestroy": false,
                       "ignoreDamageMultipliers": false,
-                      "CappedDamage": 3.0,
+                      "CappedDamage": 2.0,
                       "collisionPass": 0,
                       "name": "DamageModel_LightningProj_"
                     },
@@ -1737,6 +1747,7 @@
                       "delayedReveal": 0.0,
                       "category": 16,
                       "isAnimationPaused": false,
+                      "lockDisplayDelayModification": false,
                       "name": "DisplayModel_ProjectileDisplay"
                     }
                   ],
@@ -1805,6 +1816,7 @@
                 "delayedReveal": 0.0,
                 "category": 16,
                 "isAnimationPaused": false,
+                "lockDisplayDelayModification": false,
                 "name": "DisplayModel_ProjectileDisplay"
               }
             ],
@@ -2077,6 +2089,7 @@
                 "multiplier": 0.0,
                 "chance": 0.0,
                 "dontRemoveOnBloonDegrade": false,
+                "checkFilterBeforeApplying": false,
                 "Lifespan": 6.0,
                 "Multiplier": 0.0,
                 "overlayType": "",
@@ -2154,6 +2167,7 @@
                 "delayedReveal": 0.0,
                 "category": 16,
                 "isAnimationPaused": false,
+                "lockDisplayDelayModification": false,
                 "name": "DisplayModel_ProjectileDisplay"
               }
             ],
@@ -2375,6 +2389,7 @@
                 "multiplier": 0.0,
                 "chance": 0.0,
                 "dontRemoveOnBloonDegrade": false,
+                "checkFilterBeforeApplying": false,
                 "Lifespan": 3.0,
                 "Multiplier": 0.0,
                 "overlayType": "Stun",
@@ -2438,6 +2453,7 @@
                 "delayedReveal": 0.0,
                 "category": 16,
                 "isAnimationPaused": false,
+                "lockDisplayDelayModification": false,
                 "name": "DisplayModel_ProjectileDisplay"
               }
             ],
@@ -2584,6 +2600,13 @@
           "name": "CreateSoundOnAbilityModel_WarcryAbility"
         },
         {
+          "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Abilities.Behaviors.BlockAbilityDuringAbilityModel, Assembly-CSharp",
+          "abilityNames": [
+            "LeapingSmash"
+          ],
+          "name": ""
+        },
+        {
           "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Abilities.Behaviors.AbilityReduceCooldownOnLivesLostModel, Assembly-CSharp",
           "reductionSeconds": 5.0,
           "delaySeconds": 1.0,
@@ -2593,7 +2616,7 @@
         {
           "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Abilities.Behaviors.WarcryModel, Assembly-CSharp",
           "targetRange": 9999999.0,
-          "attackInterval": 0.25,
+          "attackInterval": 0.2125,
           "maxDuration": 12.0,
           "projectileTravelDistance": 79.35,
           "projectileModel": {
@@ -2662,6 +2685,7 @@
                 "delayedReveal": 0.0,
                 "category": 16,
                 "isAnimationPaused": false,
+                "lockDisplayDelayModification": false,
                 "name": "DisplayModel_ProjectileDisplay"
               }
             ],
@@ -2688,7 +2712,7 @@
             "behaviors": null,
             "name": ""
           },
-          "attackIntervalFrames": 15,
+          "attackIntervalFrames": 12,
           "maxDurationFrames": 720,
           "name": ""
         }
@@ -2774,6 +2798,7 @@
                 "speedMultiplier": 5.0,
                 "tagFilter": [],
                 "tagInclusive": false,
+                "constantSpeed": 0.0,
                 "overlayType": "",
                 "collisionPass": 0,
                 "name": "WindModel_WindBloon"
@@ -2794,6 +2819,7 @@
                   "Moab"
                 ],
                 "tagInclusive": true,
+                "constantSpeed": 0.0,
                 "overlayType": "",
                 "collisionPass": 0,
                 "name": "WindModel_WindMoab"
@@ -2814,6 +2840,7 @@
                   "Ddt"
                 ],
                 "tagInclusive": true,
+                "constantSpeed": 0.0,
                 "overlayType": "",
                 "collisionPass": 0,
                 "name": "WindModel_WindDdt"
@@ -2834,6 +2861,7 @@
                   "Bfb"
                 ],
                 "tagInclusive": true,
+                "constantSpeed": 0.0,
                 "overlayType": "",
                 "collisionPass": 0,
                 "name": "WindModel_WindBfb"
@@ -2854,6 +2882,7 @@
                   "Zomg"
                 ],
                 "tagInclusive": true,
+                "constantSpeed": 0.0,
                 "overlayType": "",
                 "collisionPass": 0,
                 "name": "WindModel_WindZomg"
@@ -2863,6 +2892,7 @@
                 "bloonTag": "Moab",
                 "extraAmount": 4,
                 "destroyProjectileIfPierceNotEnough": false,
+                "bloonTags": null,
                 "collisionPass": -1,
                 "name": "CollideExtraPierceReductionModel_PierceMoab"
               },
@@ -2871,6 +2901,7 @@
                 "bloonTag": "Ddt",
                 "extraAmount": 5,
                 "destroyProjectileIfPierceNotEnough": false,
+                "bloonTags": null,
                 "collisionPass": -1,
                 "name": "CollideExtraPierceReductionModel_PierceDdt"
               },
@@ -2879,6 +2910,7 @@
                 "bloonTag": "Bfb",
                 "extraAmount": 6,
                 "destroyProjectileIfPierceNotEnough": false,
+                "bloonTags": null,
                 "collisionPass": -1,
                 "name": "CollideExtraPierceReductionModel_PierceBfb"
               },
@@ -2887,6 +2919,7 @@
                 "bloonTag": "Zomg",
                 "extraAmount": 19,
                 "destroyProjectileIfPierceNotEnough": false,
+                "bloonTags": null,
                 "collisionPass": -1,
                 "name": "CollideExtraPierceReductionModel_PierceZomg"
               },
@@ -2925,6 +2958,7 @@
                 "delayedReveal": 0.0,
                 "category": 16,
                 "isAnimationPaused": false,
+                "lockDisplayDelayModification": false,
                 "name": "DisplayModel_ProjectileDisplay"
               }
             ],
@@ -3024,10 +3058,11 @@
       "delayedReveal": 0.0,
       "category": 4,
       "isAnimationPaused": false,
+      "lockDisplayDelayModification": false,
       "name": "DisplayModel_TowerDisplay"
     }
   ],
-  "radius": 7.0,
+  "radius": 8.0,
   "cachedThrowMarkerHeight": 0.0,
   "RadiusSquared": 0.0,
   "name": "MasquedMacaque 12"
