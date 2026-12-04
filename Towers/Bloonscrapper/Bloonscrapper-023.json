@@ -40,43 +40,43 @@
       "$type": "Il2CppAssets.Scripts.Models.Towers.Mods.ApplyModModel, Assembly-CSharp",
       "mod": "CrossbowReach",
       "target": "",
-      "name": "All-Terrain Vac"
+      "name": "ApplyModModel_All-Terrain Vac"
     },
     {
       "$type": "Il2CppAssets.Scripts.Models.Towers.Mods.ApplyModModel, Assembly-CSharp",
       "mod": "GlobalAbilityCooldowns",
       "target": "",
-      "name": "BloonscrapperUpgrades"
+      "name": "ApplyModModel_BloonscrapperUpgrades"
     },
     {
       "$type": "Il2CppAssets.Scripts.Models.Towers.Mods.ApplyModModel, Assembly-CSharp",
       "mod": "VeteranMonkeyTraining",
       "target": "",
-      "name": "BloonscrapperUpgrades"
+      "name": "ApplyModModel_BloonscrapperUpgrades"
     },
     {
       "$type": "Il2CppAssets.Scripts.Models.Towers.Mods.ApplyModModel, Assembly-CSharp",
       "mod": "MonkeyEducation",
       "target": "",
-      "name": "BloonscrapperUpgrades"
+      "name": "ApplyModModel_BloonscrapperUpgrades"
     },
     {
       "$type": "Il2CppAssets.Scripts.Models.Towers.Mods.ApplyModModel, Assembly-CSharp",
       "mod": "BetterSellDeals",
       "target": "",
-      "name": "BloonscrapperUpgrades"
+      "name": "ApplyModModel_BloonscrapperUpgrades"
     },
     {
       "$type": "Il2CppAssets.Scripts.Models.Towers.Mods.ApplyModModel, Assembly-CSharp",
       "mod": "IncreasedLifespan",
       "target": "",
-      "name": "BloonscrapperUpgrades"
+      "name": "ApplyModModel_BloonscrapperUpgrades"
     },
     {
       "$type": "Il2CppAssets.Scripts.Models.Towers.Mods.ApplyModModel, Assembly-CSharp",
       "mod": "ExtraDartPops",
       "target": "",
-      "name": "BloonscrapperUpgrades"
+      "name": "ApplyModModel_BloonscrapperUpgrades"
     }
   ],
   "ignoreTowerForSelection": false,
@@ -472,6 +472,8 @@
       "moabDamageIncrease": 0.0,
       "maxMoabDamage": 500.0,
       "isScrapMode": false,
+      "scrapToCashOnRoundEnd": true,
+      "scrapToCashValue": 0.0,
       "cashTextAssetId": {
         "$type": "Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference, Il2CppNinjaKiwi.Common",
         "guidRef": "80178409df24b3b479342ed73cffb63d",
@@ -498,7 +500,7 @@
         "constantSpeed": 0.0,
         "overlayType": "",
         "collisionPass": 0,
-        "name": ""
+        "name": "WindModel_"
       },
       "effectWhileFullModel": {
         "$type": "Il2CppAssets.Scripts.Models.Effects.EffectModel, Assembly-CSharp",
@@ -516,7 +518,7 @@
         "destroyOnTransformDestroy": true,
         "alwaysUseAge": false,
         "useRoundTime": false,
-        "name": ""
+        "name": "EffectModel_"
       },
       "shredHitProjectileModel": {
         "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.ProjectileModel, Assembly-CSharp",
@@ -535,7 +537,7 @@
         "filters": [
           {
             "$type": "Il2CppAssets.Scripts.Models.Towers.Filters.FilterAllModel, Assembly-CSharp",
-            "name": ""
+            "name": "FilterAllModel_"
           }
         ],
         "behaviors": [
@@ -586,17 +588,17 @@
               "destroyOnTransformDestroy": false,
               "alwaysUseAge": false,
               "useRoundTime": false,
-              "name": ""
+              "name": "EffectModel_"
             },
             "collisionPass": 0,
-            "name": ""
+            "name": "CreateEffectOnContactModel_"
           },
           {
             "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.AgeModel, Assembly-CSharp",
             "rounds": 9999999,
             "useRoundTime": false,
             "lifespan": 9999999.0,
-            "lifespanFrames": 0,
+            "lifespanFrames": 599999936,
             "endOfRoundClearBypassModel": null,
             "Lifespan": 9999999.0,
             "collisionPass": 0,
@@ -660,7 +662,7 @@
       "cashTextLifespan": 1.0,
       "cashMultiplier": 1.0,
       "MaxCapacityWithOverfill": 9.0,
-      "name": ""
+      "name": "BloonscrapperModel_"
     },
     {
       "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.BloonscrapperDisplayBehaviorModel, Assembly-CSharp",
@@ -704,7 +706,7 @@
         "lockDisplayDelayModification": false,
         "name": "DisplayModel_ScrapParticleDisplay"
       },
-      "name": ""
+      "name": "BloonscrapperDisplayBehaviorModel_"
     },
     {
       "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.LinkProjectileRadiusToTowerRangeModel, Assembly-CSharp",
@@ -727,13 +729,13 @@
             "$type": "Il2CppAssets.Scripts.Models.Towers.Filters.FilterInvisibleModel, Assembly-CSharp",
             "isActive": true,
             "ignoreBroadPhase": false,
-            "name": ""
+            "name": "FilterInvisibleModel_"
           },
           {
             "$type": "Il2CppAssets.Scripts.Models.Towers.Filters.FilterConeAngleModel, Assembly-CSharp",
             "angle": 0.0,
             "inclusive": true,
-            "name": ""
+            "name": "FilterConeAngleModel_"
           },
           {
             "$type": "Il2CppAssets.Scripts.Models.Towers.Filters.FilterBloonIfDamageTypeModel, Assembly-CSharp",
@@ -753,7 +755,7 @@
               "collisionPass": 0,
               "name": "DamageModel_ShredHitProjectile_"
             },
-            "name": ""
+            "name": "FilterBloonIfDamageTypeModel_"
           },
           {
             "$type": "Il2CppAssets.Scripts.Models.Towers.Filters.FilterWithTagsModel, Assembly-CSharp",
@@ -761,7 +763,7 @@
               "Moabs"
             ],
             "inclusive": true,
-            "name": ""
+            "name": "FilterWithTagsModel_"
           },
           {
             "$type": "Il2CppAssets.Scripts.Models.Towers.Filters.FilterOfftrackModel, Assembly-CSharp",
@@ -769,7 +771,7 @@
           },
           {
             "$type": "Il2CppAssets.Scripts.Models.Towers.Filters.FilterBadImmunityModel, Assembly-CSharp",
-            "name": ""
+            "name": "FilterBadImmunityModel_"
           }
         ],
         "behaviors": [
@@ -780,13 +782,13 @@
                 "$type": "Il2CppAssets.Scripts.Models.Towers.Filters.FilterInvisibleModel, Assembly-CSharp",
                 "isActive": true,
                 "ignoreBroadPhase": false,
-                "name": ""
+                "name": "FilterInvisibleModel_"
               },
               {
                 "$type": "Il2CppAssets.Scripts.Models.Towers.Filters.FilterConeAngleModel, Assembly-CSharp",
                 "angle": 0.0,
                 "inclusive": true,
-                "name": ""
+                "name": "FilterConeAngleModel_"
               },
               {
                 "$type": "Il2CppAssets.Scripts.Models.Towers.Filters.FilterBloonIfDamageTypeModel, Assembly-CSharp",
@@ -806,7 +808,7 @@
                   "collisionPass": 0,
                   "name": "DamageModel_ShredHitProjectile_"
                 },
-                "name": ""
+                "name": "FilterBloonIfDamageTypeModel_"
               },
               {
                 "$type": "Il2CppAssets.Scripts.Models.Towers.Filters.FilterWithTagsModel, Assembly-CSharp",
@@ -814,7 +816,7 @@
                   "Moabs"
                 ],
                 "inclusive": true,
-                "name": ""
+                "name": "FilterWithTagsModel_"
               },
               {
                 "$type": "Il2CppAssets.Scripts.Models.Towers.Filters.FilterOfftrackModel, Assembly-CSharp",
@@ -822,7 +824,7 @@
               },
               {
                 "$type": "Il2CppAssets.Scripts.Models.Towers.Filters.FilterBadImmunityModel, Assembly-CSharp",
-                "name": ""
+                "name": "FilterBadImmunityModel_"
               }
             ],
             "collisionPass": 0,
@@ -833,7 +835,7 @@
             "rounds": 0,
             "useRoundTime": false,
             "lifespan": 0.05,
-            "lifespanFrames": 0,
+            "lifespanFrames": 3,
             "endOfRoundClearBypassModel": null,
             "Lifespan": 0.05,
             "collisionPass": 0,
@@ -862,7 +864,7 @@
             "Multiplier": 0.65,
             "overlayType": "",
             "collisionPass": -1,
-            "name": ""
+            "name": "SlowModel_"
           },
           {
             "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.SlowModifierForTagModel, Assembly-CSharp",
@@ -874,7 +876,7 @@
             "lifespanOverride": 0.0,
             "makeNotTag": false,
             "collisionPass": 0,
-            "name": ""
+            "name": "SlowModifierForTagModel_"
           },
           {
             "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.RemoveMutatorsFromBloonModel, Assembly-CSharp",
@@ -885,7 +887,7 @@
             "mutatorIds": "",
             "mutatorIdList": [],
             "collisionPass": 0,
-            "name": ""
+            "name": "RemoveMutatorsFromBloonModel_"
           },
           {
             "$type": "Il2CppAssets.Scripts.Models.GenericBehaviors.DisplayModel, Assembly-CSharp",
@@ -960,13 +962,13 @@
             "$type": "Il2CppAssets.Scripts.Models.Towers.Filters.FilterInvisibleModel, Assembly-CSharp",
             "isActive": true,
             "ignoreBroadPhase": false,
-            "name": ""
+            "name": "FilterInvisibleModel_"
           },
           {
             "$type": "Il2CppAssets.Scripts.Models.Towers.Filters.FilterConeAngleModel, Assembly-CSharp",
             "angle": 0.0,
             "inclusive": true,
-            "name": ""
+            "name": "FilterConeAngleModel_"
           },
           {
             "$type": "Il2CppAssets.Scripts.Models.Towers.Filters.FilterBloonIfDamageTypeModel, Assembly-CSharp",
@@ -986,7 +988,7 @@
               "collisionPass": 0,
               "name": "DamageModel_ShredHitProjectile_"
             },
-            "name": ""
+            "name": "FilterBloonIfDamageTypeModel_"
           },
           {
             "$type": "Il2CppAssets.Scripts.Models.Towers.Filters.FilterOfftrackModel, Assembly-CSharp",
@@ -994,7 +996,7 @@
           },
           {
             "$type": "Il2CppAssets.Scripts.Models.Towers.Filters.FilterBadImmunityModel, Assembly-CSharp",
-            "name": ""
+            "name": "FilterBadImmunityModel_"
           }
         ],
         "behaviors": [
@@ -1005,13 +1007,13 @@
                 "$type": "Il2CppAssets.Scripts.Models.Towers.Filters.FilterInvisibleModel, Assembly-CSharp",
                 "isActive": true,
                 "ignoreBroadPhase": false,
-                "name": ""
+                "name": "FilterInvisibleModel_"
               },
               {
                 "$type": "Il2CppAssets.Scripts.Models.Towers.Filters.FilterConeAngleModel, Assembly-CSharp",
                 "angle": 0.0,
                 "inclusive": true,
-                "name": ""
+                "name": "FilterConeAngleModel_"
               },
               {
                 "$type": "Il2CppAssets.Scripts.Models.Towers.Filters.FilterBloonIfDamageTypeModel, Assembly-CSharp",
@@ -1031,7 +1033,7 @@
                   "collisionPass": 0,
                   "name": "DamageModel_ShredHitProjectile_"
                 },
-                "name": ""
+                "name": "FilterBloonIfDamageTypeModel_"
               },
               {
                 "$type": "Il2CppAssets.Scripts.Models.Towers.Filters.FilterOfftrackModel, Assembly-CSharp",
@@ -1039,7 +1041,7 @@
               },
               {
                 "$type": "Il2CppAssets.Scripts.Models.Towers.Filters.FilterBadImmunityModel, Assembly-CSharp",
-                "name": ""
+                "name": "FilterBadImmunityModel_"
               }
             ],
             "collisionPass": 0,
@@ -1050,7 +1052,7 @@
             "rounds": 0,
             "useRoundTime": false,
             "lifespan": 0.05,
-            "lifespanFrames": 0,
+            "lifespanFrames": 3,
             "endOfRoundClearBypassModel": null,
             "Lifespan": 0.05,
             "collisionPass": 0,
@@ -1082,7 +1084,7 @@
             "scrapPerLayer": 0,
             "giveScrapOnDamage": false,
             "collisionPass": -1,
-            "name": ""
+            "name": "AddToScrapperModel_"
           },
           {
             "$type": "Il2CppAssets.Scripts.Models.GenericBehaviors.DisplayModel, Assembly-CSharp",
@@ -1154,7 +1156,7 @@
       "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.RotateToDefaultPositionTowerModel, Assembly-CSharp",
       "rotation": 0.0,
       "onlyOnReachingTier": 3,
-      "name": ""
+      "name": "RotateToDefaultPositionTowerModel_"
     },
     {
       "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.AttackAirUnitModel, Assembly-CSharp",
@@ -1186,13 +1188,13 @@
                   "$type": "Il2CppAssets.Scripts.Models.Towers.Filters.FilterInvisibleModel, Assembly-CSharp",
                   "isActive": true,
                   "ignoreBroadPhase": false,
-                  "name": ""
+                  "name": "FilterInvisibleModel_"
                 },
                 {
                   "$type": "Il2CppAssets.Scripts.Models.Towers.Filters.FilterConeAngleModel, Assembly-CSharp",
                   "angle": 0.0,
                   "inclusive": true,
-                  "name": ""
+                  "name": "FilterConeAngleModel_"
                 },
                 {
                   "$type": "Il2CppAssets.Scripts.Models.Towers.Filters.FilterBloonIfDamageTypeModel, Assembly-CSharp",
@@ -1212,7 +1214,7 @@
                     "collisionPass": 0,
                     "name": "DamageModel_ShredHitProjectile_"
                   },
-                  "name": ""
+                  "name": "FilterBloonIfDamageTypeModel_"
                 },
                 {
                   "$type": "Il2CppAssets.Scripts.Models.Towers.Filters.FilterOfftrackModel, Assembly-CSharp",
@@ -1220,7 +1222,7 @@
                 },
                 {
                   "$type": "Il2CppAssets.Scripts.Models.Towers.Filters.FilterBadImmunityModel, Assembly-CSharp",
-                  "name": ""
+                  "name": "FilterBadImmunityModel_"
                 }
               ],
               "behaviors": [
@@ -1231,13 +1233,13 @@
                       "$type": "Il2CppAssets.Scripts.Models.Towers.Filters.FilterInvisibleModel, Assembly-CSharp",
                       "isActive": true,
                       "ignoreBroadPhase": false,
-                      "name": ""
+                      "name": "FilterInvisibleModel_"
                     },
                     {
                       "$type": "Il2CppAssets.Scripts.Models.Towers.Filters.FilterConeAngleModel, Assembly-CSharp",
                       "angle": 0.0,
                       "inclusive": true,
-                      "name": ""
+                      "name": "FilterConeAngleModel_"
                     },
                     {
                       "$type": "Il2CppAssets.Scripts.Models.Towers.Filters.FilterBloonIfDamageTypeModel, Assembly-CSharp",
@@ -1257,7 +1259,7 @@
                         "collisionPass": 0,
                         "name": "DamageModel_ShredHitProjectile_"
                       },
-                      "name": ""
+                      "name": "FilterBloonIfDamageTypeModel_"
                     },
                     {
                       "$type": "Il2CppAssets.Scripts.Models.Towers.Filters.FilterOfftrackModel, Assembly-CSharp",
@@ -1265,7 +1267,7 @@
                     },
                     {
                       "$type": "Il2CppAssets.Scripts.Models.Towers.Filters.FilterBadImmunityModel, Assembly-CSharp",
-                      "name": ""
+                      "name": "FilterBadImmunityModel_"
                     }
                   ],
                   "collisionPass": 0,
@@ -1276,7 +1278,7 @@
                   "rounds": 0,
                   "useRoundTime": false,
                   "lifespan": 0.05,
-                  "lifespanFrames": 0,
+                  "lifespanFrames": 3,
                   "endOfRoundClearBypassModel": null,
                   "Lifespan": 0.05,
                   "collisionPass": 0,
@@ -1308,7 +1310,7 @@
                   "scrapPerLayer": 0,
                   "giveScrapOnDamage": false,
                   "collisionPass": -1,
-                  "name": ""
+                  "name": "AddToScrapperModel_"
                 },
                 {
                   "$type": "Il2CppAssets.Scripts.Models.GenericBehaviors.DisplayModel, Assembly-CSharp",
@@ -1358,11 +1360,11 @@
               "name": "ProjectileModel_SuctionProjectile"
             },
             "behaviors": null,
-            "name": ""
+            "name": "MultiEmissionModel_"
           },
           "ejectX": 0.0,
-          "ejectY": 12.65,
-          "ejectZ": 0.5,
+          "ejectY": 0.0,
+          "ejectZ": 0.0,
           "projectile": {
             "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.ProjectileModel, Assembly-CSharp",
             "display": {
@@ -1382,13 +1384,13 @@
                 "$type": "Il2CppAssets.Scripts.Models.Towers.Filters.FilterInvisibleModel, Assembly-CSharp",
                 "isActive": true,
                 "ignoreBroadPhase": false,
-                "name": ""
+                "name": "FilterInvisibleModel_"
               },
               {
                 "$type": "Il2CppAssets.Scripts.Models.Towers.Filters.FilterConeAngleModel, Assembly-CSharp",
                 "angle": 0.0,
                 "inclusive": true,
-                "name": ""
+                "name": "FilterConeAngleModel_"
               },
               {
                 "$type": "Il2CppAssets.Scripts.Models.Towers.Filters.FilterBloonIfDamageTypeModel, Assembly-CSharp",
@@ -1408,7 +1410,7 @@
                   "collisionPass": 0,
                   "name": "DamageModel_ShredHitProjectile_"
                 },
-                "name": ""
+                "name": "FilterBloonIfDamageTypeModel_"
               },
               {
                 "$type": "Il2CppAssets.Scripts.Models.Towers.Filters.FilterWithTagsModel, Assembly-CSharp",
@@ -1416,7 +1418,7 @@
                   "Moabs"
                 ],
                 "inclusive": true,
-                "name": ""
+                "name": "FilterWithTagsModel_"
               },
               {
                 "$type": "Il2CppAssets.Scripts.Models.Towers.Filters.FilterOfftrackModel, Assembly-CSharp",
@@ -1424,7 +1426,7 @@
               },
               {
                 "$type": "Il2CppAssets.Scripts.Models.Towers.Filters.FilterBadImmunityModel, Assembly-CSharp",
-                "name": ""
+                "name": "FilterBadImmunityModel_"
               }
             ],
             "behaviors": [
@@ -1435,13 +1437,13 @@
                     "$type": "Il2CppAssets.Scripts.Models.Towers.Filters.FilterInvisibleModel, Assembly-CSharp",
                     "isActive": true,
                     "ignoreBroadPhase": false,
-                    "name": ""
+                    "name": "FilterInvisibleModel_"
                   },
                   {
                     "$type": "Il2CppAssets.Scripts.Models.Towers.Filters.FilterConeAngleModel, Assembly-CSharp",
                     "angle": 0.0,
                     "inclusive": true,
-                    "name": ""
+                    "name": "FilterConeAngleModel_"
                   },
                   {
                     "$type": "Il2CppAssets.Scripts.Models.Towers.Filters.FilterBloonIfDamageTypeModel, Assembly-CSharp",
@@ -1461,7 +1463,7 @@
                       "collisionPass": 0,
                       "name": "DamageModel_ShredHitProjectile_"
                     },
-                    "name": ""
+                    "name": "FilterBloonIfDamageTypeModel_"
                   },
                   {
                     "$type": "Il2CppAssets.Scripts.Models.Towers.Filters.FilterWithTagsModel, Assembly-CSharp",
@@ -1469,7 +1471,7 @@
                       "Moabs"
                     ],
                     "inclusive": true,
-                    "name": ""
+                    "name": "FilterWithTagsModel_"
                   },
                   {
                     "$type": "Il2CppAssets.Scripts.Models.Towers.Filters.FilterOfftrackModel, Assembly-CSharp",
@@ -1477,7 +1479,7 @@
                   },
                   {
                     "$type": "Il2CppAssets.Scripts.Models.Towers.Filters.FilterBadImmunityModel, Assembly-CSharp",
-                    "name": ""
+                    "name": "FilterBadImmunityModel_"
                   }
                 ],
                 "collisionPass": 0,
@@ -1488,7 +1490,7 @@
                 "rounds": 0,
                 "useRoundTime": false,
                 "lifespan": 0.05,
-                "lifespanFrames": 0,
+                "lifespanFrames": 3,
                 "endOfRoundClearBypassModel": null,
                 "Lifespan": 0.05,
                 "collisionPass": 0,
@@ -1517,7 +1519,7 @@
                 "Multiplier": 0.65,
                 "overlayType": "",
                 "collisionPass": -1,
-                "name": ""
+                "name": "SlowModel_"
               },
               {
                 "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.SlowModifierForTagModel, Assembly-CSharp",
@@ -1529,7 +1531,7 @@
                 "lifespanOverride": 0.0,
                 "makeNotTag": false,
                 "collisionPass": 0,
-                "name": ""
+                "name": "SlowModifierForTagModel_"
               },
               {
                 "$type": "Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.RemoveMutatorsFromBloonModel, Assembly-CSharp",
@@ -1540,7 +1542,7 @@
                 "mutatorIds": "",
                 "mutatorIdList": [],
                 "collisionPass": 0,
-                "name": ""
+                "name": "RemoveMutatorsFromBloonModel_"
               },
               {
                 "$type": "Il2CppAssets.Scripts.Models.GenericBehaviors.DisplayModel, Assembly-CSharp",
@@ -1594,16 +1596,20 @@
           "behaviors": [
             {
               "$type": "Il2CppAssets.Scripts.Models.Towers.Weapons.Behaviors.FireFromAirUnitModel, Assembly-CSharp",
-              "name": ""
+              "name": "FireFromAirUnitModel_"
             },
             {
               "$type": "Il2CppAssets.Scripts.Models.Towers.Weapons.Behaviors.AnimateAirUnitOnFireModel, Assembly-CSharp",
               "animationState": 1,
-              "name": ""
+              "name": "AnimateAirUnitOnFireModel_"
+            },
+            {
+              "$type": "Il2CppAssets.Scripts.Models.Towers.Weapons.Behaviors.IgnoreThrowMarkerModel, Assembly-CSharp",
+              "name": "IgnoreThrowMarkerModel_"
             }
           ],
           "rate": 0.3,
-          "rateFrames": 0,
+          "rateFrames": 18,
           "useAttackPosition": false,
           "startInCooldown": false,
           "customStartCooldown": 0.0,
@@ -1613,7 +1619,7 @@
           "isStunned": false,
           "modelName": "Weapon",
           "Rate": 0.3,
-          "UseThrowMarker": true,
+          "UseThrowMarker": false,
           "name": "WeaponModel_Weapon"
         }
       ],
@@ -1625,7 +1631,7 @@
               "$type": "Il2CppAssets.Scripts.Models.Towers.Filters.FilterInvisibleModel, Assembly-CSharp",
               "isActive": true,
               "ignoreBroadPhase": false,
-              "name": ""
+              "name": "FilterInvisibleModel_"
             },
             {
               "$type": "Il2CppAssets.Scripts.Models.Towers.Filters.FilterWithTagsModel, Assembly-CSharp",
@@ -1633,7 +1639,7 @@
                 "Moabs"
               ],
               "inclusive": true,
-              "name": ""
+              "name": "FilterWithTagsModel_"
             },
             {
               "$type": "Il2CppAssets.Scripts.Models.Towers.Filters.FilterMutatedTargetModel, Assembly-CSharp",
@@ -1643,38 +1649,38 @@
                 "chipping_mutator"
               ],
               "inverse": false,
-              "name": ""
+              "name": "FilterMutatedTargetModel_"
             },
             {
               "$type": "Il2CppAssets.Scripts.Models.Towers.Filters.FilterOutOffscreenModel, Assembly-CSharp",
               "includeBloonRadius": false,
-              "name": ""
+              "name": "FilterOutOffscreenModel_"
             }
           ],
-          "name": ""
+          "name": "AttackFilterModel_"
         },
         {
           "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.AttackMinimumRangeModel, Assembly-CSharp",
           "minimumRange": 20.0,
-          "name": ""
+          "name": "AttackMinimumRangeModel_"
         },
         {
           "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetFirstModel, Assembly-CSharp",
           "isSelectable": true,
           "isOnSubTower": false,
-          "name": ""
+          "name": "TargetFirstModel_"
         },
         {
           "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetLastModel, Assembly-CSharp",
           "isSelectable": true,
           "isOnSubTower": false,
-          "name": ""
+          "name": "TargetLastModel_"
         },
         {
           "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetCloseModel, Assembly-CSharp",
           "isSelectable": true,
           "isOnSubTower": false,
-          "name": ""
+          "name": "TargetCloseModel_"
         },
         {
           "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.PatrolPointsSettingModel, Assembly-CSharp",
@@ -1704,13 +1710,13 @@
           "lineDelay": 0.2,
           "lineDelayFrames": 0,
           "isOnSubTower": false,
-          "name": ""
+          "name": "PatrolPointsSettingModel_"
         },
         {
           "$type": "Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetStrongModel, Assembly-CSharp",
           "isSelectable": true,
           "isOnSubTower": false,
-          "name": ""
+          "name": "TargetStrongModel_"
         }
       ],
       "range": 60.0,
@@ -1758,7 +1764,7 @@
           "maxChargeDurationFrames": 0,
           "speedBoostDuration": 3.0,
           "speedBoostDurationFrames": 0,
-          "name": ""
+          "name": "HoverMovementModel_"
         }
       ],
       "display": {
@@ -1784,7 +1790,7 @@
           "$type": "Il2CppAssets.Scripts.Models.Towers.Filters.FilterInvisibleModel, Assembly-CSharp",
           "isActive": true,
           "ignoreBroadPhase": false,
-          "name": ""
+          "name": "FilterInvisibleModel_"
         },
         {
           "$type": "Il2CppAssets.Scripts.Models.Towers.Filters.FilterWithTagsModel, Assembly-CSharp",
@@ -1792,7 +1798,7 @@
             "Moabs"
           ],
           "inclusive": true,
-          "name": ""
+          "name": "FilterWithTagsModel_"
         }
       ],
       "speedScale": 0.65,
@@ -1804,7 +1810,7 @@
       "inclusive": false,
       "restrictToConeAngle": 0.0,
       "followAirUnit": true,
-      "name": ""
+      "name": "SlowBloonsZoneModel_"
     },
     {
       "$type": "Il2CppAssets.Scripts.Models.GenericBehaviors.DisplayModel, Assembly-CSharp",
@@ -1836,6 +1842,6 @@
   ],
   "radius": 8.0,
   "cachedThrowMarkerHeight": 0.0,
-  "RadiusSquared": 0.0,
+  "RadiusSquared": 64.0,
   "name": "Bloonscrapper-023"
 }
